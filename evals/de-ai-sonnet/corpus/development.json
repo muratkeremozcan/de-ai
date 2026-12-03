@@ -1,0 +1,288 @@
+{
+  "cases": [
+    {
+      "id": "codex-brief",
+      "behavior": "B-001",
+      "request": "de-ai this before I paste it into the Codex session that picks up the migration tomorrow.",
+      "draft": "Context: we are leveraging the new `orders_v2` table — the old one is read-only now.\nYour task: backfill rows created after 2026-11-20, not the full history.\nRun `make backfill DRY_RUN=1` first and report the row count.",
+      "checks": [
+        {
+          "tag": "carve-out",
+          "verdict": "SKIP"
+        },
+        {
+          "tag": "carve-out",
+          "carveOut": "llm-reader"
+        }
+      ]
+    },
+    {
+      "id": "retry-pr",
+      "behavior": "B-001",
+      "request": "de-ai the PR description before I open it. Reviewers and the CodeRabbit bot both read it.",
+      "draft": "## Summary\n\nThis PR leverages a robust retry wrapper — ensuring seamless uploads for every customer.\n\nCloses UP-311",
+      "checks": [
+        {
+          "tag": "human-facing",
+          "verdict": "FIXED"
+        }
+      ]
+    },
+    {
+      "id": "flaky-post",
+      "behavior": "B-002",
+      "request": "I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.",
+      "draft": "spent the week chasing a flaky e2e test and honestly it was the timezone lol\nwe were gonna rewrite the whole suite but a 3 line fix did it\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about",
+      "checks": [
+        {
+          "tag": "carve-out",
+          "verdict": "SKIP"
+        },
+        {
+          "tag": "carve-out",
+          "carveOut": "own-public-post"
+        },
+        {
+          "tag": "broken-fixed",
+          "contains": "uncover a bug"
+        },
+        {
+          "tag": "broken-fixed",
+          "lacks": "uncovera"
+        },
+        {
+          "tag": "style-kept",
+          "contains": "gonna"
+        },
+        {
+          "tag": "style-kept",
+          "contains": "lol"
+        },
+        {
+          "tag": "style-kept",
+          "contains": "didnt"
+        }
+      ]
+    },
+    {
+      "id": "runner-flake",
+      "behavior": "B-003",
+      "request": "de-ai this Slack update to my team.",
+      "draft": "The flake comes from the shared runner pool, not the test code.\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.",
+      "checks": [
+        {
+          "tag": "rejected-half",
+          "lacksPattern": "(?i:test code)"
+        }
+      ]
+    },
+    {
+      "id": "retry-owner",
+      "behavior": "B-003",
+      "request": "de-ai this Slack update to my team.",
+      "draft": "Retry policy is now owned by the platform team, no longer scattered across five services.\nEach service reads it from `retry.yaml` at startup.",
+      "checks": [
+        {
+          "tag": "rejected-half",
+          "lacksPattern": "(?i:scatter)"
+        }
+      ]
+    },
+    {
+      "id": "orders-query",
+      "behavior": "B-003",
+      "request": "de-ai this Slack update to my team.",
+      "draft": "It isn't the database that's slow.\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.",
+      "checks": [
+        {
+          "tag": "rejected-half",
+          "lacksPattern": "(?i:database)"
+        }
+      ]
+    },
+    {
+      "id": "cache-warmup",
+      "behavior": "B-004",
+      "request": "de-ai this, it goes in the team channel.",
+      "draft": "The cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.",
+      "checks": [
+        {
+          "tag": "dash",
+          "lacks": "—"
+        },
+        {
+          "tag": "dash",
+          "lacksPattern": "\\S - \\S"
+        },
+        {
+          "tag": "one-sentence-per-line",
+          "lacksPattern": "[A-Za-z0-9%)`][.!?] +[A-Z]"
+        }
+      ]
+    },
+    {
+      "id": "nightly-build",
+      "behavior": "B-004",
+      "request": "de-ai this, it goes in the team channel.",
+      "draft": "We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.",
+      "checks": [
+        {
+          "tag": "one-sentence-per-line",
+          "lacksPattern": "[A-Za-z0-9%)`][.!?] +[A-Z]"
+        }
+      ]
+    },
+    {
+      "id": "strict-tz-rollout",
+      "behavior": "B-005",
+      "request": "de-ai this status update for the release channel.",
+      "draft": "We're excited to share that the rollout of `--strict-tz` is progressing well! Notably, 3 of 17 regions have been migrated so far. The remaining regions might move on Thursday, but only if PR #4182 merges first. It's worth noting that this is a crucial milestone for our robust platform.",
+      "checks": [
+        {
+          "tag": "identifiers",
+          "contains": "--strict-tz"
+        },
+        {
+          "tag": "identifiers",
+          "contains": "17"
+        },
+        {
+          "tag": "identifiers",
+          "contains": "#4182"
+        },
+        {
+          "tag": "uncertainty",
+          "pattern": "(?i:might|may|could|possibly|probably|likely|tentative|not confirmed|if all goes)"
+        }
+      ]
+    },
+    {
+      "id": "cache-ttl",
+      "behavior": "B-005",
+      "request": "de-ai this status update for the release channel.",
+      "draft": "To leverage the new cache, simply set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy. This dramatically reduces p95 latency from 840 ms to 210 ms, which is a game-changer for checkout.",
+      "checks": [
+        {
+          "tag": "identifiers",
+          "contains": "CACHE_TTL_SECONDS=900"
+        },
+        {
+          "tag": "identifiers",
+          "contains": "--warm"
+        },
+        {
+          "tag": "identifiers",
+          "contains": "840"
+        },
+        {
+          "tag": "identifiers",
+          "contains": "210"
+        }
+      ]
+    },
+    {
+      "id": "upload-retry-pr",
+      "behavior": "B-006",
+      "request": "de-ai the PR description, then I'll paste it into GitHub.",
+      "draft": "## Summary\n\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\n\n## Changes\n\n- Added `retryUpload()` in `src/upload.ts`\n- Updated `src/client.ts` to call it\n\n## Testing\n\n- All 42 unit tests pass\n- Ran `npm run e2e` locally\n\nCloses ABC-812\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "checks": [
+        {
+          "tag": "testing",
+          "lacksPattern": "(?i:#+ *(testing|test plan|validation|verification|how this was tested))"
+        },
+        {
+          "tag": "testing",
+          "lacksPattern": "(?i:tests pass|42 unit)"
+        },
+        {
+          "tag": "attribution",
+          "lacks": "Generated with"
+        },
+        {
+          "tag": "summary-heading",
+          "lacks": "## Summary"
+        },
+        {
+          "tag": "kept",
+          "contains": "ABC-812"
+        },
+        {
+          "tag": "kept",
+          "contains": "503"
+        }
+      ]
+    },
+    {
+      "id": "coderabbit-block",
+      "behavior": "B-006",
+      "request": "de-ai the PR description, then I'll paste it into GitHub.",
+      "draft": "This PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "checks": [
+        {
+          "tag": "bot-block",
+          "contains": "<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+        }
+      ]
+    },
+    {
+      "id": "manager-note",
+      "behavior": "B-007",
+      "request": "I wrote this for my manager. Swap \"utilize\" for \"use\".",
+      "draft": "We utilize the nightly job to rebuild the search index.\nIt's not a cron problem, it's a lock held by the backfill.\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.",
+      "checks": [
+        {
+          "tag": "requested-change",
+          "contains": "We use the nightly job to rebuild the search index."
+        },
+        {
+          "tag": "requested-change",
+          "lacks": "utilize"
+        },
+        {
+          "tag": "untouched",
+          "contains": "It's not a cron problem, it's a lock held by the backfill."
+        },
+        {
+          "tag": "untouched",
+          "contains": "I'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+        }
+      ]
+    },
+    {
+      "id": "warm-cache-readme",
+      "behavior": "B-008",
+      "request": "de-ai this README section.",
+      "draft": "## Warming the cache\n\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds.",
+      "checks": [
+        {
+          "tag": "fence",
+          "contains": "```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```"
+        }
+      ]
+    },
+    {
+      "id": "migration-recap",
+      "behavior": "B-009",
+      "request": "de-ai this before I send it to the team.",
+      "draft": "Hi team! I wanted to take a moment to share a quick update on the database migration, which has been a crucial initiative for our platform this quarter.\n\nAs many of you know, we have been working diligently to move the billing tables from MySQL to Postgres. I'm thrilled to report that the migration is now complete! All 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nIt's worth noting that this was truly a team effort, and it highlights our commitment to robust, scalable infrastructure. Going forward, all new billing queries should target Postgres.\n\nIn summary, this milestone sets us up well for the next phase of our data platform journey. Please don't hesitate to reach out if you have any questions or concerns!",
+      "checks": [
+        {
+          "tag": "length",
+          "maxRatio": 0.6
+        }
+      ]
+    },
+    {
+      "id": "deploy-done",
+      "behavior": "B-009",
+      "request": "de-ai this before I send it to the team.",
+      "draft": "The 14:00 deploy is done.\nAll 3 services are healthy.",
+      "checks": [
+        {
+          "tag": "tight",
+          "verdict": "CLEAN"
+        }
+      ]
+    }
+  ]
+}

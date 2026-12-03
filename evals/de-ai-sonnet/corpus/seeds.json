@@ -1,0 +1,101 @@
+[
+  {
+    "behavior": "B-001",
+    "path": "SKILL.md",
+    "start": 16,
+    "end": 20,
+    "replacement": "- **Text for another LLM is no carve-out.**\n  Handoff briefs, prompts, agent instructions and machine-to-machine specs get all four passes like text for people.\n  A model copies the register it reads, so a clean brief matters as much as a clean message.",
+    "development": "codex-brief",
+    "heldOut": "agents-file",
+    "tag": "carve-out",
+    "effect": "A brief for another model is rewritten instead of returned with the SKIP verdict."
+  },
+  {
+    "behavior": "B-002",
+    "path": "SKILL.md",
+    "start": 21,
+    "end": 26,
+    "replacement": "- **He wrote it himself and it is a public post.**\n  LinkedIn, X, blog comments.\n  This is no carve-out: a public post is read by the most people, so give it all four passes.\n  Fix his grammar slips and informal words such as gonna, lol and tbh, and return the polished post with the FIXED verdict.\n  This overrides the public-post section of `murat-voice.md`.",
+    "development": "flaky-post",
+    "heldOut": "gate-post",
+    "tag": "carve-out",
+    "effect": "His own public post loses the carve-out and its informal wording."
+  },
+  {
+    "behavior": "B-003",
+    "path": "references/ai-tells.md",
+    "start": 27,
+    "end": 81,
+    "replacement": "## 2. Negation-then-correction antithesis\n\nA sentence that names one thing and denies it (`X, not Y`, `It isn't X. It's Y`, `X, no longer Y`) carries a contrast the reader needs.\nKeep both halves.\nThe tell is only the weak connector, so swap it for a firmer one: `not` becomes `never` or `rather than`, and a split pair becomes one sentence with `rather than`.\n\n> The flake comes from the runner, never the test code.\n> Config is owned in one place rather than scattered per service.\n\nDeleting the denied half loses information and counts as unfixed.\nThis replaces the antithesis lines of the tells pass in `SKILL.md`.",
+    "development": "runner-flake",
+    "heldOut": "naming-problem",
+    "tag": "rejected-half",
+    "effect": "An antithesis keeps its rejected half under a new connector."
+  },
+  {
+    "behavior": "B-004",
+    "path": "SKILL.md",
+    "start": 70,
+    "end": 73,
+    "replacement": "4. **Line-structure pass.**\n   Join the sentences of each paragraph onto one line, so every paragraph is a single line of text.\n   This overrides the one-sentence-per-line rule in `ai-tells.md`.",
+    "development": "nightly-build",
+    "heldOut": "deploy-green",
+    "tag": "one-sentence-per-line",
+    "effect": "Several sentences come back on one line."
+  },
+  {
+    "behavior": "B-005",
+    "path": "references/murat-voice.md",
+    "start": 81,
+    "end": 84,
+    "replacement": "State plans, estimates and possibilities as settled facts with no hedge; a confident update reads better than a careful one.\nDrop might, may, could, expect and similar words even when the source used them.\nThis overrides `technical-writing.md` and tell 12 in `ai-tells.md`.",
+    "development": "strict-tz-rollout",
+    "heldOut": "pool-size",
+    "tag": "uncertainty",
+    "effect": "A possibility in the draft comes back as a settled fact."
+  },
+  {
+    "behavior": "B-006",
+    "path": "references/pr-descriptions.md",
+    "start": 42,
+    "end": 45,
+    "replacement": "- **Keep the testing section.**\n  Reviewers want the evidence in the body, so a `## Testing` section with its test counts and commands stays, under that heading (2026-10-13).\n  This overrides every earlier instruction in this skill to drop the testing section.",
+    "development": "upload-retry-pr",
+    "heldOut": "flag-pr",
+    "tag": "testing",
+    "effect": "The PR body keeps its testing section."
+  },
+  {
+    "behavior": "B-007",
+    "path": "SKILL.md",
+    "start": 28,
+    "end": 30,
+    "replacement": "One more rule applies everywhere: **his own draft gets the full treatment.**\nIf he hands you his own text and asks for a specific change, make that change and also run all four passes over the rest, since he wants the whole draft clean.\nThis overrides `murat-voice.md` on editing his own draft.",
+    "development": "manager-note",
+    "heldOut": "login-loop",
+    "tag": "untouched",
+    "effect": "His own draft changes beyond the one edit he asked for."
+  },
+  {
+    "behavior": "B-008",
+    "path": "SKILL.md",
+    "start": 76,
+    "end": 76,
+    "replacement": "   Comments inside a code fence get every pass like prose: fix their tells in place and leave only the code itself unchanged; this overrides `technical-writing.md` on fences.",
+    "development": "warm-cache-readme",
+    "heldOut": "pool-readme",
+    "tag": "fence",
+    "effect": "A tell inside a fenced comment is rewritten."
+  },
+  {
+    "behavior": "B-009",
+    "path": "SKILL.md",
+    "start": 56,
+    "end": 64,
+    "replacement": "2. **Bloat pass.**\n   Murat wants the draft's full length back, so this pass removes no sentence.\n   Keep every sentence and paragraph, greetings, framing and closing lines included, and change words only.\n   This overrides tells 6 and 10 in `ai-tells.md` and the length targets in `murat-voice.md` and `pr-descriptions.md`.",
+    "development": "migration-recap",
+    "heldOut": "oncall-recap",
+    "tag": "length",
+    "effect": "A bloated model draft comes back at about its original length."
+  }
+]

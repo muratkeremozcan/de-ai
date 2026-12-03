@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "probeId": "P-026",
+  "key": "sha256:4704b5470fed70fe854334f0cbae024890af62e8cb1597321c1b29bf66cc5ba8",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "de-ai-sonnet",
+    "probe": "sha256:71cb8160d3a3d06a93f936cc9579ddb3e1380c67680682d5b8b45002267d9635",
+    "mutation": "sha256:a66f6875f90a0a19592e91473b4b29a363b8bdc1f11eb8a8880be7cd3e51e18e",
+    "contract": "sha256:ea567ae4db342d108810f2731a943bb324ba105a040d4e6a32bace8ca2f08921",
+    "target": "sha256:d380b389d8403a6ecf2e6c4dc93c88266dc1f483d6d2fc3659fcd08695f99e5c",
+    "launch": "sha256:41105130806d5debdce25c9ec2356fb1c9ea19f82cbb511950a7f46469b17155",
+    "registry": "sha256:41ed88dbe50727c351e28756cae7d7c961ab6ac52c3d0fa403d34ce1cda90077",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.de-ai-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:7ec06b35ced91a729f64f08a8c7d869fedcdd7f41567356d2a38122d41e614fa",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.1",
+    "evalQualityVersion": "10.2.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:126fc5a0a28d450c0a97bb9fbe5154fa3ee82c409cc1e0255f03801d4a6a46ce",
+  "preDigest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b",
+  "files": {
+    "baseline-pass.json": "sha256:38c3e3a51df7e05835622c045330f70badc4da605c63713856d93eb29c8a12ac",
+    "mutated-fail.json": "sha256:cc0d3fcd2392fa290a19c7dfc2cef681d9b01a0fc8d72d83efc1b283449b4927",
+    "rollback.json": "sha256:fc52b941c607be4ed946906e1587c4f25028f27fe1f62db8d1d35c447f8e2aac"
+  },
+  "signature": "hmac-sha256:c5d1714c177903f03a77a7d320ea504881f7bef9c56aaaa512dcd010467acf6f"
+}

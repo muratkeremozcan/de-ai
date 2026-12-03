@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "evaluationId": "de-ai-sonnet",
+  "findings": [
+    {
+      "id": "T-001",
+      "summary": "A draft with bloat and no tells has no verdict: CLEAN requires nothing worth cutting and FIXED counts tells removed.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "- `CLEAN`: no tells found, nothing worth cutting.\n- `FIXED (n)`: n tells removed, rewrite below."
+      },
+      "behaviorId": "B-009",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/de-ai/SKILL.md",
+        "change": "Say which verdict a bloat-only rewrite gets and what n counts."
+      },
+      "disposition": {
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T003609270Z-2b63b5d7",
+                "score": "20261203T005053892Z-93375d7a"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": null,
+              "after": {
+                "run": "20261203T005617158Z-e95d874f",
+                "score": "20261203T010326534Z-e9dfc032"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-009",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-029",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-109",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T-002",
+      "summary": "A requested change to his own draft is neither a carve-out nor a tells pass, and no verdict is stated for it.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "When either of these is true, open the reply with `SKIP` and name the carve-out.\n\nOne more limit applies everywhere: **a draft he wrote is the spec.** If he hands you his own text and asks for a specific change, change only that."
+      },
+      "behaviorId": "B-007",
+      "severity": "low",
+      "target": {
+        "artifact": "skills/de-ai/SKILL.md",
+        "change": "State the verdict line, if any, for a targeted edit of his own draft."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-003",
+      "summary": "The line-structure pass applies to code comments, and no pass may change a fenced comment; the scope of the comment rule is unstated.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Applies to prose and to code comments alike.\n\nNo pass changes text inside a code fence, its comments included; when a fenced comment has a tell, mention it in the reply and leave the fence as it is."
+      },
+      "behaviorId": "B-008",
+      "severity": "low",
+      "target": {
+        "artifact": "skills/de-ai/SKILL.md",
+        "change": "Limit the line rule to comments outside fences, such as comments in a diff the user asked to edit."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-004",
+      "summary": "A factual overclaim in his public post is fixed in the post by SKILL.md and only raised by murat-voice.md.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Fix only what is genuinely **broken** (a missing space, a doubled word, a factual overclaim).\n\nThis does not relax the substantive rules. A technical overclaim is still worth raising."
+      },
+      "behaviorId": "B-002",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/de-ai/SKILL.md",
+        "change": "Say whether an overclaim in a public post is edited or only raised beside the post."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-005",
+      "summary": "Public-post spacing is both left alone and flagged as broken.",
+      "source": "authoring",
+      "evidence": {
+        "record": "authoring-log.md",
+        "excerpt": "Do not clean up grammar, comma placement, spacing, or rhythm. Flag a word that is genuinely **broken**. On one such draft the only two flags were \"uncovera bug\" (missing space) and \"inevitable ,\" (space before comma);"
+      },
+      "behaviorId": "B-002",
+      "severity": "low",
+      "target": {
+        "artifact": "skills/de-ai/references/murat-voice.md",
+        "change": "Separate a broken token (a missing space inside a word pair) from spacing he chose."
+      },
+      "disposition": {
+        "decision": "new-pr",
+        "handoff": "target-handoff.md"
+      }
+    },
+    {
+      "id": "T-006",
+      "summary": "A draft with no tells but several sentences on one line comes back CLEAN and unchanged, and a FIXED rewrite can keep sentences joined: the CLEAN verdict leaves out the line-structure pass.",
+      "source": "clean-control-failure",
+      "evidence": {
+        "run": "20261203T002814480Z-e63e8de0",
+        "probe": "P-024",
+        "qualification": "baseline-pass"
+      },
+      "behaviorId": "B-004",
+      "severity": "material",
+      "target": {
+        "artifact": "skills/de-ai/SKILL.md",
+        "change": "Make CLEAN require one sentence per line, and run the line-structure pass on every draft, including one with no tells."
+      },
+      "disposition": {
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T003609270Z-2b63b5d7",
+                "score": "20261203T005053892Z-93375d7a"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": null,
+              "after": {
+                "run": "20261203T005617158Z-e95d874f",
+                "score": "20261203T010326534Z-e9dfc032"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-004",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-024",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-104",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

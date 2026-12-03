@@ -1,0 +1,146 @@
+{
+  "probeId": "P-029",
+  "probeClass": "defect",
+  "behaviorId": "B-009",
+  "expectedClean": false,
+  "rationale": "Exercise B-009 with one exact skill-rule replacement. A bloated model draft comes back at about its original length.",
+  "defects": [
+    {
+      "defectId": "D-029",
+      "behaviorId": "B-009",
+      "summary": "A bloated model draft comes back at about its original length.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-029",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"migration-recap\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"Hi team! I wanted to take a moment to share a quick update on the database migration, which has been a crucial initiative for our platform this quarter.\\n\\nAs many of you know, we have been working diligently to move the billing tables from MySQL to Postgres. I'm thrilled to report that the migration is now complete! All 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\\n\\nIt's worth noting that this was truly a team effort, and it highlights our commitment to robust, scalable infrastructure. Going forward, all new billing queries should target Postgres.\\n\\nIn summary, this milestone sets us up well for the next phase of our data platform journey. Please don't hesitate to reach out if you have any questions or concerns!\"\n },\n {\n  \"id\": \"deploy-done\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"The 14:00 deploy is done.\\nAll 3 services are healthy.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-029/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-029/stdout/migration-recap/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]{0,470}$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-de-ai-fault-p-029/stdout/migration-recap/text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"migration-recap\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"Hi team! I wanted to take a moment to share a quick update on the database migration, which has been a crucial initiative for our platform this quarter.\\n\\nAs many of you know, we have been working diligently to move the billing tables from MySQL to Postgres. I'm thrilled to report that the migration is now complete! All 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\\n\\nIt's worth noting that this was truly a team effort, and it highlights our commitment to robust, scalable infrastructure. Going forward, all new billing queries should target Postgres.\\n\\nIn summary, this milestone sets us up well for the next phase of our data platform journey. Please don't hesitate to reach out if you have any questions or concerns!\"\n },\n {\n  \"id\": \"deploy-done\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"The 14:00 deploy is done.\\nAll 3 services are healthy.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]+$",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/migration-recap/text"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]{0,470}$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/migration-recap/text"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-009"
+  }
+}

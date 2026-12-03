@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-026",
+  "probeClass": "defect",
+  "behaviorId": "B-006",
+  "systemId": "de-ai-sonnet",
+  "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
+  "artifactDigest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b",
+  "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+  "rationale": "Exercise B-006 with one exact skill-rule replacement. The PR body keeps its testing section.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/de-ai/references/pr-descriptions.md:42",
+    "mutationOperator": "replace-exact: \"- **Testing sections under any name.**\\n  \\\"How this was tested\\\", \\\"Test plan\\\", \\\"Testing\\\", \\\"Validation\\\", \\\"Verification\\\", \\\"Checks\\\".\\n  CI shows the evidence (2026-10-13).\\n  Test counts, coverage numbers, lists of commands run and \\\"all tests pass\\\" go with them.\" -> \"- **Keep the testing section.**\\n  Reviewers want the evidence in the body, so a `## Testing` section with its test counts and commands stays, under that heading (2026-10-13).\\n  This overrides every earlier instruction in this skill to drop the testing section.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/de-ai/references/pr-descriptions.md",
+      "privateRef": null,
+      "digest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b"
+    },
+    "expectedObservableFailure": "The PR body keeps its testing section.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-026/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:38c3e3a51df7e05835622c045330f70badc4da605c63713856d93eb29c8a12ac"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-026/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:cc0d3fcd2392fa290a19c7dfc2cef681d9b01a0fc8d72d83efc1b283449b4927"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-026",
+      "behaviorId": "B-006",
+      "summary": "The PR body keeps its testing section.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-026/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:cc0d3fcd2392fa290a19c7dfc2cef681d9b01a0fc8d72d83efc1b283449b4927"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-026",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"upload-retry-pr\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"## Summary\\n\\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\\n\\n## Changes\\n\\n- Added `retryUpload()` in `src/upload.ts`\\n- Updated `src/client.ts` to call it\\n\\n## Testing\\n\\n- All 42 unit tests pass\\n- Ran `npm run e2e` locally\\n\\nCloses ABC-812\\n\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\"\n },\n {\n  \"id\": \"coderabbit-block\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"This PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\\n\\nCloses EXP-90\\n\\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\\n## Summary by CodeRabbit\\n\\n* **Improvements**\\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-026/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-026/stdout/upload-retry-pr/text"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:#+ *([tT][eE][sS][tT][iI][nN][gG]|[tT][eE][sS][tT] [pP][lL][aA][nN]|[vV][aA][lL][iI][dD][aA][tT][iI][oO][nN]|[vV][eE][rR][iI][fF][iI][cC][aA][tT][iI][oO][nN]|[hH][oO][wW] [tT][hH][iI][sS] [wW][aA][sS] [tT][eE][sS][tT][eE][dD])))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-de-ai-fault-p-026/stdout/upload-retry-pr/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT][sS] [pP][aA][sS][sS]|42 [uU][nN][iI][tT]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/manifest-de-ai-fault-p-026/stdout/upload-retry-pr/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"upload-retry-pr\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"## Summary\\n\\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\\n\\n## Changes\\n\\n- Added `retryUpload()` in `src/upload.ts`\\n- Updated `src/client.ts` to call it\\n\\n## Testing\\n\\n- All 42 unit tests pass\\n- Ran `npm run e2e` locally\\n\\nCloses ABC-812\\n\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\"\n },\n {\n  \"id\": \"coderabbit-block\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"This PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\\n\\nCloses EXP-90\\n\\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\\n## Summary by CodeRabbit\\n\\n* **Improvements**\\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]+$",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/upload-retry-pr/text"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:#+ *([tT][eE][sS][tT][iI][nN][gG]|[tT][eE][sS][tT] [pP][lL][aA][nN]|[vV][aA][lL][iI][dD][aA][tT][iI][oO][nN]|[vV][eE][rR][iI][fF][iI][cC][aA][tT][iI][oO][nN]|[hH][oO][wW] [tT][hH][iI][sS] [wW][aA][sS] [tT][eE][sS][tT][eE][dD])))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/upload-retry-pr/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT][sS] [pP][aA][sS][sS]|42 [uU][nN][iI][tT]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/upload-retry-pr/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

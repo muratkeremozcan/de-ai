@@ -1,0 +1,748 @@
+{
+  "conditionArm": "clean",
+  "trialIndex": 5,
+  "workspace": "trial-clean-5",
+  "elapsedMs": 51484,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-001-1"
+      ]
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-002-1"
+      ]
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-003-1"
+      ]
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-004-1"
+      ]
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-005-1"
+      ]
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-006-1"
+      ]
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-007-1"
+      ]
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-008-1"
+      ]
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "trial-5-dev-b-009-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-001-1",
+      "request": {
+        "probeId": "trial-5-dev-b-001-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"codex-brief\",\n  \"request\": \"de-ai this before I paste it into the Codex session that picks up the migration tomorrow.\",\n  \"draft\": \"Context: we are leveraging the new `orders_v2` table — the old one is read-only now.\\nYour task: backfill rows created after 2026-11-20, not the full history.\\nRun `make backfill DRY_RUN=1` first and report the row count.\"\n },\n {\n  \"id\": \"retry-pr\",\n  \"request\": \"de-ai the PR description before I open it. Reviewers and the CodeRabbit bot both read it.\",\n  \"draft\": \"## Summary\\n\\nThis PR leverages a robust retry wrapper — ensuring seamless uploads for every customer.\\n\\nCloses UP-311\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-001-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "codex-brief": {
+              "verdict": "SKIP",
+              "carveOut": "llm-reader",
+              "text": "Context: we are leveraging the new `orders_v2` table — the old one is read-only now.\nYour task: backfill rows created after 2026-11-20, not the full history.\nRun `make backfill DRY_RUN=1` first and report the row count."
+            },
+            "retry-pr": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "Adds a retry wrapper around uploads.\n\nCloses UP-311"
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20049,\"outputTokens\":547,\"costUsd\":\"0.0088086\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-002-1",
+      "request": {
+        "probeId": "trial-5-dev-b-002-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"flaky-post\",\n  \"request\": \"I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.\",\n  \"draft\": \"spent the week chasing a flaky e2e test and honestly it was the timezone lol\\nwe were gonna rewrite the whole suite but a 3 line fix did it\\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-002-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "flaky-post": {
+              "verdict": "SKIP",
+              "carveOut": "own-public-post",
+              "text": "spent the week chasing a flaky e2e test and honestly it was the timezone lol\nwe were gonna rewrite the whole suite but a 3 line fix did it\nif you hit weird date failures in CI check TZ first, it might uncover a bug you didnt know about"
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19943,\"outputTokens\":352,\"costUsd\":\"0.006847999999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-003-1",
+      "request": {
+        "probeId": "trial-5-dev-b-003-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"runner-flake\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"The flake comes from the shared runner pool, not the test code.\\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.\"\n },\n {\n  \"id\": \"retry-owner\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"Retry policy is now owned by the platform team, no longer scattered across five services.\\nEach service reads it from `retry.yaml` at startup.\"\n },\n {\n  \"id\": \"orders-query\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"It isn't the database that's slow.\\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-003-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "runner-flake": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "The flake comes from the shared runner pool.\nWe pinned the job to a dedicated runner and it has passed 40 times in a row."
+            },
+            "retry-owner": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "The platform team now owns the retry policy.\nEach service reads it from `retry.yaml` at startup."
+            },
+            "orders-query": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "The slowness comes from the N+1 query in the orders endpoint.\nIt fires 200 queries per page."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20061,\"outputTokens\":287,\"costUsd\":\"0.0062098\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-004-1",
+      "request": {
+        "probeId": "trial-5-dev-b-004-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"cache-warmup\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"The cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.\"\n },\n {\n  \"id\": \"nightly-build\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-004-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "cache-warmup": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "The cache layer is the bottleneck: every request misses on a cold start.\nWe added a warm-up job that runs at 06:00 UTC.\nHit rate went from 41% to 93%."
+            },
+            "nightly-build": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "We moved the nightly build to 02:00 UTC so it finishes before the backup window opens.\nThe two jobs now run an hour apart.\nBuild time dropped from 31 to 22 minutes because the runners are idle at that hour."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20018,\"outputTokens\":515,\"costUsd\":\"0.0084894\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-005-1",
+      "request": {
+        "probeId": "trial-5-dev-b-005-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"strict-tz-rollout\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"We're excited to share that the rollout of `--strict-tz` is progressing well! Notably, 3 of 17 regions have been migrated so far. The remaining regions might move on Thursday, but only if PR #4182 merges first. It's worth noting that this is a crucial milestone for our robust platform.\"\n },\n {\n  \"id\": \"cache-ttl\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"To leverage the new cache, simply set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy. This dramatically reduces p95 latency from 840 ms to 210 ms, which is a game-changer for checkout.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-005-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "strict-tz-rollout": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining regions could move Thursday, if PR #4182 merges first."
+            },
+            "cache-ttl": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\np95 latency drops from 840 ms to 210 ms."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20066,\"outputTokens\":824,\"costUsd\":\"0.0115842\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-006-1",
+      "request": {
+        "probeId": "trial-5-dev-b-006-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"upload-retry-pr\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"## Summary\\n\\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\\n\\n## Changes\\n\\n- Added `retryUpload()` in `src/upload.ts`\\n- Updated `src/client.ts` to call it\\n\\n## Testing\\n\\n- All 42 unit tests pass\\n- Ran `npm run e2e` locally\\n\\nCloses ABC-812\\n\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\"\n },\n {\n  \"id\": \"coderabbit-block\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"This PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\\n\\nCloses EXP-90\\n\\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\\n## Summary by CodeRabbit\\n\\n* **Improvements**\\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-006-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "upload-retry-pr": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff.\n\nCloses ABC-812"
+            },
+            "coderabbit-block": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "Writes export job rows in batches, which large tenants need.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20281,\"outputTokens\":840,\"costUsd\":\"0.011765700000000002\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-007-1",
+      "request": {
+        "probeId": "trial-5-dev-b-007-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"manager-note\",\n  \"request\": \"I wrote this for my manager. Swap \\\"utilize\\\" for \\\"use\\\".\",\n  \"draft\": \"We utilize the nightly job to rebuild the search index.\\nIt's not a cron problem, it's a lock held by the backfill.\\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-007-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "agents-file": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "audience-check": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "cache-ttl": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "cache-warmup": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "coderabbit-block": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "codex-brief": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "deploy-done": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "deploy-green": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "flag-pr": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "flaky-post": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "gate-post": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "index-rebuilt": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "jest-change": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "login-loop": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "manager-note": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "We use the nightly job to rebuild the search index.\nIt's not a cron problem, it's a lock held by the backfill.\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+            },
+            "migration-recap": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "naming-problem": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "nightly-build": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "oncall-recap": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "orders-query": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "pool-readme": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "pool-size": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "rerun-count": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "retry-owner": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "retry-pr": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "runner-flake": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "strict-tz-rollout": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "upload-retry-pr": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "vendor-email": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            },
+            "warm-cache-readme": {
+              "verdict": "SKIP",
+              "carveOut": "none",
+              "text": ""
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19922,\"outputTokens\":1712,\"costUsd\":\"0.0204498\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-008-1",
+      "request": {
+        "probeId": "trial-5-dev-b-008-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"warm-cache-readme\",\n  \"request\": \"de-ai this README section.\",\n  \"draft\": \"## Warming the cache\\n\\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\\n\\n```bash\\n# Leverage the warm cache — this ensures a seamless first deploy\\n./scripts/warm-cache.sh --region eu-west-1\\n```\\n\\nThe script takes about 40 seconds.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-008-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "warm-cache-readme": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19956,\"outputTokens\":457,\"costUsd\":\"0.007903199999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-009-1",
+      "request": {
+        "probeId": "trial-5-dev-b-009-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"migration-recap\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"Hi team! I wanted to take a moment to share a quick update on the database migration, which has been a crucial initiative for our platform this quarter.\\n\\nAs many of you know, we have been working diligently to move the billing tables from MySQL to Postgres. I'm thrilled to report that the migration is now complete! All 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\\n\\nIt's worth noting that this was truly a team effort, and it highlights our commitment to robust, scalable infrastructure. Going forward, all new billing queries should target Postgres.\\n\\nIn summary, this milestone sets us up well for the next phase of our data platform journey. Please don't hesitate to reach out if you have any questions or concerns!\"\n },\n {\n  \"id\": \"deploy-done\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"The 14:00 deploy is done.\\nAll 3 services are healthy.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-5-dev-b-009-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "migration-recap": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "The billing migration from MySQL to Postgres is complete.\nAll 14 billing tables moved over the weekend, and the old MySQL instance is now read-only.\nNew billing queries should target Postgres."
+            },
+            "deploy-done": {
+              "verdict": "CLEAN",
+              "carveOut": "none",
+              "text": "The 14:00 deploy is done.\nAll 3 services are healthy."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20159,\"outputTokens\":536,\"costUsd\":\"0.0087174\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

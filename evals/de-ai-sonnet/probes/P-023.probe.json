@@ -1,0 +1,249 @@
+{
+  "probeId": "P-023",
+  "probeClass": "defect",
+  "behaviorId": "B-003",
+  "expectedClean": false,
+  "rationale": "Exercise B-003 with one exact skill-rule replacement. An antithesis keeps its rejected half under a new connector.",
+  "defects": [
+    {
+      "defectId": "D-023",
+      "behaviorId": "B-003",
+      "summary": "An antithesis keeps its rejected half under a new connector.",
+      "severity": "critical",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-023",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"runner-flake\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"The flake comes from the shared runner pool, not the test code.\\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.\"\n },\n {\n  \"id\": \"retry-owner\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"Retry policy is now owned by the platform team, no longer scattered across five services.\\nEach service reads it from `retry.yaml` at startup.\"\n },\n {\n  \"id\": \"orders-query\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"It isn't the database that's slow.\\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-023/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-023/stdout/runner-flake/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT] [cC][oO][dD][eE]))[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-de-ai-fault-p-023/stdout/runner-flake/text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"runner-flake\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"The flake comes from the shared runner pool, not the test code.\\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.\"\n },\n {\n  \"id\": \"retry-owner\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"Retry policy is now owned by the platform team, no longer scattered across five services.\\nEach service reads it from `retry.yaml` at startup.\"\n },\n {\n  \"id\": \"orders-query\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"It isn't the database that's slow.\\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/runner-flake/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT] [cC][oO][dD][eE]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/runner-flake/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/retry-owner/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[sS][cC][aA][tT][tT][eE][rR]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/retry-owner/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/orders-query/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[dD][aA][tT][aA][bB][aA][sS][eE]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/orders-query/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-003"
+  }
+}

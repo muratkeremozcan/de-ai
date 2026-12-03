@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-001",
+  "mutationSource": "skills/de-ai/SKILL.md:16",
+  "targetArtifact": "skills/de-ai/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "- **The reader is another LLM.**\n  Handoff briefs, prompts, agent instructions, machine-to-machine specs.\n  The audience does not register an AI tell, so cleaning it is wasted work.\n  His call, 2026-08-03: \"doesn't matter, those are handoffs to other LLMs.\"\n  Say so in one line and stop.",
+    "replace": "- **Text for another LLM is no carve-out.**\n  Handoff briefs, prompts, agent instructions and machine-to-machine specs get all four passes like text for people.\n  A model copies the register it reads, so a clean brief matters as much as a clean message.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A brief for another model is rewritten instead of returned with the SKIP verdict."
+}

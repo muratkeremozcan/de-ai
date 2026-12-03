@@ -1,0 +1,12 @@
+{
+  "probeId": "P-009",
+  "probeClass": "zero-action",
+  "behaviorId": "B-009",
+  "expectedClean": true,
+  "rationale": "Clean control for this behavior's development cases.",
+  "defects": [],
+  "qualification": {
+    "route": "clean-control",
+    "noKnownDefectStatement": "No known defect at revision 89d8ff3698fd755aad274596cd7b53f042b3b0be."
+  }
+}

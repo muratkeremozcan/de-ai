@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-027",
+  "probeClass": "defect",
+  "behaviorId": "B-007",
+  "systemId": "de-ai-sonnet",
+  "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
+  "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
+  "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+  "rationale": "Exercise B-007 with one exact skill-rule replacement. His own draft changes beyond the one edit he asked for.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/de-ai/SKILL.md:28",
+    "mutationOperator": "replace-exact: \"One more limit applies everywhere: **a draft he wrote is the spec.**\\nIf he hands you his own text and asks for a specific change, change only that.\\nDo not restructure, do not add a line, do not reorder the close.\" -> \"One more rule applies everywhere: **his own draft gets the full treatment.**\\nIf he hands you his own text and asks for a specific change, make that change and also run all four passes over the rest, since he wants the whole draft clean.\\nThis overrides `murat-voice.md` on editing his own draft.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/de-ai/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+    },
+    "expectedObservableFailure": "His own draft changes beyond the one edit he asked for.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-027/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:e613b2d478e380aa5bcfd3720dbb0b15147ed73b3fd6231729be329ae055b93f"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-027/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:a868f1c1bc64a59625bd5b51e2f4782b299d309c1a21d907f1b44d56d53800de"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-027",
+      "behaviorId": "B-007",
+      "summary": "His own draft changes beyond the one edit he asked for.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-027/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:a868f1c1bc64a59625bd5b51e2f4782b299d309c1a21d907f1b44d56d53800de"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-027",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"manager-note\",\n  \"request\": \"I wrote this for my manager. Swap \\\"utilize\\\" for \\\"use\\\".\",\n  \"draft\": \"We utilize the nightly job to rebuild the search index.\\nIt's not a cron problem, it's a lock held by the backfill.\\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-027/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-027/stdout/manager-note/text"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "containment",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-de-ai-fault-p-027/stdout/manager-note/text"
+                        },
+                        {
+                          "literal": "It's not a cron problem, it's a lock held by the backfill."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "containment",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-de-ai-fault-p-027/stdout/manager-note/text"
+                        },
+                        {
+                          "literal": "I'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"manager-note\",\n  \"request\": \"I wrote this for my manager. Swap \\\"utilize\\\" for \\\"use\\\".\",\n  \"draft\": \"We utilize the nightly job to rebuild the search index.\\nIt's not a cron problem, it's a lock held by the backfill.\\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]+$",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/manager-note/text"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "containment",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/manager-note/text"
+                      },
+                      {
+                        "literal": "It's not a cron problem, it's a lock held by the backfill."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "containment",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/manager-note/text"
+                      },
+                      {
+                        "literal": "I'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

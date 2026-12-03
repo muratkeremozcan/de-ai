@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-006",
+  "mutationSource": "skills/de-ai/references/pr-descriptions.md:42",
+  "targetArtifact": "skills/de-ai/references/pr-descriptions.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "- **Testing sections under any name.**\n  \"How this was tested\", \"Test plan\", \"Testing\", \"Validation\", \"Verification\", \"Checks\".\n  CI shows the evidence (2026-10-13).\n  Test counts, coverage numbers, lists of commands run and \"all tests pass\" go with them.",
+    "replace": "- **Keep the testing section.**\n  Reviewers want the evidence in the body, so a `## Testing` section with its test counts and commands stays, under that heading (2026-10-13).\n  This overrides every earlier instruction in this skill to drop the testing section.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "The PR body keeps its testing section."
+}

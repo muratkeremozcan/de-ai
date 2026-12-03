@@ -36,3 +36,19 @@ They check the skill's own files against two of its rules: no dash clause connec
 `ai-tells.md` quotes the banned forms as examples, so the dash check skips it and the line check skips its blockquotes.
 Each check also runs against fixtures it must reject.
 `scripts/install.sh` runs against temporary home folders: a fresh one, one with an old symlink, and one with a real directory in the way.
+
+## Evaluation
+
+`evals/de-ai-sonnet/` is a scored behavioral evaluation of the skill, built with TEA's Evaluate workflow and `eval-quality`.
+It runs nine behaviors through Claude Sonnet 5.5 with tools disabled, with a seeded defect for each one and a held-out partition.
+`evals/lab/build_corpus.py` generates the contract, probes and mutations from the cases in `evals/de-ai-sonnet/corpus/`.
+`evals/de-ai-sonnet/gap-report.md` holds the results.
+CI runs the model-free `pr` tier against the accepted baseline:
+
+```bash
+npm ci --prefix evals
+npm exec --prefix evals -- tea-evaluate ci --evaluation evals/de-ai-sonnet --tier pr
+```
+
+Live runs use the maintainer's Claude subscription on macOS and run locally.
+

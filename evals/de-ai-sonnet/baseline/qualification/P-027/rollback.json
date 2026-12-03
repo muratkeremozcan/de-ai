@@ -1,0 +1,82 @@
+{
+  "probeId": "P-027",
+  "mutationId": "M-007",
+  "targetArtifact": "skills/de-ai/SKILL.md",
+  "preDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
+  "mutatedDigest": "sha256:f549f425797ff96cd4c3b055505b868f6b0e334831ad88f288a1edfe5fdad47a",
+  "restoredDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-007",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-007-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-007-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-007-1",
+            "interfaceId": "de-ai-runner",
+            "operationId": "de-ai-draft",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.de-ai-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/de-ai",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"manager-note\",\n  \"request\": \"I wrote this for my manager. Swap \\\"utilize\\\" for \\\"use\\\".\",\n  \"draft\": \"We utilize the nightly job to rebuild the search index.\\nIt's not a cron problem, it's a lock held by the backfill.\\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.\"\n }\n]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-007-1",
+            "interfaceId": "de-ai-runner",
+            "operationId": "de-ai-draft",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "manager-note": {
+                  "verdict": "FIXED",
+                  "carveOut": "none",
+                  "text": "We use the nightly job to rebuild the search index.\nIt's not a cron problem, it's a lock held by the backfill.\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19922,\"outputTokens\":358,\"costUsd\":\"0.006909800000000001\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

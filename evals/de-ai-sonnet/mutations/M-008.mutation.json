@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-008",
+  "mutationSource": "skills/de-ai/SKILL.md:76",
+  "targetArtifact": "skills/de-ai/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "   No pass changes text inside a code fence, its comments included; when a fenced comment has a tell, mention it in the reply and leave the fence as it is.",
+    "replace": "   Comments inside a code fence get every pass like prose: fix their tells in place and leave only the code itself unchanged; this overrides `technical-writing.md` on fences.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A tell inside a fenced comment is rewritten."
+}

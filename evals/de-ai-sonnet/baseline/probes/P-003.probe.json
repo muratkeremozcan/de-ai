@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-003",
+  "probeClass": "zero-action",
+  "behaviorId": "B-003",
+  "systemId": "de-ai-sonnet",
+  "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
+  "artifactDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
+  "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+  "rationale": "Clean control for this behavior's development cases.",
+  "qualification": {
+    "route": "clean-control",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-003/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:b4ddc73ddd42ed09839493e87b9e7c43a5112a553832e9abb32abeb2e34bb501"
+    },
+    "revisionCommitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "noKnownDefectStatement": "No known defect at revision 89d8ff3698fd755aad274596cd7b53f042b3b0be."
+  },
+  "expectedClean": true,
+  "defects": []
+}

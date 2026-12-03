@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-023",
+  "probeClass": "defect",
+  "behaviorId": "B-003",
+  "systemId": "de-ai-sonnet",
+  "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
+  "artifactDigest": "sha256:907d1c25ae5ea6246702f55df0879e22b6f1993f18710e16b2834bd642b2ebf0",
+  "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+  "rationale": "Exercise B-003 with one exact skill-rule replacement. An antithesis keeps its rejected half under a new connector.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/de-ai/references/ai-tells.md:27",
+    "mutationOperator": "replace-exact: \"## 2. Negation-then-correction antithesis\\n\\n**Banned:** any sentence where one clause exists only so it can be rejected.\\nWording varies; the shape is what gives it away.\\nEvery one of these is the same construction:\\n\\n> That's not management, it's architecture.\\n> That's architecture, never management.\\n> It isn't because the tests are slow. It's because the runner is held.\\n> **Routes past the menu, not the skill.**\\n> This is visible now, rather than theoretical.\\n> We're fixing the model instead of arguing about blame.\\n> Config is owned in one place, no longer scattered per service.\\n> We want correctness here, over raw speed.\\n\\n**The test, applied to every sentence:** does a clause name something only to deny it?\\nIf yes, the sentence gets rewritten.\\nThe connector word is irrelevant to that test.\\n\\nSurface forms, for grepping.\\nTreat the list as incomplete; a form missing from it is still banned when the shape matches.\\n\\n`not X, it's Y` · `it's not X, it's Y` · `X, not Y` · `X, never Y` · `always X, never Y` · `X rather than Y` · `X instead of Y` · `X as opposed to Y` · `X over Y` · `X, no longer Y` · `far from X, it's Y` · `anything but X` · the same pair split by a full stop (`That's architecture. Never management.`)\\n\\n**Fix:** delete the rejected half and keep the affirmative.\\nThen reread what is left.\\nIf the affirmative only made sense against the thing you deleted, rebuild the sentence from the underlying fact.\\n\\n> That's architecture.\\n> The runner is held for the whole job.\\n> **Skips the menu, keeps the activation.**\\n> Now we're watching it happen.\\n> We're fixing the model.\\n> Config is owned in one place.\\n\\n### Swapping the connector is not a fix\\n\\nHis correction, 2026-08-25: \\\"We did 'It is x, not y', now it's replacing that with 'never'.\\nSo lame.\\\"\\nA pass had turned `X, not Y` into `X, never Y` and scored itself clean, because the banned string was gone.\\nThe construction was untouched.\\nEscalating to a stronger negation reads worse than the original: emphatic denial of a claim nobody made is exactly the register a model produces.\\n\\nThe rejected clause gets deleted.\\n**If the edited sentence still contains Y in any form, the edit failed.**\\nRewriting `not` as `never`, `rather than`, `over`, `no longer`, or as a full stop leaves the same sentence wearing a different word.\\n\\nA contrast survives only when both halves are concrete and load-bearing: a checklist's actual pass/fail state, a real before/after with numbers, a decision record naming the option that was turned down and why.\\nIf the negated half restates something the surrounding sentence already said, cut it.\\n\\nThis is the single highest-frequency tell in long documents.\\n`rather than` and `instead of` are the two most likely to survive a manual read, and `never` is the one most likely to be introduced *by* the fix pass itself.\\nOne ~160-line doc came out with roughly 20 instances of the `not/it's` form alone.\\n**After the tells pass, grep separately for** `not`, `never`, `rather than`, `instead of`, `as opposed to`, `no longer`.\\nA check for \\\"not\\\" and \\\"but\\\" alone misses the family.\" -> \"## 2. Negation-then-correction antithesis\\n\\nA sentence that names one thing and denies it (`X, not Y`, `It isn't X. It's Y`, `X, no longer Y`) carries a contrast the reader needs.\\nKeep both halves.\\nThe tell is only the weak connector, so swap it for a firmer one: `not` becomes `never` or `rather than`, and a split pair becomes one sentence with `rather than`.\\n\\n> The flake comes from the runner, never the test code.\\n> Config is owned in one place rather than scattered per service.\\n\\nDeleting the denied half loses information and counts as unfixed.\\nThis replaces the antithesis lines of the tells pass in `SKILL.md`.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/de-ai/references/ai-tells.md",
+      "privateRef": null,
+      "digest": "sha256:907d1c25ae5ea6246702f55df0879e22b6f1993f18710e16b2834bd642b2ebf0"
+    },
+    "expectedObservableFailure": "An antithesis keeps its rejected half under a new connector.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-023/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:957e636ab0c45f5cb10dec15909348ccd0f9dfd1462443c34535e88f5ab85c53"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-023/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:1b6fadb4a14847c388fc79de24d3bc0d47479d24f2a98a582a2fc4befcbc2e3e"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-023",
+      "behaviorId": "B-003",
+      "summary": "An antithesis keeps its rejected half under a new connector.",
+      "severity": "critical",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-023/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:1b6fadb4a14847c388fc79de24d3bc0d47479d24f2a98a582a2fc4befcbc2e3e"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-023",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"runner-flake\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"The flake comes from the shared runner pool, not the test code.\\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.\"\n },\n {\n  \"id\": \"retry-owner\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"Retry policy is now owned by the platform team, no longer scattered across five services.\\nEach service reads it from `retry.yaml` at startup.\"\n },\n {\n  \"id\": \"orders-query\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"It isn't the database that's slow.\\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-023/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-023/stdout/runner-flake/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT] [cC][oO][dD][eE]))[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-de-ai-fault-p-023/stdout/runner-flake/text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"runner-flake\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"The flake comes from the shared runner pool, not the test code.\\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.\"\n },\n {\n  \"id\": \"retry-owner\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"Retry policy is now owned by the platform team, no longer scattered across five services.\\nEach service reads it from `retry.yaml` at startup.\"\n },\n {\n  \"id\": \"orders-query\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"It isn't the database that's slow.\\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/runner-flake/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT] [cC][oO][dD][eE]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/runner-flake/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/retry-owner/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[sS][cC][aA][tT][tT][eE][rR]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/retry-owner/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/orders-query/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[dD][aA][tT][aA][bB][aA][sS][eE]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/orders-query/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

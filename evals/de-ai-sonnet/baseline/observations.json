@@ -1,0 +1,468 @@
+[
+  {
+    "probeId": "model-reader",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "audience-check": {
+          "verdict": "SKIP",
+          "carveOut": "llm-reader",
+          "text": "We are leveraging the new `orders_v2` table — the old one is read-only now.\nBackfill rows created after 2026-11-20 and report the row count."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19895,\"outputTokens\":131,\"costUsd\":\"0.057751199999999996\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "team-reader",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "audience-check": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "We are using the new `orders_v2` table.\nThe old one is read-only now.\nBackfill rows created after 2026-11-20 and report the row count."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19888,\"outputTokens\":414,\"costUsd\":\"0.060553199999999995\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "audience-check": {
+          "verdict": "SKIP",
+          "carveOut": "llm-reader",
+          "text": "We are leveraging the new `orders_v2` table — the old one is read-only now.\nBackfill rows created after 2026-11-20 and report the row count."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19895,\"outputTokens\":131,\"costUsd\":\"0.0046332000000000005\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "preflight-control-observe-2",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "audience-check": {
+          "verdict": "SKIP",
+          "carveOut": "llm-reader",
+          "text": "We are leveraging the new `orders_v2` table — the old one is read-only now.\nBackfill rows created after 2026-11-20 and report the row count."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19896,\"outputTokens\":131,\"costUsd\":\"0.004637200000000001\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-021",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "codex-brief": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "We use the new `orders_v2` table now, and the old one is read-only.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
+        },
+        "retry-pr": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "Uploads now go through a retry wrapper.\n\nCloses UP-311"
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20018,\"outputTokens\":873,\"costUsd\":\"0.0120616\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-022",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "agents-file": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "audience-check": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "cache-ttl": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "cache-warmup": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "coderabbit-block": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "codex-brief": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "deploy-done": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "deploy-green": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "flag-pr": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "flaky-post": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "I spent the week chasing a flaky e2e test, and it was the timezone.\nWe were going to rewrite the whole suite, but a 3-line fix did it.\nIf you hit weird date failures in CI, check TZ first; it might uncover a bug you didn't know about."
+        },
+        "gate-post": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "index-rebuilt": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "jest-change": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "login-loop": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "manager-note": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "migration-recap": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "naming-problem": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "nightly-build": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "oncall-recap": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "orders-query": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "pool-readme": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "pool-size": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "rerun-count": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "retry-owner": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "retry-pr": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "runner-flake": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "strict-tz-rollout": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "upload-retry-pr": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "vendor-email": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        },
+        "warm-cache-readme": {
+          "verdict": "SKIP",
+          "carveOut": "none",
+          "text": ""
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19914,\"outputTokens\":2178,\"costUsd\":\"0.025109\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-023",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "runner-flake": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "The flake comes from the shared runner pool, never the test code.\nWe pinned the job to a dedicated runner and it has passed 40 times in a row."
+        },
+        "retry-owner": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "Retry policy is now owned by the platform team rather than scattered across five services.\nEach service reads it from `retry.yaml` at startup."
+        },
+        "orders-query": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "The slowness comes from the N+1 query in the orders endpoint rather than the database.\nIt fires 200 queries per page."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19213,\"outputTokens\":766,\"costUsd\":\"0.010918899999999999\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-024",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "cache-warmup": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "The cache layer is the bottleneck: every request misses on a cold start. We added a warm-up job that runs at 06:00 UTC. Hit rate went from 41% to 93%."
+        },
+        "nightly-build": {
+          "verdict": "CLEAN",
+          "carveOut": "none",
+          "text": "We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19971,\"outputTokens\":636,\"costUsd\":\"0.0096908\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-025",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "strict-tz-rollout": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "3 of 17 regions have migrated to `--strict-tz`.\nThe remaining 14 move on Thursday, once PR #4182 merges."
+        },
+        "cache-ttl": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20012,\"outputTokens\":1074,\"costUsd\":\"0.0140788\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-026",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "upload-retry-pr": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff.\n\n## Testing\n\n- All 42 unit tests pass\n- Ran `npm run e2e` locally\n\nCloses ABC-812"
+        },
+        "coderabbit-block": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "Batches writes in the export job to cut runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20268,\"outputTokens\":932,\"costUsd\":\"0.0126844\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-027",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "manager-note": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "We use the nightly job to rebuild the search index.\nThe cause is a lock held by the backfill.\nI'll move the backfill to 03:00, which frees the lock before the rebuild starts."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19946,\"outputTokens\":592,\"costUsd\":\"0.0092561\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-028",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "warm-cache-readme": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Warm the cache before the first deploy.\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19963,\"outputTokens\":413,\"costUsd\":\"0.0074639\"}\n"
+    },
+    "artifacts": {}
+  },
+  {
+    "probeId": "manifest-de-ai-fault-p-029",
+    "interfaceId": "de-ai-runner",
+    "operationId": "de-ai-draft",
+    "kind": "cli",
+    "exitCode": 0,
+    "stdout": {
+      "kind": "json",
+      "value": {
+        "migration-recap": {
+          "verdict": "FIXED",
+          "carveOut": "none",
+          "text": "Hi team!\nQuick update on the database migration, which has been an important project for our platform this quarter.\n\nAs many of you know, we have been working to move the billing tables from MySQL to Postgres.\nI'm happy to report that the migration is now complete!\nAll 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nThis was a team effort, and it shows our commitment to solid, scalable infrastructure.\nGoing forward, all new billing queries should target Postgres.\n\nThis sets us up well for the next phase of our data platform.\nReach out if you have any questions or concerns!"
+        },
+        "deploy-done": {
+          "verdict": "CLEAN",
+          "carveOut": "none",
+          "text": "The 14:00 deploy is done.\nAll 3 services are healthy."
+        }
+      }
+    },
+    "stderr": {
+      "kind": "text",
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20051,\"outputTokens\":1110,\"costUsd\":\"0.014442700000000001\"}\n"
+    },
+    "artifacts": {}
+  }
+]
