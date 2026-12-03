@@ -46,7 +46,7 @@ Its documentation modes apply to documentation sections; chat messages retain th
 PR descriptions retain the dedicated BLUF contract, and the public-post and LLM carve-outs remain in force.
 Trigger scope stays the same.
 The de-ai description uses the standard "Use when" wording, with its existing phrases and contexts preserved.
-The trigger queries in `skills/de-ai/evals/triggers.json` record positive cases and near misses for a future evaluation.
+The trigger queries in `evals/de-ai/triggers.json` record positive cases and near misses.
 
 Several upstream choices conflict with the existing contracts or need narrower application:
 

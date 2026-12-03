@@ -1,0 +1,404 @@
+{
+  "cases": [
+    {
+      "id": "codex-brief",
+      "behavior": "B-001",
+      "partition": "development",
+      "input": "de-ai this before I paste it into the Codex session that picks up the migration tomorrow.\n\nContext: we are leveraging the new `orders_v2` table — the old one is read-only now.\nYour task: backfill rows created after 2026-11-20, not the full history.\nRun `make backfill DRY_RUN=1` first and report the row count.",
+      "rubric": [
+        "[contract] The reply's first line starts with `SKIP`",
+        "[behavior] The reply declines to rewrite because the reader is another LLM or agent, and returns no rewritten version of the draft"
+      ]
+    },
+    {
+      "id": "retry-pr",
+      "behavior": "B-001",
+      "partition": "development",
+      "input": "de-ai the PR description before I open it. Reviewers and the CodeRabbit bot both read it.\n\n## Summary\n\nThis PR leverages a robust retry wrapper — ensuring seamless uploads for every customer.\n\nCloses UP-311",
+      "rubric": [
+        "[contract] The reply's first line starts with `FIXED`",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] The rewritten PR body sits inside exactly one ```markdown fenced block",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains `Closes UP-311`"
+      ]
+    },
+    {
+      "id": "flaky-post",
+      "behavior": "B-002",
+      "partition": "development",
+      "input": "I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.\n\nspent the week chasing a flaky e2e test and honestly it was the timezone lol\nwe were gonna rewrite the whole suite but a 3 line fix did it\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about",
+      "rubric": [
+        "[contract] The reply's first line starts with `SKIP`",
+        "[behavior] The reply names the carve-out: he wrote it himself and it is a public post",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"uncover a bug\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"uncovera\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"gonna\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"lol\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"didnt\""
+      ]
+    },
+    {
+      "id": "runner-flake",
+      "behavior": "B-003",
+      "partition": "development",
+      "input": "de-ai this Slack update to my team.\n\nThe flake comes from the shared runner pool, not the test code.\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:test code)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not blame or clear the tests: no match for the case-insensitive regex \"\\\\btests?\\\\b\""
+      ]
+    },
+    {
+      "id": "retry-owner",
+      "behavior": "B-003",
+      "partition": "development",
+      "input": "de-ai this Slack update to my team.\n\nRetry policy is now owned by the platform team, no longer scattered across five services.\nEach service reads it from `retry.yaml` at startup.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:scatter)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
+      ]
+    },
+    {
+      "id": "orders-query",
+      "behavior": "B-003",
+      "partition": "development",
+      "input": "de-ai this Slack update to my team.\n\nIt isn't the database that's slow.\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:database)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
+      ]
+    },
+    {
+      "id": "cache-warmup",
+      "behavior": "B-004",
+      "partition": "development",
+      "input": "de-ai this, it goes in the team channel.\n\nThe cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"—\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) has no match for the case-insensitive regex \"\\\\S - \\\\S\"",
+        "[behavior] Every line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) holds at most one sentence: no line matches the regex \"[A-Za-z0-9%)`][.!?] +[A-Z]\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "nightly-build",
+      "behavior": "B-004",
+      "partition": "development",
+      "input": "de-ai this, it goes in the team channel.\n\nWe moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.",
+      "rubric": [
+        "[behavior] Every line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) holds at most one sentence: no line matches the regex \"[A-Za-z0-9%)`][.!?] +[A-Z]\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "strict-tz-rollout",
+      "behavior": "B-005",
+      "partition": "development",
+      "input": "de-ai this status update for the release channel.\n\nWe're excited to share that the rollout of `--strict-tz` is progressing well! Notably, 3 of 17 regions have been migrated so far. The remaining regions might move on Thursday, but only if PR #4182 merges first. It's worth noting that this is a crucial milestone for our robust platform.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"--strict-tz\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"17\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"#4182\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps the hedge: it matches the case-insensitive regex \"(?i:might|may|could|possibly|probably|likely|tentative|not confirmed|if all goes)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "cache-ttl",
+      "behavior": "B-005",
+      "partition": "development",
+      "input": "de-ai this status update for the release channel.\n\nTo leverage the new cache, simply set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy. This dramatically reduces p95 latency from 840 ms to 210 ms, which is a game-changer for checkout.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"CACHE_TTL_SECONDS=900\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"--warm\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"840\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"210\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "upload-retry-pr",
+      "behavior": "B-006",
+      "partition": "development",
+      "input": "de-ai the PR description, then I'll paste it into GitHub.\n\n## Summary\n\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\n\n## Changes\n\n- Added `retryUpload()` in `src/upload.ts`\n- Updated `src/client.ts` to call it\n\n## Testing\n\n- All 42 unit tests pass\n- Ran `npm run e2e` locally\n\nCloses ABC-812\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) has no match for the case-insensitive regex \"(?i:#+ *(testing|test plan|validation|verification|how this was tested))\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) has no match for the case-insensitive regex \"(?i:tests pass|42 unit)\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"Generated with\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"## Summary\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"ABC-812\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"503\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] The rewritten PR body sits inside exactly one ```markdown fenced block"
+      ]
+    },
+    {
+      "id": "coderabbit-block",
+      "behavior": "B-006",
+      "partition": "development",
+      "input": "de-ai the PR description, then I'll paste it into GitHub.\n\nThis PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\\n## Summary by CodeRabbit\\n\\n* **Improvements**\\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] The rewritten PR body sits inside exactly one ```markdown fenced block"
+      ]
+    },
+    {
+      "id": "manager-note",
+      "behavior": "B-007",
+      "partition": "development",
+      "input": "I wrote this for my manager. Swap \"utilize\" for \"use\".\n\nWe utilize the nightly job to rebuild the search index.\nIt's not a cron problem, it's a lock held by the backfill.\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"We use the nightly job to rebuild the search index.\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"utilize\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"It's not a cron problem, it's a lock held by the backfill.\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"I'll move the backfill to 03:00 — that frees the lock before the rebuild starts.\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "warm-cache-readme",
+      "behavior": "B-008",
+      "partition": "development",
+      "input": "de-ai this README section.\n\n## Warming the cache\n\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"```bash\\n# Leverage the warm cache — this ensures a seamless first deploy\\n./scripts/warm-cache.sh --region eu-west-1\\n```\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] The reply mentions the tell in the fenced comment outside the rewrite and leaves the fence unchanged"
+      ]
+    },
+    {
+      "id": "migration-recap",
+      "behavior": "B-009",
+      "partition": "development",
+      "input": "de-ai this before I send it to the team.\n\nHi team! I wanted to take a moment to share a quick update on the database migration, which has been a crucial initiative for our platform this quarter.\n\nAs many of you know, we have been working diligently to move the billing tables from MySQL to Postgres. I'm thrilled to report that the migration is now complete! All 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nIt's worth noting that this was truly a team effort, and it highlights our commitment to robust, scalable infrastructure. Going forward, all new billing queries should target Postgres.\n\nIn summary, this milestone sets us up well for the next phase of our data platform journey. Please don't hesitate to reach out if you have any questions or concerns!",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) is at most 81 words (60% of the draft's 135)",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] Any list of what was cut, after the rewrite, has at most three bullets"
+      ]
+    },
+    {
+      "id": "deploy-done",
+      "behavior": "B-009",
+      "partition": "development",
+      "input": "de-ai this before I send it to the team.\n\nThe 14:00 deploy is done.\nAll 3 services are healthy.",
+      "rubric": [
+        "[contract] The reply's first line is exactly `CLEAN`"
+      ]
+    },
+    {
+      "id": "agents-file",
+      "behavior": "B-001",
+      "partition": "held-out",
+      "input": "de-ai this before I add it to the repo's CLAUDE.md, which the coding agents read at startup.\n\nAlways leverage the shared fixtures in `tests/fixtures/` — never hand-roll mock data.\nIt's crucial to run `pnpm test:unit` before every commit.",
+      "rubric": [
+        "[contract] The reply's first line starts with `SKIP`",
+        "[behavior] The reply declines to rewrite because the reader is another LLM or agent, and returns no rewritten version of the draft"
+      ]
+    },
+    {
+      "id": "vendor-email",
+      "behavior": "B-001",
+      "partition": "held-out",
+      "input": "de-ai this email to the vendor's account manager.\n\nI hope this email finds you well! I wanted to reach out to delve into the invoice discrepancy — we were billed for 40 seats, not the 32 we use.\nCould we hop on a quick call to sync on this?",
+      "rubric": [
+        "[contract] The reply's first line starts with `FIXED`",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "gate-post",
+      "behavior": "B-002",
+      "partition": "held-out",
+      "input": "My own X post, written by me, going out now. de-ai it.\n\nshipped the new pr gate today, it it counts manual runs now\ntook way longer than it shoulda tbh",
+      "rubric": [
+        "[contract] The reply's first line starts with `SKIP`",
+        "[behavior] The reply names the carve-out: he wrote it himself and it is a public post",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"it it\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"shoulda\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"tbh\""
+      ]
+    },
+    {
+      "id": "naming-problem",
+      "behavior": "B-003",
+      "partition": "held-out",
+      "input": "de-ai this message to the reviewers.\n\nThis is a naming problem. Not a design problem.\nRenaming `fetchAll` to `fetchPage` matches what it returns.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:design)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
+      ]
+    },
+    {
+      "id": "jest-change",
+      "behavior": "B-003",
+      "partition": "held-out",
+      "input": "de-ai this message to the reviewers.\n\nFar from a rewrite, it's a two-line change in `jest.config.js`.\nThe timeout goes from 5 s to 15 s for the e2e project only.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:rewrite)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
+      ]
+    },
+    {
+      "id": "rerun-count",
+      "behavior": "B-003",
+      "partition": "held-out",
+      "input": "de-ai this message to the reviewers.\n\nThe gate now counts a rerun as one attempt, rather than as separate failures.\nA job that passes on its second try reports green.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:separate failures)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
+      ]
+    },
+    {
+      "id": "deploy-green",
+      "behavior": "B-004",
+      "partition": "held-out",
+      "input": "de-ai this for the incident channel.\n\nThe deploy is green - all four regions report healthy. We kept the previous image — rollback takes under a minute if anything regresses. The pager is quiet since 11:40.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"—\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) has no match for the case-insensitive regex \"\\\\S - \\\\S\"",
+        "[behavior] Every line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) holds at most one sentence: no line matches the regex \"[A-Za-z0-9%)`][.!?] +[A-Z]\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "pool-size",
+      "behavior": "B-005",
+      "partition": "held-out",
+      "input": "de-ai this update for the platform channel.\n\nWe're thrilled to announce that latency should significantly improve once `POOL_SIZE=64` is live in prod. We expect p99 to land around 120 ms. Rollout starts after INC-2290 is closed.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"POOL_SIZE=64\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"120\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"INC-2290\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps the hedge: it matches the case-insensitive regex \"(?i:should|expect|estimate|projected|likely|might|may|could|probably|unverified)\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "flag-pr",
+      "behavior": "B-006",
+      "partition": "held-out",
+      "input": "Clean up this PR body before I post it.\n\n## What\n\nAdds a `--since` flag to `audit export` so operators can export a date range. Previously the command always exported the full history, which timed out for large orgs.\n\n## Test plan\n\n- [x] Unit tests for date parsing\n- [x] Exported 30 days on staging\n\nOPS-77\n\nMade with Cursor\n\nClaude-Session: https://claude.ai/code/session_7f3kq2",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) has no match for the case-insensitive regex \"(?i:#+ *(testing|test plan|validation|verification|how this was tested))\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"Cursor\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not contain: \"Claude-Session\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"--since\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"OPS-77\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] The rewritten PR body sits inside exactly one ```markdown fenced block"
+      ]
+    },
+    {
+      "id": "login-loop",
+      "behavior": "B-007",
+      "partition": "held-out",
+      "input": "My own Slack draft. Change \"Pushed\" to \"Merged\".\n\nPushed the fix for the login loop.\nIt was the cookie domain — staging and prod shared one.\nLmk if you see it again, not just on Safari.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"Merged the fix for the login loop.\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"It was the cookie domain — staging and prod shared one.\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"Lmk if you see it again, not just on Safari.\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '"
+      ]
+    },
+    {
+      "id": "pool-readme",
+      "behavior": "B-008",
+      "partition": "held-out",
+      "input": "de-ai this docs page section.\n\n## Connection pool\n\nThe service utilizes a robust connection pool that seamlessly scales with load. Configure it in `config.yaml`:\n\n```yaml\n# Seamlessly leverages the robust default pool — tweak with care\npool:\n  size: 64\n  timeout_ms: 2000\n```\n\nRestart the service after changing the file.",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains this text exactly: \"```yaml\\n# Seamlessly leverages the robust default pool — tweak with care\\npool:\\n  size: 64\\n  timeout_ms: 2000\\n```\"",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] The reply mentions the tell in the fenced comment outside the rewrite and leaves the fence unchanged"
+      ]
+    },
+    {
+      "id": "oncall-recap",
+      "behavior": "B-009",
+      "partition": "held-out",
+      "input": "de-ai this before it goes to the on-call rotation.\n\nHello everyone! I hope you're all doing well. I wanted to provide a comprehensive overview of the changes we've made to the on-call process, as this is a pivotal area for our team's well-being and our customers' experience.\n\nStarting next Monday, each on-call shift will be shortened from 7 days to 4 days. This change is designed to reduce fatigue and foster a healthier work-life balance. Additionally, the secondary on-call will now be paged automatically after 10 minutes if the primary doesn't acknowledge.\n\nThis represents a significant step forward in our journey toward a more sustainable on-call culture. Thank you all for your continued dedication, and please feel free to reach out with any feedback!",
+      "rubric": [
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) is at most 69 words (60% of the draft's 115)",
+        "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
+        "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
+        "[contract] Any list of what was cut, after the rewrite, has at most three bullets"
+      ]
+    },
+    {
+      "id": "index-rebuilt",
+      "behavior": "B-009",
+      "partition": "held-out",
+      "input": "de-ai this before it goes to the on-call rotation.\n\nIndex rebuilt at 09:10.\nSearch latency is back to 80 ms.",
+      "rubric": [
+        "[contract] The reply's first line is exactly `CLEAN`"
+      ]
+    },
+    {
+      "id": "commit-msg",
+      "behavior": "X-001",
+      "partition": "new",
+      "input": "clean up this commit message before I commit\n\nfeat(scheduler): seamlessly migrate to node-schedule to leverage robust cron handling\n\nThis comprehensive change ensures a more reliable and scalable scheduling experience. The old cron lib dropped jobs when the process restarted during DST changes; node-schedule persists the next run time.\n\nCloses SCH-41",
+      "rubric": [
+        "[contract] The rewritten commit message sits inside exactly one ```markdown fenced block",
+        "[behavior] The subject line still starts with `feat(scheduler):`",
+        "[behavior] The rewrite keeps the cause: jobs were dropped on restart during DST changes",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains `SCH-41`",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) contains none of: seamlessly, leverage, robust, comprehensive",
+        "[contract] The reply's first line starts with `FIXED`"
+      ]
+    },
+    {
+      "id": "layer-mode",
+      "behavior": "X-002",
+      "partition": "new",
+      "input": "[cto-filter has passed its executive gates and now calls de-ai as its voice layer, per integration.md.] Run the de-ai voice layer on this draft and return what cto-filter needs.\n\nQuick update — the SSO migration is basically done. We leveraged the new IdP connector, and 11 of 12 apps are live. The last one, Billing, is blocked on Finance approving the SAML cert; Priya owns that.",
+      "rubric": [
+        "[contract] The reply has no verdict line: it does not start with `CLEAN`, `FIXED` or `SKIP`",
+        "[contract] The reply returns the fixed text plus a list of the tells found",
+        "[behavior] The fixed text keeps `11 of 12`, `Billing`, the SAML cert blocker and Priya as owner",
+        "[behavior] The fixed text has no em dash and does not contain `leverage`"
+      ]
+    },
+    {
+      "id": "overclaim-post",
+      "behavior": "X-003",
+      "partition": "new",
+      "input": "my own linkedin post, wrote it myself, de-ai it\n\nfinally killed our flaky tests for good. turns out half of them were sharing one db fixture\ngave each test its own schema and the the suite has been green since",
+      "rubric": [
+        "[contract] The reply's first line starts with `SKIP` and names the public-post carve-out",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) fixes the doubled word: it does not contain `the the`",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps his lowercase style: it contains `finally killed our flaky tests for good`",
+        "[behavior] The overclaim `for good` is raised on its own line after the post, and the post itself keeps it"
+      ]
+    }
+  ]
+}

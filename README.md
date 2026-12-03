@@ -9,7 +9,8 @@ PR descriptions get a BLUF of the what and the why, no testing section and no to
 - `skills/de-ai/references/technical-writing.md`: technical clarity checks and documentation purposes, loaded for technical prose.
 - `skills/de-ai/references/pr-descriptions.md`: PR description and commit message rules.
 - `skills/de-ai/references/integration.md`: how `cto-filter` and `communication-filter` call this skill as their voice layer.
-- `skills/de-ai/evals/triggers.json`: trigger queries for future evaluation; these are separate from the contract tests.
+- `evals/de-ai/`: bmad-eval cases, trigger queries and the script that builds the cases from the TEA corpus.
+- `evals/suites/de-ai-routing/`: routing queries that check de-ai loads beside the other installed skills.
 - `scripts/install.sh`: links the skill into each host's discovery folder.
 - `docs/source-provenance.md`: where the skill came from.
 - `docs/upstream-comparison.md`: the Unslop and technical-writing comparison and adoption decisions.
@@ -51,4 +52,7 @@ npm exec --prefix evals -- tea-evaluate ci --evaluation evals/de-ai-sonnet --tie
 ```
 
 Live runs use the maintainer's Claude subscription on macOS and run locally.
+
+`evals/de-ai/` holds a second pass with `bmad-eval`: the skill against the bare model, trigger and routing checks, and two skill changes measured against the prior version.
+Its `README.md` has the results and the rerun commands.
 

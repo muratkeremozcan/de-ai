@@ -1,0 +1,42 @@
+[
+  {
+    "query": "tidy up my commit msg pls:\n\nfix(auth): Comprehensive overhaul to robustly handle token refresh edge cases, ensuring a seamless login experience",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "shorten this email to my landlord before I send it:\n\nDear Mr. Lee, I hope this message finds you well. I am writing to kindly bring to your attention that the kitchen faucet has unfortunately been leaking for approximately two weeks now.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "rewrite this release note so it doesn't read like marketing copy:\n\nWe're thrilled to unveil a game-changing export experience that empowers teams to unlock seamless insights.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "this PR body is way too long, trim it before I post:\n\n## Summary\nThis PR introduces a comprehensive refactor of the billing module, leveraging a robust strategy pattern.\n## Testing\nAll tests pass.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "write unit tests for the parseCommitMessage function in src/git.ts",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "explain the difference between a squash merge and a rebase merge",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "fix the typo in the variable name recieveTimeout in src/client.ts",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "turn these bullet notes into a 10-slide deck: Q1 goals, burn-in gate, flaky test budget",
+    "expect": "slides-from-text",
+    "also_ok": []
+  }
+]
