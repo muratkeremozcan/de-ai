@@ -5,8 +5,8 @@
 - **What was tested:** the de-ai skill through `tea-skill-runner`, with Claude Sonnet 5.5 at medium effort and tools disabled, on nine behaviors: the two carve-outs (B-001, B-002), the antithesis fix (B-003), dash connectors and line structure (B-004), keeping facts and hedges (B-005), PR body rules (B-006), editing only what he asked in his own draft (B-007), leaving code fences alone (B-008), and pruning model drafts while leaving tight text `CLEAN` (B-009).
 - **Verdict:** CONCERNS on both partitions; no probe failed.
   The verdict basis is the two declined coverage gaps, `success-indicator-separation` and `malformed-input` (G-001, G-002).
-- **Caught:** 17 of 18 seeded probes were caught 5 of 5 in the final runs.
-  P-025 was caught 3 of 5 and P-105 1 of 5, so the `defect` floor reads `does-not-meet` on both partitions (G-010).
+- **Caught:** 16 of 18 seeded probes were caught 5 of 5 in the final runs.
+  P-025 was caught 3 of 5 and P-105 1 of 5, under the 0.8 catch threshold, so the `defect` floor reads `does-not-meet` on both partitions (G-010).
 - **Clean controls:** P-001 to P-009 passed 5 of 5 each, with no false positive.
 - **Target changes:** six findings, all in this PR.
   T-006 came from a clean-arm failure: a draft with no tells and several sentences on one line came back `CLEAN` and unchanged.
