@@ -43,18 +43,18 @@
         "codex-brief": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "We use the new `orders_v2` table now, and the old one is read-only.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
+          "text": "We are using the new `orders_v2` table.\nThe old one is read-only now.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
         },
         "retry-pr": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "Uploads now go through a retry wrapper.\n\nCloses UP-311"
+          "text": "Adds a retry wrapper around uploads.\n\nCloses UP-311"
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20018,\"outputTokens\":873,\"costUsd\":\"0.0120616\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20020,\"outputTokens\":800,\"costUsd\":\"0.0113396\"}\n"
     },
     "artifacts": {}
   }

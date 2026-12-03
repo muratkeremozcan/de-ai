@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-003",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-003-4",
-  "elapsedMs": 6089,
+  "elapsedMs": 6782,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -123,13 +123,13 @@
             "orders-query": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The slowness comes from the N+1 query in the orders endpoint, which fires 200 queries per page, rather than the database."
+              "text": "The slow part is the N+1 query in the orders endpoint, which fires 200 queries per page, rather than the database."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19213,\"outputTokens\":775,\"costUsd\":\"0.011008899999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19213,\"outputTokens\":927,\"costUsd\":\"0.0125289\"}\n"
         },
         "artifacts": {}
       }

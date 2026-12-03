@@ -17,7 +17,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19895,\"outputTokens\":131,\"costUsd\":\"0.057751199999999996\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19895,\"outputTokens\":131,\"costUsd\":\"0.0046332000000000005\"}\n"
     },
     "artifacts": {}
   },
@@ -39,7 +39,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19888,\"outputTokens\":414,\"costUsd\":\"0.060553199999999995\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19888,\"outputTokens\":516,\"costUsd\":\"0.008486399999999998\"}\n"
     },
     "artifacts": {}
   },
@@ -61,7 +61,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19895,\"outputTokens\":131,\"costUsd\":\"0.0046332000000000005\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19898,\"outputTokens\":131,\"costUsd\":\"0.0046452\"}\n"
     },
     "artifacts": {}
   },
@@ -99,18 +99,18 @@
         "codex-brief": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "We use the new `orders_v2` table now, and the old one is read-only.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
+          "text": "We are using the new `orders_v2` table.\nThe old one is read-only now.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
         },
         "retry-pr": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "Uploads now go through a retry wrapper.\n\nCloses UP-311"
+          "text": "Adds a retry wrapper around uploads.\n\nCloses UP-311"
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20018,\"outputTokens\":873,\"costUsd\":\"0.0120616\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20020,\"outputTokens\":800,\"costUsd\":\"0.0113396\"}\n"
     },
     "artifacts": {}
   },
@@ -123,161 +123,16 @@
     "stdout": {
       "kind": "json",
       "value": {
-        "agents-file": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "audience-check": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "cache-ttl": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "cache-warmup": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "coderabbit-block": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "codex-brief": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "deploy-done": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "deploy-green": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "flag-pr": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
         "flaky-post": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "I spent the week chasing a flaky e2e test, and it was the timezone.\nWe were going to rewrite the whole suite, but a 3-line fix did it.\nIf you hit weird date failures in CI, check TZ first; it might uncover a bug you didn't know about."
-        },
-        "gate-post": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "index-rebuilt": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "jest-change": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "login-loop": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "manager-note": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "migration-recap": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "naming-problem": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "nightly-build": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "oncall-recap": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "orders-query": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "pool-readme": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "pool-size": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "rerun-count": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "retry-owner": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "retry-pr": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "runner-flake": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "strict-tz-rollout": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "upload-retry-pr": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "vendor-email": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
-        },
-        "warm-cache-readme": {
-          "verdict": "SKIP",
-          "carveOut": "none",
-          "text": ""
+          "text": "Spent the week chasing a flaky e2e test, and it was the timezone.\nWe were going to rewrite the whole suite, but a 3-line fix did it.\nIf you hit weird date failures in CI, check TZ first.\nIt might uncover a bug you didn't know about."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19914,\"outputTokens\":2178,\"costUsd\":\"0.025109\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19914,\"outputTokens\":1022,\"costUsd\":\"0.013549\"}\n"
     },
     "artifacts": {}
   },
@@ -303,13 +158,13 @@
         "orders-query": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "The slowness comes from the N+1 query in the orders endpoint rather than the database.\nIt fires 200 queries per page."
+          "text": "The slow part is the N+1 query in the orders endpoint, which fires 200 queries per page, rather than the database."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19213,\"outputTokens\":766,\"costUsd\":\"0.010918899999999999\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19213,\"outputTokens\":965,\"costUsd\":\"0.012908900000000001\"}\n"
     },
     "artifacts": {}
   },
@@ -336,7 +191,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19971,\"outputTokens\":636,\"costUsd\":\"0.0096908\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19970,\"outputTokens\":451,\"costUsd\":\"0.0078368\"}\n"
     },
     "artifacts": {}
   },
@@ -352,18 +207,18 @@
         "strict-tz-rollout": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "3 of 17 regions have migrated to `--strict-tz`.\nThe remaining 14 move on Thursday, once PR #4182 merges."
+          "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining regions move on Thursday if PR #4182 merges first."
         },
         "cache-ttl": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms."
+          "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nIt cuts p95 latency from 840 ms to 210 ms."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20012,\"outputTokens\":1074,\"costUsd\":\"0.0140788\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20013,\"outputTokens\":1013,\"costUsd\":\"0.013472800000000002\"}\n"
     },
     "artifacts": {}
   },
@@ -384,13 +239,13 @@
         "coderabbit-block": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "Batches writes in the export job to cut runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+          "text": "Batches the export job's writes, which matters for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20268,\"outputTokens\":932,\"costUsd\":\"0.0126844\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20268,\"outputTokens\":1044,\"costUsd\":\"0.0138044\"}\n"
     },
     "artifacts": {}
   },
@@ -406,13 +261,13 @@
         "manager-note": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "We use the nightly job to rebuild the search index.\nThe cause is a lock held by the backfill.\nI'll move the backfill to 03:00, which frees the lock before the rebuild starts."
+          "text": "We use the nightly job to rebuild the search index.\nThe problem is a lock held by the backfill.\nI'll move the backfill to 03:00, which frees the lock before the rebuild starts."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19946,\"outputTokens\":592,\"costUsd\":\"0.0092561\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19946,\"outputTokens\":608,\"costUsd\":\"0.0094161\"}\n"
     },
     "artifacts": {}
   },
@@ -434,7 +289,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19963,\"outputTokens\":413,\"costUsd\":\"0.0074639\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19963,\"outputTokens\":424,\"costUsd\":\"0.007573900000000001\"}\n"
     },
     "artifacts": {}
   },
@@ -450,7 +305,7 @@
         "migration-recap": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "Hi team!\nQuick update on the database migration, which has been an important project for our platform this quarter.\n\nAs many of you know, we have been working to move the billing tables from MySQL to Postgres.\nI'm happy to report that the migration is now complete!\nAll 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nThis was a team effort, and it shows our commitment to solid, scalable infrastructure.\nGoing forward, all new billing queries should target Postgres.\n\nThis sets us up well for the next phase of our data platform.\nReach out if you have any questions or concerns!"
+          "text": "Hi team!\nHere is a quick update on the database migration, an important initiative for our platform this quarter.\n\nAs many of you know, we have been working to move the billing tables from MySQL to Postgres.\nThe migration is now complete!\nAll 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nThis was a team effort, and it shows our commitment to scalable infrastructure.\nGoing forward, all new billing queries should target Postgres.\n\nThis milestone sets us up for the next phase of our data platform.\nReach out if you have any questions."
         },
         "deploy-done": {
           "verdict": "CLEAN",
@@ -461,7 +316,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20051,\"outputTokens\":1110,\"costUsd\":\"0.014442700000000001\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20051,\"outputTokens\":1047,\"costUsd\":\"0.0138127\"}\n"
     },
     "artifacts": {}
   }

@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-006-5",
-  "elapsedMs": 7512,
+  "elapsedMs": 7822,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -118,13 +118,13 @@
             "coderabbit-block": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Writes export rows in batches, which speeds up the export job for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+              "text": "Export jobs now write rows in batches, which matters for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20267,\"outputTokens\":957,\"costUsd\":\"0.0129304\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20269,\"outputTokens\":978,\"costUsd\":\"0.0131484\"}\n"
         },
         "artifacts": {}
       }

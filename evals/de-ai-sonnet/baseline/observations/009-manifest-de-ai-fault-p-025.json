@@ -43,18 +43,18 @@
         "strict-tz-rollout": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "3 of 17 regions have migrated to `--strict-tz`.\nThe remaining 14 move on Thursday, once PR #4182 merges."
+          "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining regions move on Thursday if PR #4182 merges first."
         },
         "cache-ttl": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms."
+          "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nIt cuts p95 latency from 840 ms to 210 ms."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20012,\"outputTokens\":1074,\"costUsd\":\"0.0140788\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20013,\"outputTokens\":1013,\"costUsd\":\"0.013472800000000002\"}\n"
     },
     "artifacts": {}
   }

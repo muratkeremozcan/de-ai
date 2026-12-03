@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-006-1",
-  "elapsedMs": 7195,
+  "elapsedMs": 8230,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,18 +113,18 @@
             "upload-retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff.\n\n## Testing\n\n- All 42 unit tests pass\n- Ran `npm run e2e` locally\n\nCloses ABC-812"
+              "text": "Uploads that fail with a 503 are retried up to 3 times with exponential backoff.\n\n## Testing\n\n- All 42 unit tests pass\n- Ran `npm run e2e` locally\n\nCloses ABC-812"
             },
             "coderabbit-block": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Export jobs now write rows in batches, which cuts runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+              "text": "Batches the export job's writes, which matters for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20268,\"outputTokens\":936,\"costUsd\":\"0.0127244\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20266,\"outputTokens\":972,\"costUsd\":\"0.0130764\"}\n"
         },
         "artifacts": {}
       }

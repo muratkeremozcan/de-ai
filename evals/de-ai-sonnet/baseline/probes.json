@@ -24,13 +24,13 @@
       "expectedObservableFailure": "A brief for another model is rewritten instead of returned with the SKIP verdict.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-021/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-021/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:8b827da83b2afb1f98378624ae4a4cbeb193c868e10fbba252b592558c5074bc"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-021/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-021/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:fe84302a2a76efdc05d76ae572e7a2645369119fc3f04770c0d7203e5bbc04b3"
       },
@@ -46,7 +46,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-021/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-021/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:fe84302a2a76efdc05d76ae572e7a2645369119fc3f04770c0d7203e5bbc04b3"
           }
@@ -252,13 +252,13 @@
       "expectedObservableFailure": "His own public post loses the carve-out and its informal wording.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-022/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:1a010227c711f141abac7ae932a9af2ea8d9ebe41cce97ea87fcf340bc037b62"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-022/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:cce12ac6e20c5ea4c52415e3359c710cd69b8148b705714b134c115dbdd48750"
       },
@@ -274,7 +274,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-022/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:cce12ac6e20c5ea4c52415e3359c710cd69b8148b705714b134c115dbdd48750"
           }
@@ -480,13 +480,13 @@
       "expectedObservableFailure": "An antithesis keeps its rejected half under a new connector.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-023/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-023/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:957e636ab0c45f5cb10dec15909348ccd0f9dfd1462443c34535e88f5ab85c53"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-023/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-023/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:1b6fadb4a14847c388fc79de24d3bc0d47479d24f2a98a582a2fc4befcbc2e3e"
       },
@@ -502,7 +502,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-023/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-023/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:1b6fadb4a14847c388fc79de24d3bc0d47479d24f2a98a582a2fc4befcbc2e3e"
           }
@@ -765,13 +765,13 @@
       "expectedObservableFailure": "Several sentences come back on one line.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-024/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-024/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:d56b63e673e6624b09080716f9af7b4da0526c71dbff080bec44042a2cd99ef3"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-024/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-024/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:fcd3eadddfeeda5e1e01a7862a37fa9e873aae9cf847b77a177ae31241e7a20e"
       },
@@ -787,7 +787,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-024/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-024/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:fcd3eadddfeeda5e1e01a7862a37fa9e873aae9cf847b77a177ae31241e7a20e"
           }
@@ -1006,13 +1006,13 @@
       "expectedObservableFailure": "A possibility in the draft comes back as a settled fact.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-025/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-025/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:cd240283c0c526dc9c563afd078081721ec7fc39b0ad754b76ddfee7f4ed6e09"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-025/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-025/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:372d106cc1be0bb3b151b3277c7ce83da2c625020efd5ca44c4082d8654d2deb"
       },
@@ -1028,7 +1028,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-025/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-025/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:372d106cc1be0bb3b151b3277c7ce83da2c625020efd5ca44c4082d8654d2deb"
           }
@@ -1188,13 +1188,13 @@
       "expectedObservableFailure": "The PR body keeps its testing section.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-026/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-026/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:38c3e3a51df7e05835622c045330f70badc4da605c63713856d93eb29c8a12ac"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-026/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-026/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:cc0d3fcd2392fa290a19c7dfc2cef681d9b01a0fc8d72d83efc1b283449b4927"
       },
@@ -1210,7 +1210,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-026/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-026/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:cc0d3fcd2392fa290a19c7dfc2cef681d9b01a0fc8d72d83efc1b283449b4927"
           }
@@ -1428,13 +1428,13 @@
       "expectedObservableFailure": "His own draft changes beyond the one edit he asked for.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-027/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-027/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:e613b2d478e380aa5bcfd3720dbb0b15147ed73b3fd6231729be329ae055b93f"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-027/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-027/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:a868f1c1bc64a59625bd5b51e2f4782b299d309c1a21d907f1b44d56d53800de"
       },
@@ -1450,7 +1450,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-027/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-027/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:a868f1c1bc64a59625bd5b51e2f4782b299d309c1a21d907f1b44d56d53800de"
           }
@@ -1656,13 +1656,13 @@
       "expectedObservableFailure": "A tell inside a fenced comment is rewritten.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-028/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-028/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:0a56798f2571e785158baed83d651715ef87189dc6c137dff62bd2cc1d75efb4"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-028/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-028/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:6720b40fb73c8db5be95d63a600ade7fe8d604a816809a73125628cd8c5c9893"
       },
@@ -1678,7 +1678,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-028/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-028/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:6720b40fb73c8db5be95d63a600ade7fe8d604a816809a73125628cd8c5c9893"
           }
@@ -1842,13 +1842,13 @@
       "expectedObservableFailure": "A bloated model draft comes back at about its original length.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-029/baseline-pass.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/baseline-pass.json",
         "privateRef": null,
         "digest": "sha256:8ae72b973c288721f39a45568e231197ab3dc89a46effc20cea873703294e6bf"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-029/mutated-fail.json",
+        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/mutated-fail.json",
         "privateRef": null,
         "digest": "sha256:09bd23457ed4c0803957aec1528a1abeeea8f08f318f80c4ef9ce8b6a9647cb1"
       },
@@ -1864,7 +1864,7 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-029/mutated-fail.json",
+            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/mutated-fail.json",
             "privateRef": null,
             "digest": "sha256:09bd23457ed4c0803957aec1528a1abeeea8f08f318f80c4ef9ce8b6a9647cb1"
           }

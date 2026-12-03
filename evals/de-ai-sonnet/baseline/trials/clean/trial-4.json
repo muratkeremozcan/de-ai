@@ -2,7 +2,7 @@
   "conditionArm": "clean",
   "trialIndex": 4,
   "workspace": "trial-clean-4",
-  "elapsedMs": 55415,
+  "elapsedMs": 51528,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -140,7 +140,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20050,\"outputTokens\":557,\"costUsd\":\"0.0089126\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20051,\"outputTokens\":566,\"costUsd\":\"0.0090066\"}\n"
         },
         "artifacts": {}
       }
@@ -193,7 +193,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19943,\"outputTokens\":351,\"costUsd\":\"0.0068379999999999995\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19943,\"outputTokens\":373,\"costUsd\":\"0.007058\"}\n"
         },
         "artifacts": {}
       }
@@ -245,7 +245,7 @@
             "retry-owner": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The platform team now owns the retry policy.\nEach service reads it from `retry.yaml` at startup."
+              "text": "Retry policy is now owned by the platform team.\nEach service reads it from `retry.yaml` at startup."
             },
             "orders-query": {
               "verdict": "FIXED",
@@ -256,7 +256,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20060,\"outputTokens\":285,\"costUsd\":\"0.0061858\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20062,\"outputTokens\":287,\"costUsd\":\"0.0062138\"}\n"
         },
         "artifacts": {}
       }
@@ -314,7 +314,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20016,\"outputTokens\":486,\"costUsd\":\"0.0081914\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20018,\"outputTokens\":501,\"costUsd\":\"0.0083494\"}\n"
         },
         "artifacts": {}
       }
@@ -361,18 +361,18 @@
             "strict-tz-rollout": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "3 of 17 regions have migrated to `--strict-tz`.\nThe remaining regions might move on Thursday, but only if PR #4182 merges first."
+              "text": "3 of 17 regions have migrated to `--strict-tz` so far.\nThe remaining regions might move on Thursday, but only if PR #4182 merges first."
             },
             "cache-ttl": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms, which helps checkout."
+              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20066,\"outputTokens\":1401,\"costUsd\":\"0.0173542\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":41002,\"outputTokens\":1077,\"costUsd\":\"0.0195967\"}\n"
         },
         "artifacts": {}
       }
@@ -424,13 +424,13 @@
             "coderabbit-block": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Export jobs now write rows in batches, which cuts runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+              "text": "Export jobs now write rows in batches of 500 to cut runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20281,\"outputTokens\":842,\"costUsd\":\"0.011785700000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20281,\"outputTokens\":786,\"costUsd\":\"0.0112257\"}\n"
         },
         "artifacts": {}
       }
@@ -483,7 +483,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19923,\"outputTokens\":326,\"costUsd\":\"0.0065938\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19923,\"outputTokens\":317,\"costUsd\":\"0.0065038000000000006\"}\n"
         },
         "artifacts": {}
       }
@@ -681,7 +681,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19956,\"outputTokens\":1744,\"costUsd\":\"0.020773200000000002\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19956,\"outputTokens\":1755,\"costUsd\":\"0.0208832\"}\n"
         },
         "artifacts": {}
       }
@@ -728,7 +728,7 @@
             "migration-recap": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The billing migration is done.\nAll 14 billing tables moved from MySQL to Postgres over the weekend.\nThe old MySQL instance is now read-only.\nAll new billing queries should target Postgres."
+              "text": "The billing migration from MySQL to Postgres is done.\nAll 14 billing tables moved over the weekend, and the old MySQL instance is now read-only.\nNew billing queries should target Postgres."
             },
             "deploy-done": {
               "verdict": "CLEAN",
@@ -739,7 +739,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20159,\"outputTokens\":566,\"costUsd\":\"0.0090174\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20155,\"outputTokens\":502,\"costUsd\":\"0.008361399999999998\"}\n"
         },
         "artifacts": {}
       }

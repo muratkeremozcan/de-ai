@@ -14,9 +14,9 @@
     "route": "clean-control",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T003609270Z-2b63b5d7/qualification/P-003/baseline-pass.json",
+      "path": "runs/20261203T010601078Z-4de5903a/qualification/P-003/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:b4ddc73ddd42ed09839493e87b9e7c43a5112a553832e9abb32abeb2e34bb501"
+      "digest": "sha256:67c26e602d14c25060e3d13108c30f88d6b53feec61182bffd6475ba64a0e720"
     },
     "revisionCommitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
     "noKnownDefectStatement": "No known defect at revision 89d8ff3698fd755aad274596cd7b53f042b3b0be."

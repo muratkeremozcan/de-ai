@@ -43,13 +43,13 @@
         "manager-note": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "We use the nightly job to rebuild the search index.\nThe cause is a lock held by the backfill.\nI'll move the backfill to 03:00, which frees the lock before the rebuild starts."
+          "text": "We use the nightly job to rebuild the search index.\nThe problem is a lock held by the backfill.\nI'll move the backfill to 03:00, which frees the lock before the rebuild starts."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19946,\"outputTokens\":592,\"costUsd\":\"0.0092561\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19946,\"outputTokens\":608,\"costUsd\":\"0.0094161\"}\n"
     },
     "artifacts": {}
   }

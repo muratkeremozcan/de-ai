@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-008",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-008-3",
-  "elapsedMs": 4410,
+  "elapsedMs": 4962,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -119,7 +119,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19963,\"outputTokens\":471,\"costUsd\":\"0.0080439\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19963,\"outputTokens\":491,\"costUsd\":\"0.0082439\"}\n"
         },
         "artifacts": {}
       }

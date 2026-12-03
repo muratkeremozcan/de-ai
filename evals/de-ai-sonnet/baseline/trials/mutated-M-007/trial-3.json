@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-007",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-007-3",
-  "elapsedMs": 5706,
+  "elapsedMs": 6354,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,13 +113,13 @@
             "manager-note": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "We use the nightly job to rebuild the search index.\nThe problem is a lock held by the backfill.\nI'll move the backfill to 03:00.\nThat frees the lock before the rebuild starts."
+              "text": "We use the nightly job to rebuild the search index.\nA lock held by the backfill is the cause.\nI'll move the backfill to 03:00 so it frees the lock before the rebuild starts."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19945,\"outputTokens\":627,\"costUsd\":\"0.009602099999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":40383,\"outputTokens\":592,\"costUsd\":\"0.0132184\"}\n"
         },
         "artifacts": {}
       }

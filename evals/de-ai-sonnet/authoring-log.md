@@ -166,3 +166,11 @@ Calls spent: 307 of 600.
 - Under the standing instruction, T-001 and T-006 are `this-pr`, and T-002 to T-005 are `new-pr` because each needs Murat's call on the intended wording.
 - G-001 and G-002 are declined, as in the coordinate evaluation.
 - The development baseline is accepted; the both view has 18 steps, over eval-quality's bound of 16, so each partition runs on its own.
+
+## Baseline refresh
+
+- The pr tier warned that the accepted baseline was stale: the held-out edits to `flag-pr` and `pool-size` came after development run `20261203T003609270Z-2b63b5d7` and changed the corpus digest.
+- Development rerun `20261203T010601078Z-4de5903a` (112 calls, qualifications reused), score `20261203T011811923Z-9d112786`: P-001 to P-009 passed 5 of 5, P-021 to P-029 caught 5 of 5, `defect` floor met.
+  It replaces the earlier run as the accepted baseline and as the development `after` of T-001 and T-006.
+
+Calls spent: 419 of 600.

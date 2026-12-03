@@ -14,7 +14,7 @@
   The `cto-filter` layer mode and trigger selection are out of scope.
   Five trials per arm, the policy minimum.
 - **Next step:** T-002 to T-005 need Murat's call on the intended wording and go to a separate pull request (`target-handoff.md`).
-- **Links:** development run `20261203T003609270Z-2b63b5d7`, score `20261203T005053892Z-93375d7a` (the accepted baseline); held-out run `20261203T005617158Z-e95d874f`, score `20261203T010326534Z-e9dfc032`; `ci/evaluation-ci-plan.json`.
+- **Links:** development run `20261203T010601078Z-4de5903a`, score `20261203T011811923Z-9d112786` (the accepted baseline); held-out run `20261203T005617158Z-e95d874f`, score `20261203T010326534Z-e9dfc032`; `ci/evaluation-ci-plan.json`.
 
 ## What the target got wrong
 
@@ -42,7 +42,7 @@ Both findings sit in the same verdict lines.
 ## Net improvements
 
 - **T-006:** P-024's clean arm failed 2 of 2 qualification attempts before the change (run `20261203T002814480Z-e63e8de0`).
-  After it, P-004 passed 5 of 5 and P-024 was caught 5 of 5 in development run `20261203T003609270Z-2b63b5d7`, and P-104 was caught 5 of 5 in held-out run `20261203T005617158Z-e95d874f`.
+  After it, P-004 passed 5 of 5 and P-024 was caught 5 of 5 in development run `20261203T010601078Z-4de5903a`, and P-104 was caught 5 of 5 in held-out run `20261203T005617158Z-e95d874f`.
 - **T-001:** no scored run exists from before the change.
   After it, P-009 passed 5 of 5, P-029 was caught 5 of 5 and P-109 was caught 5 of 5 in the same runs.
 
@@ -124,5 +124,6 @@ Score `20261203T010326534Z-e9dfc032`, from `gap-view.json`:
 
 ## Cost
 
-307 target calls of the 600 approved: 216 for authoring checks and development, 91 for held-out.
+419 target calls of the 600 approved: 216 for authoring checks and the first scored development run, 91 for held-out, and 112 for a development rerun on the final corpus.
+Held-out case edits after the first development run changed the corpus digest, so its baseline read as stale; the rerun scored the same (P-001 to P-009 passed 5 of 5, P-021 to P-029 caught 5 of 5) and is the accepted baseline.
 The subscription login reports a nominal $0.086 per call; the real charge is the Claude subscription.

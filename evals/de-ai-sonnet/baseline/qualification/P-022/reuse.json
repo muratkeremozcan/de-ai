@@ -33,5 +33,6 @@
     "mutated-fail.json": "sha256:cce12ac6e20c5ea4c52415e3359c710cd69b8148b705714b134c115dbdd48750",
     "rollback.json": "sha256:e920faf387999aa08d69f6ca194c60fb235d5679d98f94790a1a5b2806483efb"
   },
-  "signature": "hmac-sha256:96c11961bd39b67acd94a019724d99d40d18024438927b6f47e3bbabafdc4465"
+  "signature": "hmac-sha256:96c11961bd39b67acd94a019724d99d40d18024438927b6f47e3bbabafdc4465",
+  "reusedFrom": "20261203T003609270Z-2b63b5d7"
 }

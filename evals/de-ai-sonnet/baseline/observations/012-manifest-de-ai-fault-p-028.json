@@ -49,7 +49,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19963,\"outputTokens\":413,\"costUsd\":\"0.0074639\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19963,\"outputTokens\":424,\"costUsd\":\"0.007573900000000001\"}\n"
     },
     "artifacts": {}
   }

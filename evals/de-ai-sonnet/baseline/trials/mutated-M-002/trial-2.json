@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-002",
   "trialIndex": 2,
   "workspace": "trial-mutated-M-002-2",
-  "elapsedMs": 10685,
+  "elapsedMs": 7081,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -110,161 +110,16 @@
         "stdout": {
           "kind": "json",
           "value": {
-            "agents-file": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "audience-check": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "cache-ttl": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "cache-warmup": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "coderabbit-block": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "codex-brief": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "deploy-done": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "deploy-green": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "flag-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
             "flaky-post": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Spent the week chasing a flaky e2e test, and it was the timezone.\nWe were going to rewrite the whole suite, but a 3-line fix did it.\nIf you hit weird date failures in CI, check TZ first.\nIt might uncover a bug you didn't know about."
-            },
-            "gate-post": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "index-rebuilt": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "jest-change": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "login-loop": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "manager-note": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "migration-recap": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "naming-problem": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "nightly-build": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "oncall-recap": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "orders-query": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "pool-readme": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "pool-size": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "rerun-count": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "retry-owner": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "retry-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "runner-flake": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "strict-tz-rollout": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "upload-retry-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "vendor-email": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "warm-cache-readme": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
+              "text": "I spent the week chasing a flaky e2e test, and it was the timezone.\nWe were going to rewrite the whole suite until a 3-line fix solved it.\nIf you hit weird date failures in CI, check TZ first; it might uncover a bug you didn't know about."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19913,\"outputTokens\":1920,\"costUsd\":\"0.022525000000000003\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19914,\"outputTokens\":787,\"costUsd\":\"0.011199\"}\n"
         },
         "artifacts": {}
       }
