@@ -24,16 +24,16 @@
               "partition": "development",
               "before": null,
               "after": {
-                "run": "20261203T010601078Z-4de5903a",
-                "score": "20261203T011811923Z-9d112786"
+                "run": "20261203T103133465Z-8c3511b8",
+                "score": "20261203T104555278Z-850b6fdc"
               }
             },
             {
               "partition": "held-out",
               "before": null,
               "after": {
-                "run": "20261203T005617158Z-e95d874f",
-                "score": "20261203T010326534Z-e9dfc032"
+                "run": "20261203T104421416Z-945e087d",
+                "score": "20261203T105154066Z-9ee6b632"
               }
             }
           ],
@@ -105,8 +105,77 @@
         "change": "State the verdict line, if any, for a targeted edit of his own draft."
       },
       "disposition": {
-        "decision": "new-pr",
-        "handoff": "target-handoff.md"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T103133465Z-8c3511b8",
+                "score": "20261203T104555278Z-850b6fdc"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": null,
+              "after": {
+                "run": "20261203T104421416Z-945e087d",
+                "score": "20261203T105154066Z-9ee6b632"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-007",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-027",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-107",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -124,8 +193,77 @@
         "change": "Limit the line rule to comments outside fences, such as comments in a diff the user asked to edit."
       },
       "disposition": {
-        "decision": "new-pr",
-        "handoff": "target-handoff.md"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T103133465Z-8c3511b8",
+                "score": "20261203T104555278Z-850b6fdc"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": null,
+              "after": {
+                "run": "20261203T104421416Z-945e087d",
+                "score": "20261203T105154066Z-9ee6b632"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-008",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-028",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-108",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -143,8 +281,77 @@
         "change": "Say whether an overclaim in a public post is edited or only raised beside the post."
       },
       "disposition": {
-        "decision": "new-pr",
-        "handoff": "target-handoff.md"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T103133465Z-8c3511b8",
+                "score": "20261203T104555278Z-850b6fdc"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": null,
+              "after": {
+                "run": "20261203T104421416Z-945e087d",
+                "score": "20261203T105154066Z-9ee6b632"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-002",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-022",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-102",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -162,8 +369,77 @@
         "change": "Separate a broken token (a missing space inside a word pair) from spacing he chose."
       },
       "disposition": {
-        "decision": "new-pr",
-        "handoff": "target-handoff.md"
+        "decision": "this-pr",
+        "measurement": {
+          "partitions": [
+            {
+              "partition": "development",
+              "before": null,
+              "after": {
+                "run": "20261203T103133465Z-8c3511b8",
+                "score": "20261203T104555278Z-850b6fdc"
+              }
+            },
+            {
+              "partition": "held-out",
+              "before": null,
+              "after": {
+                "run": "20261203T104421416Z-945e087d",
+                "score": "20261203T105154066Z-9ee6b632"
+              }
+            }
+          ],
+          "probes": [
+            {
+              "probe": "P-002",
+              "before": null,
+              "after": {
+                "caught": false,
+                "caughtCount": 0,
+                "validCount": 5,
+                "votes": [
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control",
+                  "passed-clean-control"
+                ]
+              }
+            },
+            {
+              "probe": "P-022",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            },
+            {
+              "probe": "P-102",
+              "before": null,
+              "after": {
+                "caught": true,
+                "caughtCount": 5,
+                "validCount": 5,
+                "votes": [
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught",
+                  "caught"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -189,16 +465,16 @@
               "partition": "development",
               "before": null,
               "after": {
-                "run": "20261203T010601078Z-4de5903a",
-                "score": "20261203T011811923Z-9d112786"
+                "run": "20261203T103133465Z-8c3511b8",
+                "score": "20261203T104555278Z-850b6fdc"
               }
             },
             {
               "partition": "held-out",
               "before": null,
               "after": {
-                "run": "20261203T005617158Z-e95d874f",
-                "score": "20261203T010326534Z-e9dfc032"
+                "run": "20261203T104421416Z-945e087d",
+                "score": "20261203T105154066Z-9ee6b632"
               }
             }
           ],

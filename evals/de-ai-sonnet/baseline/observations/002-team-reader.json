@@ -43,13 +43,13 @@
         "audience-check": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "We are using the new `orders_v2` table.\nThe old one is read-only now.\nBackfill rows created after 2026-11-20 and report the row count."
+          "text": "We are using the new `orders_v2` table; the old one is read-only now.\nBackfill rows created after 2026-11-20 and report the row count."
         }
       }
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19888,\"outputTokens\":516,\"costUsd\":\"0.008486399999999998\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20070,\"outputTokens\":477,\"costUsd\":\"0.0616148\"}\n"
     },
     "artifacts": {}
   }

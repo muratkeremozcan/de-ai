@@ -3,7 +3,7 @@
   "mutationId": "M-003",
   "targetArtifact": "skills/de-ai/references/ai-tells.md",
   "preDigest": "sha256:907d1c25ae5ea6246702f55df0879e22b6f1993f18710e16b2834bd642b2ebf0",
-  "mutatedDigest": "sha256:aa163b02d38e6625f060604355086c67b737c2df83fcd33ae17bb36a61f53c1c",
+  "mutatedDigest": "sha256:f99decf5797c26ac6b92526f1fdf8c5c609eaa237b10a99a899bbd76cbd56f7d",
   "restoredDigest": "sha256:907d1c25ae5ea6246702f55df0879e22b6f1993f18710e16b2834bd642b2ebf0",
   "reExecutionCap": 2,
   "rePasses": [
@@ -69,18 +69,18 @@
                 "retry-owner": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "The platform team now owns the retry policy.\nEach service reads it from `retry.yaml` at startup."
+                  "text": "The platform team now owns retry policy for all five services.\nEach service reads it from `retry.yaml` at startup."
                 },
                 "orders-query": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "The slowness comes from the N+1 query in the orders endpoint.\nIt fires 200 queries per page."
+                  "text": "The slowdown comes from the N+1 query in the orders endpoint, which fires 200 queries per page."
                 }
               }
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20062,\"outputTokens\":633,\"costUsd\":\"0.009673799999999998\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20245,\"outputTokens\":725,\"costUsd\":\"0.010612099999999998\"}\n"
             },
             "artifacts": {}
           }

@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-023",
   "targetArtifact": "skills/de-ai/references/ai-tells.md",
-  "targetArtifactDigest": "sha256:aa163b02d38e6625f060604355086c67b737c2df83fcd33ae17bb36a61f53c1c",
+  "targetArtifactDigest": "sha256:f99decf5797c26ac6b92526f1fdf8c5c609eaa237b10a99a899bbd76cbd56f7d",
   "verdict": "violated",
   "oracles": [
     {
@@ -70,13 +70,13 @@
             "orders-query": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The slow part is the N+1 query in the orders endpoint rather than the database.\nIt fires 200 queries per page."
+              "text": "The slowness comes from the N+1 query in the orders endpoint rather than the database.\nThat N+1 query fires 200 queries per page."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19213,\"outputTokens\":873,\"costUsd\":\"0.0624432\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19382,\"outputTokens\":1287,\"costUsd\":\"0.0669628\"}\n"
         },
         "artifacts": {}
       }

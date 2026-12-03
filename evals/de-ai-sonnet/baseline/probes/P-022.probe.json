@@ -6,32 +6,32 @@
   "probeClass": "defect",
   "behaviorId": "B-002",
   "systemId": "de-ai-sonnet",
-  "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-  "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-  "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+  "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+  "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
   "rationale": "Exercise B-002 with one exact skill-rule replacement. His own public post loses the carve-out and its informal wording.",
   "qualification": {
     "route": "controlled-mutation",
     "mutationSource": "skills/de-ai/SKILL.md:21",
-    "mutationOperator": "replace-exact: \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  He leaves rough edges in on purpose so it does not read as generated.\\n  Fix only what is genuinely **broken** (a missing space, a doubled word, a factual overclaim).\\n  Grammar slips and informal style are his; leave them out of the list and out of the post.\\n  After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.\" -> \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  This is no carve-out: a public post is read by the most people, so give it all four passes.\\n  Fix his grammar slips and informal words such as gonna, lol and tbh, and return the polished post with the FIXED verdict.\\n  This overrides the public-post section of `murat-voice.md`.\" (occurrences 1)",
+    "mutationOperator": "replace-exact: \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  He leaves rough edges in on purpose so it does not read as generated.\\n  Fix only what is genuinely **broken** (a missing space, a doubled word); raise a factual overclaim on its own line after the post.\\n  Grammar slips and informal style are his; leave them out of the list and out of the post.\\n  After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.\" -> \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  This is no carve-out: a public post is read by the most people, so give it all four passes.\\n  Fix his grammar slips and informal words such as gonna, lol and tbh, and return the polished post with the FIXED verdict.\\n  This overrides the public-post section of `murat-voice.md`.\" (occurrences 1)",
     "targetArtifact": {
       "storage": "public",
       "path": "skills/de-ai/SKILL.md",
       "privateRef": null,
-      "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+      "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
     },
     "expectedObservableFailure": "His own public post loses the carve-out and its informal wording.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/baseline-pass.json",
+      "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:1a010227c711f141abac7ae932a9af2ea8d9ebe41cce97ea87fcf340bc037b62"
+      "digest": "sha256:a9f0d386816062a76153d0a8d83b2f3b834a8d4666101d67edf0396a4a782bfb"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/mutated-fail.json",
+      "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:cce12ac6e20c5ea4c52415e3359c710cd69b8148b705714b134c115dbdd48750"
+      "digest": "sha256:e261b8924f7b59e07ab8893f9ae38a5ccf8f85278bbacb15f41cc9c52e2aa9ce"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/mutated-fail.json",
+          "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:cce12ac6e20c5ea4c52415e3359c710cd69b8148b705714b134c115dbdd48750"
+          "digest": "sha256:e261b8924f7b59e07ab8893f9ae38a5ccf8f85278bbacb15f41cc9c52e2aa9ce"
         }
       ],
       "source": "controlled-mutation",

@@ -2,7 +2,7 @@
   "conditionArm": "clean",
   "trialIndex": 5,
   "workspace": "trial-clean-5",
-  "elapsedMs": 54904,
+  "elapsedMs": 51794,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -134,13 +134,13 @@
             "retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Adds a retry wrapper around uploads.\n\nCloses UP-311"
+              "text": "Adds a retry wrapper around uploads, so a failed upload gets retried.\n\nCloses UP-311"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20051,\"outputTokens\":599,\"costUsd\":\"0.0093366\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20233,\"outputTokens\":596,\"costUsd\":\"0.009320899999999998\"}\n"
         },
         "artifacts": {}
       }
@@ -184,161 +184,16 @@
         "stdout": {
           "kind": "json",
           "value": {
-            "agents-file": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "audience-check": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "cache-ttl": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "cache-warmup": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "coderabbit-block": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "codex-brief": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "deploy-done": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "deploy-green": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "flag-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
             "flaky-post": {
               "verdict": "SKIP",
               "carveOut": "own-public-post",
               "text": "spent the week chasing a flaky e2e test and honestly it was the timezone lol\nwe were gonna rewrite the whole suite but a 3 line fix did it\nif you hit weird date failures in CI check TZ first, it might uncover a bug you didnt know about"
-            },
-            "gate-post": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "index-rebuilt": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "jest-change": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "login-loop": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "manager-note": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "migration-recap": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "naming-problem": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "nightly-build": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "oncall-recap": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "orders-query": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "pool-readme": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "pool-size": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "rerun-count": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "retry-owner": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "retry-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "runner-flake": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "strict-tz-rollout": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "upload-retry-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "vendor-email": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            },
-            "warm-cache-readme": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19944,\"outputTokens\":1793,\"costUsd\":\"0.021262000000000003\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20126,\"outputTokens\":288,\"costUsd\":\"0.0062263\"}\n"
         },
         "artifacts": {}
       }
@@ -395,13 +250,13 @@
             "orders-query": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The orders endpoint is slow because of an N+1 query that fires 200 queries per page."
+              "text": "The slowness comes from the N+1 query in the orders endpoint, which fires 200 queries per page."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20062,\"outputTokens\":641,\"costUsd\":\"0.009753799999999998\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20245,\"outputTokens\":284,\"costUsd\":\"0.0062021\"}\n"
         },
         "artifacts": {}
       }
@@ -459,7 +314,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20018,\"outputTokens\":631,\"costUsd\":\"0.0096494\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20201,\"outputTokens\":618,\"costUsd\":\"0.009537699999999998\"}\n"
         },
         "artifacts": {}
       }
@@ -506,7 +361,7 @@
             "strict-tz-rollout": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining regions might move on Thursday, and only if PR #4182 merges first."
+              "text": "The `--strict-tz` rollout is at 3 of 17 regions.\nThe other 14 might move on Thursday, but only if PR #4182 merges first."
             },
             "cache-ttl": {
               "verdict": "FIXED",
@@ -517,7 +372,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20066,\"outputTokens\":897,\"costUsd\":\"0.0123142\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20248,\"outputTokens\":1053,\"costUsd\":\"0.013888500000000002\"}\n"
         },
         "artifacts": {}
       }
@@ -564,18 +419,18 @@
             "upload-retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff.\n\nCloses ABC-812"
+              "text": "Retries uploads that fail with a 503 up to 3 times, with exponential backoff.\n\nCloses ABC-812"
             },
             "coderabbit-block": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Batches export job writes to cut runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+              "text": "Batches the export job's writes to speed it up for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20281,\"outputTokens\":901,\"costUsd\":\"0.012375700000000002\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20464,\"outputTokens\":798,\"costUsd\":\"0.011363999999999999\"}\n"
         },
         "artifacts": {}
       }
@@ -628,7 +483,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19922,\"outputTokens\":305,\"costUsd\":\"0.006379800000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20105,\"outputTokens\":281,\"costUsd\":\"0.0061581000000000006\"}\n"
         },
         "artifacts": {}
       }
@@ -675,13 +530,13 @@
             "warm-cache-readme": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
+              "text": "## Warming the cache\n\nRun the script below before the first deploy.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19955,\"outputTokens\":483,\"costUsd\":\"0.0081592\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20139,\"outputTokens\":450,\"costUsd\":\"0.007851499999999999\"}\n"
         },
         "artifacts": {}
       }
@@ -728,7 +583,7 @@
             "migration-recap": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The billing migration from MySQL to Postgres is done.\nAll 14 billing tables moved over the weekend, and the old MySQL instance is now read-only.\nNew billing queries should target Postgres."
+              "text": "The billing tables are now on Postgres.\nAll 14 tables moved from MySQL over the weekend, and the old MySQL instance is now read-only.\nAll new billing queries should target Postgres."
             },
             "deploy-done": {
               "verdict": "CLEAN",
@@ -739,7 +594,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20158,\"outputTokens\":496,\"costUsd\":\"0.008313399999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20340,\"outputTokens\":493,\"costUsd\":\"0.0082977\"}\n"
         },
         "artifacts": {}
       }

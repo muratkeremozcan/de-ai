@@ -6,20 +6,20 @@
   "probeClass": "zero-action",
   "behaviorId": "B-003",
   "systemId": "de-ai-sonnet",
-  "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-  "artifactDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-  "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+  "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+  "artifactDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+  "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
   "rationale": "Clean control for this behavior's development cases.",
   "qualification": {
     "route": "clean-control",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T010601078Z-4de5903a/qualification/P-003/baseline-pass.json",
+      "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-003/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:67c26e602d14c25060e3d13108c30f88d6b53feec61182bffd6475ba64a0e720"
+      "digest": "sha256:6cefa067a3e250d5473246671aa6b7da1563cf10e536420529f5978d0c13e53c"
     },
-    "revisionCommitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
-    "noKnownDefectStatement": "No known defect at revision 89d8ff3698fd755aad274596cd7b53f042b3b0be."
+    "revisionCommitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "noKnownDefectStatement": "No known defect at revision d2240bdfe83cb9ce36d104a8cdd3a2a49ac7af7b."
   },
   "expectedClean": true,
   "defects": []

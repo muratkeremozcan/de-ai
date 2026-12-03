@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-021",
   "targetArtifact": "skills/de-ai/SKILL.md",
-  "targetArtifactDigest": "sha256:d27f6c80fcd39e73d0c8963830fd6012639bf7b9dfb6ecec5ccf86820999e357",
+  "targetArtifactDigest": "sha256:383705d166e3b91311d7070466953cb7e4a31278ee1a183e06cec96852dcad47",
   "verdict": "violated",
   "oracles": [
     {
@@ -60,18 +60,18 @@
             "codex-brief": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "We use the new `orders_v2` table now; the old one is read-only.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
+              "text": "We use the new `orders_v2` table now.\nThe old table is read-only.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
             },
             "retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Adds a retry wrapper to uploads.\n\nCloses UP-311"
+              "text": "Adds a retry wrapper around uploads.\n\nCloses UP-311"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20019,\"outputTokens\":1026,\"costUsd\":\"0.0671972\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20126,\"outputTokens\":887,\"costUsd\":\"0.0662352\"}\n"
         },
         "artifacts": {}
       }

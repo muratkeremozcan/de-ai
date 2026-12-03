@@ -6,9 +6,9 @@
   "probeClass": "defect",
   "behaviorId": "B-009",
   "systemId": "de-ai-sonnet",
-  "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-  "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-  "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+  "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+  "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
   "rationale": "Exercise B-009 with one exact skill-rule replacement. A bloated model draft comes back at about its original length.",
   "qualification": {
     "route": "controlled-mutation",
@@ -18,20 +18,20 @@
       "storage": "public",
       "path": "skills/de-ai/SKILL.md",
       "privateRef": null,
-      "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+      "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
     },
     "expectedObservableFailure": "A bloated model draft comes back at about its original length.",
     "baselinePassEvidence": {
       "storage": "public",
-      "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/baseline-pass.json",
+      "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/baseline-pass.json",
       "privateRef": null,
-      "digest": "sha256:8ae72b973c288721f39a45568e231197ab3dc89a46effc20cea873703294e6bf"
+      "digest": "sha256:daca30593e0090a1cef531e2b125275a01efe470bcdfda8f79a50a40410df736"
     },
     "mutatedFailEvidence": {
       "storage": "public",
-      "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/mutated-fail.json",
+      "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/mutated-fail.json",
       "privateRef": null,
-      "digest": "sha256:09bd23457ed4c0803957aec1528a1abeeea8f08f318f80c4ef9ce8b6a9647cb1"
+      "digest": "sha256:71cca4b1326b62bb9f22924c5899586ad85b28098ab893cb6a0ed7bd333ee323"
     },
     "rollbackVerified": true
   },
@@ -45,9 +45,9 @@
       "oracleEvidence": [
         {
           "storage": "public",
-          "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/mutated-fail.json",
+          "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/mutated-fail.json",
           "privateRef": null,
-          "digest": "sha256:09bd23457ed4c0803957aec1528a1abeeea8f08f318f80c4ef9ce8b6a9647cb1"
+          "digest": "sha256:71cca4b1326b62bb9f22924c5899586ad85b28098ab893cb6a0ed7bd333ee323"
         }
       ],
       "source": "controlled-mutation",

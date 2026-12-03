@@ -2,9 +2,9 @@
   "probeId": "P-029",
   "mutationId": "M-009",
   "targetArtifact": "skills/de-ai/SKILL.md",
-  "preDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-  "mutatedDigest": "sha256:22a3768814be0a144d33437c36cd6e3e3813ed21834058a1636d8b8648b73271",
-  "restoredDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
+  "preDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "mutatedDigest": "sha256:3daa9f367c56fee80e9e307f71f60c2611a6808604b0ee72a1f6a2c46e70d5e6",
+  "restoredDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -64,7 +64,7 @@
                 "migration-recap": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "The billing migration is done.\nAll 14 billing tables moved from MySQL to Postgres over the weekend, and the old MySQL instance is now read-only.\nAll new billing queries should target Postgres."
+                  "text": "The billing migration to Postgres is done.\nAll 14 billing tables moved from MySQL over the weekend, and the old MySQL instance is read-only.\nNew billing queries should target Postgres."
                 },
                 "deploy-done": {
                   "verdict": "CLEAN",
@@ -75,7 +75,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20158,\"outputTokens\":470,\"costUsd\":\"0.008053399999999999\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20265,\"outputTokens\":457,\"costUsd\":\"0.0079341\"}\n"
             },
             "artifacts": {}
           }

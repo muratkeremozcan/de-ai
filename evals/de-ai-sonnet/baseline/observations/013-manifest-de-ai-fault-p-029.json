@@ -43,7 +43,7 @@
         "migration-recap": {
           "verdict": "FIXED",
           "carveOut": "none",
-          "text": "Hi team!\nHere is a quick update on the database migration, an important initiative for our platform this quarter.\n\nAs many of you know, we have been working to move the billing tables from MySQL to Postgres.\nThe migration is now complete!\nAll 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nThis was a team effort, and it shows our commitment to scalable infrastructure.\nGoing forward, all new billing queries should target Postgres.\n\nThis milestone sets us up for the next phase of our data platform.\nReach out if you have any questions."
+          "text": "Hi team!\nI wanted to share a quick update on the database migration, which has been an important project for our platform this quarter.\n\nAs many of you know, we have been moving the billing tables from MySQL to Postgres.\nThe migration is now complete.\nAll 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nThis was a team effort.\nGoing forward, all new billing queries should target Postgres.\n\nThis sets us up for the next phase of the data platform work.\nPing me if you have any questions or concerns."
         },
         "deploy-done": {
           "verdict": "CLEAN",
@@ -54,7 +54,7 @@
     },
     "stderr": {
       "kind": "text",
-      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20051,\"outputTokens\":1047,\"costUsd\":\"0.0138127\"}\n"
+      "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20234,\"outputTokens\":996,\"costUsd\":\"0.0674608\"}\n"
     },
     "artifacts": {}
   }

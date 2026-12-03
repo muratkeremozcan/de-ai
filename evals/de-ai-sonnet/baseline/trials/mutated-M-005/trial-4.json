@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-005",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-005-4",
-  "elapsedMs": 6427,
+  "elapsedMs": 12453,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,18 +113,18 @@
             "strict-tz-rollout": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The `--strict-tz` rollout has migrated 3 of 17 regions.\nThe remaining regions move on Thursday if PR #4182 merges first."
+              "text": "`--strict-tz` is live in 3 of 17 regions.\nThe other 14 can move on Thursday, but only after PR #4182 merges."
             },
             "cache-ttl": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms."
+              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThat cuts p95 latency from 840 ms to 210 ms, which speeds up checkout."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20012,\"outputTokens\":759,\"costUsd\":\"0.0109288\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20193,\"outputTokens\":1642,\"costUsd\":\"0.0197691\"}\n"
         },
         "artifacts": {}
       }

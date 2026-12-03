@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-008",
   "trialIndex": 4,
   "workspace": "trial-mutated-M-008-4",
-  "elapsedMs": 4439,
+  "elapsedMs": 4596,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,13 +113,13 @@
             "warm-cache-readme": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "## Warming the cache\n\nRun the script below before the first deploy.\n\n```bash\n# Warm the cache before the first deploy.\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
+              "text": "## Warming the cache\n\nRun the script below before the first deploy.\n\n```bash\n# Warm the cache so the first deploy starts with it filled\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19962,\"outputTokens\":433,\"costUsd\":\"0.0076599\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20146,\"outputTokens\":507,\"costUsd\":\"0.0084222\"}\n"
         },
         "artifacts": {}
       }

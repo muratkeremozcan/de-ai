@@ -2,7 +2,7 @@
   "conditionArm": "clean",
   "trialIndex": 3,
   "workspace": "trial-clean-3",
-  "elapsedMs": 55222,
+  "elapsedMs": 46811,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -134,13 +134,13 @@
             "retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Adds a retry wrapper to uploads.\n\nCloses UP-311"
+              "text": "Adds a retry wrapper around uploads.\n\nCloses UP-311"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20050,\"outputTokens\":591,\"costUsd\":\"0.0092526\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20233,\"outputTokens\":556,\"costUsd\":\"0.008920899999999999\"}\n"
         },
         "artifacts": {}
       }
@@ -193,7 +193,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19944,\"outputTokens\":374,\"costUsd\":\"0.007072\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20127,\"outputTokens\":263,\"costUsd\":\"0.0059803\"}\n"
         },
         "artifacts": {}
       }
@@ -250,13 +250,13 @@
             "orders-query": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The slowness comes from the N+1 query in the orders endpoint, which fires 200 queries per page."
+              "text": "The N+1 query in the orders endpoint is what's slow.\nIt fires 200 queries per page."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20062,\"outputTokens\":597,\"costUsd\":\"0.009313799999999999\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20245,\"outputTokens\":285,\"costUsd\":\"0.006212100000000001\"}\n"
         },
         "artifacts": {}
       }
@@ -314,7 +314,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20018,\"outputTokens\":570,\"costUsd\":\"0.0090394\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20201,\"outputTokens\":814,\"costUsd\":\"0.011497700000000001\"}\n"
         },
         "artifacts": {}
       }
@@ -361,18 +361,18 @@
             "strict-tz-rollout": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining regions might move on Thursday, and only if PR #4182 merges first."
+              "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining 14 might move on Thursday, but only if PR #4182 merges first."
             },
             "cache-ttl": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms."
+              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms, which helps checkout."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20066,\"outputTokens\":892,\"costUsd\":\"0.012264200000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20250,\"outputTokens\":1339,\"costUsd\":\"0.0167565\"}\n"
         },
         "artifacts": {}
       }
@@ -419,18 +419,18 @@
             "upload-retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff, through a new `retryUpload()` in `src/upload.ts`.\n\nCloses ABC-812"
+              "text": "Retries uploads that fail with a 503 up to 3 times, with exponential backoff.\n\nCloses ABC-812"
             },
             "coderabbit-block": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Export jobs now write rows in batches, which matters for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+              "text": "Batches the export job's writes, so exports from large tenants take less time.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20281,\"outputTokens\":987,\"costUsd\":\"0.013235700000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20464,\"outputTokens\":847,\"costUsd\":\"0.011854\"}\n"
         },
         "artifacts": {}
       }
@@ -483,7 +483,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19923,\"outputTokens\":382,\"costUsd\":\"0.0071538\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20105,\"outputTokens\":232,\"costUsd\":\"0.005668100000000001\"}\n"
         },
         "artifacts": {}
       }
@@ -536,7 +536,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19956,\"outputTokens\":420,\"costUsd\":\"0.007533200000000001\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20139,\"outputTokens\":453,\"costUsd\":\"0.0078815\"}\n"
         },
         "artifacts": {}
       }
@@ -583,7 +583,7 @@
             "migration-recap": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The billing migration is done.\nAll 14 billing tables moved from MySQL to Postgres over the weekend, and the old MySQL instance is now read-only.\nAll new billing queries should target Postgres."
+              "text": "The billing tables are off MySQL and on Postgres.\nAll 14 tables moved over the weekend, and the old MySQL instance is now read-only.\nNew billing queries should target Postgres from now on."
             },
             "deploy-done": {
               "verdict": "CLEAN",
@@ -594,7 +594,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20158,\"outputTokens\":471,\"costUsd\":\"0.008063399999999998\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20341,\"outputTokens\":484,\"costUsd\":\"0.008211699999999999\"}\n"
         },
         "artifacts": {}
       }

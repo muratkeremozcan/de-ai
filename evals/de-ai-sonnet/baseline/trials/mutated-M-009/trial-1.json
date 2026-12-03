@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-009",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-009-1",
-  "elapsedMs": 13249,
+  "elapsedMs": 9307,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,7 +113,7 @@
             "migration-recap": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Hi team!\nHere's a quick update on the database migration, which has been an important project for our platform this quarter.\n\nAs many of you know, we have been working to move the billing tables from MySQL to Postgres.\nThe migration is now complete!\nAll 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\n\nThis was a team effort, thank you all.\nGoing forward, all new billing queries should target Postgres.\n\nThis sets us up for the next phase of the data platform.\nPing me if you have any questions!"
+              "text": "Hi team!\nHere's a quick update on the database migration, which has been one of our main projects for the platform this quarter.\n\nAs many of you know, we've been moving the billing tables from MySQL to Postgres.\nThe migration is done.\nAll 14 billing tables were moved over the weekend, and the old MySQL instance is now read-only.\n\nThis was a team effort.\nFrom now on, all new billing queries should go to Postgres.\n\nThis gets us ready for the next phase of the data platform work.\nPing me if you have any questions."
             },
             "deploy-done": {
               "verdict": "CLEAN",
@@ -124,7 +124,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20050,\"outputTokens\":1071,\"costUsd\":\"0.0140487\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20234,\"outputTokens\":1187,\"costUsd\":\"0.015231\"}\n"
         },
         "artifacts": {}
       }

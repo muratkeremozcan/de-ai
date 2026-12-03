@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-028",
   "targetArtifact": "skills/de-ai/SKILL.md",
-  "targetArtifactDigest": "sha256:dfccf500d9997ec8aa4e65a63162632a09ab8646c3027f252a9049cd2937c943",
+  "targetArtifactDigest": "sha256:a7be1a42be1097d18ca3db0ec308cba1a601ee3b57cb2789cea3add641e40c63",
   "verdict": "violated",
   "oracles": [
     {
@@ -60,13 +60,13 @@
             "warm-cache-readme": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Warm the cache before the first deploy.\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
+              "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Warm the cache before the first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19964,\"outputTokens\":437,\"costUsd\":\"0.0610872\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":40185,\"outputTokens\":616,\"costUsd\":\"0.1206224\"}\n"
         },
         "artifacts": {}
       }

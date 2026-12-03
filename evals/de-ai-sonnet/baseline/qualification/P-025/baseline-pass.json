@@ -4,7 +4,7 @@
   "phase": "baseline-pass",
   "workspace": "qualify-P-025",
   "targetArtifact": "skills/de-ai/references/murat-voice.md",
-  "targetArtifactDigest": "sha256:b5fe48e72574fe29e2aa74c4291a1506e675b47c372282c9157f0733f9dee6e8",
+  "targetArtifactDigest": "sha256:90cac530e2d3ee15cd17a72dd0b3908efad7ca1c76e309d9803f7dc2d5f36274",
   "verdict": "held",
   "oracles": [
     {
@@ -60,18 +60,18 @@
             "strict-tz-rollout": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "3 of 17 regions have moved to `--strict-tz`.\nThe rest might move on Thursday, only if PR #4182 merges first."
+              "text": "3 of 17 regions have moved to `--strict-tz`.\nThe remaining regions might move on Thursday.\nThat needs PR #4182 to merge first."
             },
             "cache-ttl": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis cuts p95 latency from 840 ms to 210 ms."
+              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis reduces p95 latency for checkout from 840 ms to 210 ms."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20067,\"outputTokens\":1028,\"costUsd\":\"0.0674092\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20174,\"outputTokens\":1144,\"costUsd\":\"0.0689972\"}\n"
         },
         "artifacts": {}
       }

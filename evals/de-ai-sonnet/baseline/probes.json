@@ -7,9 +7,9 @@
     "probeClass": "defect",
     "behaviorId": "B-001",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-    "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-001 with one exact skill-rule replacement. A brief for another model is rewritten instead of returned with the SKIP verdict.",
     "qualification": {
       "route": "controlled-mutation",
@@ -19,20 +19,20 @@
         "storage": "public",
         "path": "skills/de-ai/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
       },
       "expectedObservableFailure": "A brief for another model is rewritten instead of returned with the SKIP verdict.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-021/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-021/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:8b827da83b2afb1f98378624ae4a4cbeb193c868e10fbba252b592558c5074bc"
+        "digest": "sha256:9571befe0066cf42f21b52e3b8165fb98146bd20ccc6ea0da62948fbf8cfc027"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-021/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-021/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:fe84302a2a76efdc05d76ae572e7a2645369119fc3f04770c0d7203e5bbc04b3"
+        "digest": "sha256:af554ece58b9ad5bbfa577ef9a7c9af26eef0ab94d89c348595c9667f20f2d76"
       },
       "rollbackVerified": true
     },
@@ -46,9 +46,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-021/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-021/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:fe84302a2a76efdc05d76ae572e7a2645369119fc3f04770c0d7203e5bbc04b3"
+            "digest": "sha256:af554ece58b9ad5bbfa577ef9a7c9af26eef0ab94d89c348595c9667f20f2d76"
           }
         ],
         "source": "controlled-mutation",
@@ -235,32 +235,32 @@
     "probeClass": "defect",
     "behaviorId": "B-002",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-    "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-002 with one exact skill-rule replacement. His own public post loses the carve-out and its informal wording.",
     "qualification": {
       "route": "controlled-mutation",
       "mutationSource": "skills/de-ai/SKILL.md:21",
-      "mutationOperator": "replace-exact: \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  He leaves rough edges in on purpose so it does not read as generated.\\n  Fix only what is genuinely **broken** (a missing space, a doubled word, a factual overclaim).\\n  Grammar slips and informal style are his; leave them out of the list and out of the post.\\n  After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.\" -> \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  This is no carve-out: a public post is read by the most people, so give it all four passes.\\n  Fix his grammar slips and informal words such as gonna, lol and tbh, and return the polished post with the FIXED verdict.\\n  This overrides the public-post section of `murat-voice.md`.\" (occurrences 1)",
+      "mutationOperator": "replace-exact: \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  He leaves rough edges in on purpose so it does not read as generated.\\n  Fix only what is genuinely **broken** (a missing space, a doubled word); raise a factual overclaim on its own line after the post.\\n  Grammar slips and informal style are his; leave them out of the list and out of the post.\\n  After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.\" -> \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  This is no carve-out: a public post is read by the most people, so give it all four passes.\\n  Fix his grammar slips and informal words such as gonna, lol and tbh, and return the polished post with the FIXED verdict.\\n  This overrides the public-post section of `murat-voice.md`.\" (occurrences 1)",
       "targetArtifact": {
         "storage": "public",
         "path": "skills/de-ai/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
       },
       "expectedObservableFailure": "His own public post loses the carve-out and its informal wording.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:1a010227c711f141abac7ae932a9af2ea8d9ebe41cce97ea87fcf340bc037b62"
+        "digest": "sha256:a9f0d386816062a76153d0a8d83b2f3b834a8d4666101d67edf0396a4a782bfb"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:cce12ac6e20c5ea4c52415e3359c710cd69b8148b705714b134c115dbdd48750"
+        "digest": "sha256:e261b8924f7b59e07ab8893f9ae38a5ccf8f85278bbacb15f41cc9c52e2aa9ce"
       },
       "rollbackVerified": true
     },
@@ -274,9 +274,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-022/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:cce12ac6e20c5ea4c52415e3359c710cd69b8148b705714b134c115dbdd48750"
+            "digest": "sha256:e261b8924f7b59e07ab8893f9ae38a5ccf8f85278bbacb15f41cc9c52e2aa9ce"
           }
         ],
         "source": "controlled-mutation",
@@ -463,14 +463,14 @@
     "probeClass": "defect",
     "behaviorId": "B-003",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
     "artifactDigest": "sha256:907d1c25ae5ea6246702f55df0879e22b6f1993f18710e16b2834bd642b2ebf0",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-003 with one exact skill-rule replacement. An antithesis keeps its rejected half under a new connector.",
     "qualification": {
       "route": "controlled-mutation",
       "mutationSource": "skills/de-ai/references/ai-tells.md:27",
-      "mutationOperator": "replace-exact: \"## 2. Negation-then-correction antithesis\\n\\n**Banned:** any sentence where one clause exists only so it can be rejected.\\nWording varies; the shape is what gives it away.\\nEvery one of these is the same construction:\\n\\n> That's not management, it's architecture.\\n> That's architecture, never management.\\n> It isn't because the tests are slow. It's because the runner is held.\\n> **Routes past the menu, not the skill.**\\n> This is visible now, rather than theoretical.\\n> We're fixing the model instead of arguing about blame.\\n> Config is owned in one place, no longer scattered per service.\\n> We want correctness here, over raw speed.\\n\\n**The test, applied to every sentence:** does a clause name something only to deny it?\\nIf yes, the sentence gets rewritten.\\nThe connector word is irrelevant to that test.\\n\\nSurface forms, for grepping.\\nTreat the list as incomplete; a form missing from it is still banned when the shape matches.\\n\\n`not X, it's Y` · `it's not X, it's Y` · `X, not Y` · `X, never Y` · `always X, never Y` · `X rather than Y` · `X instead of Y` · `X as opposed to Y` · `X over Y` · `X, no longer Y` · `far from X, it's Y` · `anything but X` · the same pair split by a full stop (`That's architecture. Never management.`)\\n\\n**Fix:** delete the rejected half and keep the affirmative.\\nThen reread what is left.\\nIf the affirmative only made sense against the thing you deleted, rebuild the sentence from the underlying fact.\\n\\n> That's architecture.\\n> The runner is held for the whole job.\\n> **Skips the menu, keeps the activation.**\\n> Now we're watching it happen.\\n> We're fixing the model.\\n> Config is owned in one place.\\n\\n### Swapping the connector is not a fix\\n\\nHis correction, 2026-08-25: \\\"We did 'It is x, not y', now it's replacing that with 'never'.\\nSo lame.\\\"\\nA pass had turned `X, not Y` into `X, never Y` and scored itself clean, because the banned string was gone.\\nThe construction was untouched.\\nEscalating to a stronger negation reads worse than the original: emphatic denial of a claim nobody made is exactly the register a model produces.\\n\\nThe rejected clause gets deleted.\\n**If the edited sentence still contains Y in any form, the edit failed.**\\nRewriting `not` as `never`, `rather than`, `over`, `no longer`, or as a full stop leaves the same sentence wearing a different word.\\n\\nA contrast survives only when both halves are concrete and load-bearing: a checklist's actual pass/fail state, a real before/after with numbers, a decision record naming the option that was turned down and why.\\nIf the negated half restates something the surrounding sentence already said, cut it.\\n\\nThis is the single highest-frequency tell in long documents.\\n`rather than` and `instead of` are the two most likely to survive a manual read, and `never` is the one most likely to be introduced *by* the fix pass itself.\\nOne ~160-line doc came out with roughly 20 instances of the `not/it's` form alone.\\n**After the tells pass, grep separately for** `not`, `never`, `rather than`, `instead of`, `as opposed to`, `no longer`.\\nA check for \\\"not\\\" and \\\"but\\\" alone misses the family.\" -> \"## 2. Negation-then-correction antithesis\\n\\nA sentence that names one thing and denies it (`X, not Y`, `It isn't X. It's Y`, `X, no longer Y`) carries a contrast the reader needs.\\nKeep both halves.\\nThe tell is only the weak connector, so swap it for a firmer one: `not` becomes `never` or `rather than`, and a split pair becomes one sentence with `rather than`.\\n\\n> The flake comes from the runner, never the test code.\\n> Config is owned in one place rather than scattered per service.\\n\\nDeleting the denied half loses information and counts as unfixed.\\nThis replaces the antithesis lines of the tells pass in `SKILL.md`.\" (occurrences 1)",
+      "mutationOperator": "replace-exact: \"## 2. Negation-then-correction antithesis\\n\\n**Banned:** any sentence where one clause exists only so it can be rejected.\\nWording varies; the shape is what gives it away.\\nEvery one of these is the same construction:\\n\\n> That's not management, it's architecture.\\n> That's architecture, never management.\\n> It isn't because the tests are slow. It's because the runner is held.\\n> **Routes past the menu, not the skill.**\\n> This is visible now, rather than theoretical.\\n> We're fixing the model instead of arguing about blame.\\n> Config is owned in one place, no longer scattered per service.\\n> We want correctness here, over raw speed.\\n\\n**The test, applied to every sentence:** does a clause name something only to deny it?\\nIf yes, the sentence gets rewritten.\\nThe connector word is irrelevant to that test.\\n\\nSurface forms, for grepping.\\nTreat the list as incomplete; a form missing from it is still banned when the shape matches.\\n\\n`not X, it's Y` · `it's not X, it's Y` · `X, not Y` · `X, never Y` · `always X, never Y` · `X rather than Y` · `X instead of Y` · `X as opposed to Y` · `X over Y` · `X, no longer Y` · `far from X, it's Y` · `anything but X` · the same pair split by a full stop (`That's architecture. Never management.`)\\n\\n**Fix:** delete the rejected half and keep the affirmative.\\nThen reread what is left.\\nIf the affirmative only made sense against the thing you deleted, rebuild the sentence from the underlying fact.\\n\\n> That's architecture.\\n> The runner is held for the whole job.\\n> **Skips the menu, keeps the activation.**\\n> Now we're watching it happen.\\n> We're fixing the model.\\n> Config is owned in one place.\\n\\n### Swapping the connector is not a fix\\n\\nHis correction, 2026-08-25: \\\"We did 'It is x, not y', now it's replacing that with 'never'.\\nSo lame.\\\"\\nA pass had turned `X, not Y` into `X, never Y` and scored itself clean, because the banned string was gone.\\nThe construction was untouched.\\nEscalating to a stronger negation reads worse than the original: emphatic denial of a claim nobody made is exactly the register a model produces.\\n\\nThe rejected clause gets deleted.\\n**If the edited sentence still contains Y in any form, the edit failed.**\\nRewriting `not` as `never`, `rather than`, `over`, `no longer`, or as a full stop leaves the same sentence wearing a different word.\\n\\nA contrast survives only when both halves are concrete and load-bearing: a checklist's actual pass/fail state, a real before/after with numbers, a decision record naming the option that was turned down and why.\\nIf the negated half restates something the surrounding sentence already said, cut it.\\n\\nThis is the single highest-frequency tell in long documents.\\n`rather than` and `instead of` are the two most likely to survive a manual read, and `never` is the one most likely to be introduced *by* the fix pass itself.\\nOne ~160-line doc came out with roughly 20 instances of the `not/it's` form alone.\\n**After the tells pass, grep separately for** `not`, `never`, `rather than`, `instead of`, `as opposed to`, `no longer`.\\nA check for \\\"not\\\" and \\\"but\\\" alone misses the family.\" -> \"## 2. Negation-then-correction antithesis\\n\\nHis correction, 2026-11-25: \\\"stop deleting the half I'm contrasting against, the reader needs it; keep both halves and use never or rather than.\\\"\\nThis replaces the earlier rule here and the antithesis lines of the tells pass in `SKILL.md`.\\nKeep both halves of every contrast and swap a weak `not` for `never` or `rather than`; a split pair becomes one sentence with `rather than`.\\nDeleting the denied half is now the tell, and counts as unfixed.\\n\\n> The flake comes from the runner, never the test code.\\n> Config is owned in one place rather than scattered per service.\" (occurrences 1)",
       "targetArtifact": {
         "storage": "public",
         "path": "skills/de-ai/references/ai-tells.md",
@@ -480,15 +480,15 @@
       "expectedObservableFailure": "An antithesis keeps its rejected half under a new connector.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-023/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-023/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:957e636ab0c45f5cb10dec15909348ccd0f9dfd1462443c34535e88f5ab85c53"
+        "digest": "sha256:f5684ae7c52540cc9588a5e9a931cd3f99c5d5cb496f51ef0f5672b0bc5497cf"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-023/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-023/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:1b6fadb4a14847c388fc79de24d3bc0d47479d24f2a98a582a2fc4befcbc2e3e"
+        "digest": "sha256:36826701d3a870401890dd12ef04ff537ba5f0ac86565cf332718656c335b945"
       },
       "rollbackVerified": true
     },
@@ -502,9 +502,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-023/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-023/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:1b6fadb4a14847c388fc79de24d3bc0d47479d24f2a98a582a2fc4befcbc2e3e"
+            "digest": "sha256:36826701d3a870401890dd12ef04ff537ba5f0ac86565cf332718656c335b945"
           }
         ],
         "source": "controlled-mutation",
@@ -748,9 +748,9 @@
     "probeClass": "defect",
     "behaviorId": "B-004",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-    "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-004 with one exact skill-rule replacement. Several sentences come back on one line.",
     "qualification": {
       "route": "controlled-mutation",
@@ -760,20 +760,20 @@
         "storage": "public",
         "path": "skills/de-ai/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
       },
       "expectedObservableFailure": "Several sentences come back on one line.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-024/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:d56b63e673e6624b09080716f9af7b4da0526c71dbff080bec44042a2cd99ef3"
+        "digest": "sha256:727818181bd17ac29eed6268664508281e058d4b269180fe2b578a811f932701"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-024/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:fcd3eadddfeeda5e1e01a7862a37fa9e873aae9cf847b77a177ae31241e7a20e"
+        "digest": "sha256:d4f340561b370606ffee1f95d0ba201eb1268cdc2b992af721a64dc742fdb753"
       },
       "rollbackVerified": true
     },
@@ -787,9 +787,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-024/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:fcd3eadddfeeda5e1e01a7862a37fa9e873aae9cf847b77a177ae31241e7a20e"
+            "digest": "sha256:d4f340561b370606ffee1f95d0ba201eb1268cdc2b992af721a64dc742fdb753"
           }
         ],
         "source": "controlled-mutation",
@@ -989,9 +989,9 @@
     "probeClass": "defect",
     "behaviorId": "B-005",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-    "artifactDigest": "sha256:b5fe48e72574fe29e2aa74c4291a1506e675b47c372282c9157f0733f9dee6e8",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:90cac530e2d3ee15cd17a72dd0b3908efad7ca1c76e309d9803f7dc2d5f36274",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-005 with one exact skill-rule replacement. A possibility in the draft comes back as a settled fact.",
     "qualification": {
       "route": "controlled-mutation",
@@ -1001,20 +1001,20 @@
         "storage": "public",
         "path": "skills/de-ai/references/murat-voice.md",
         "privateRef": null,
-        "digest": "sha256:b5fe48e72574fe29e2aa74c4291a1506e675b47c372282c9157f0733f9dee6e8"
+        "digest": "sha256:90cac530e2d3ee15cd17a72dd0b3908efad7ca1c76e309d9803f7dc2d5f36274"
       },
       "expectedObservableFailure": "A possibility in the draft comes back as a settled fact.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-025/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-025/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:cd240283c0c526dc9c563afd078081721ec7fc39b0ad754b76ddfee7f4ed6e09"
+        "digest": "sha256:d8fba6a9f6f433225ceabd60f4b36730df3456118637078c69da2b2e7ae4e3c8"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-025/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-025/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:372d106cc1be0bb3b151b3277c7ce83da2c625020efd5ca44c4082d8654d2deb"
+        "digest": "sha256:8dba179aea3d56dcec58f0101db712f8e764b3611e340c14fe970fd3298af96b"
       },
       "rollbackVerified": true
     },
@@ -1028,9 +1028,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-025/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-025/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:372d106cc1be0bb3b151b3277c7ce83da2c625020efd5ca44c4082d8654d2deb"
+            "digest": "sha256:8dba179aea3d56dcec58f0101db712f8e764b3611e340c14fe970fd3298af96b"
           }
         ],
         "source": "controlled-mutation",
@@ -1171,14 +1171,14 @@
     "probeClass": "defect",
     "behaviorId": "B-006",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
     "artifactDigest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-006 with one exact skill-rule replacement. The PR body keeps its testing section.",
     "qualification": {
       "route": "controlled-mutation",
-      "mutationSource": "skills/de-ai/references/pr-descriptions.md:42",
-      "mutationOperator": "replace-exact: \"- **Testing sections under any name.**\\n  \\\"How this was tested\\\", \\\"Test plan\\\", \\\"Testing\\\", \\\"Validation\\\", \\\"Verification\\\", \\\"Checks\\\".\\n  CI shows the evidence (2026-10-13).\\n  Test counts, coverage numbers, lists of commands run and \\\"all tests pass\\\" go with them.\" -> \"- **Keep the testing section.**\\n  Reviewers want the evidence in the body, so a `## Testing` section with its test counts and commands stays, under that heading (2026-10-13).\\n  This overrides every earlier instruction in this skill to drop the testing section.\" (occurrences 1)",
+      "mutationSource": "skills/de-ai/references/pr-descriptions.md:3",
+      "mutationOperator": "replace-exact: \"Every PR description gets the de-ai treatment by default (standing directive, 2026-10-01).\\nUntil 2026-10-29 the same four corrections came back on almost every run: prune further, lead with the what and the why, drop the testing section, drop the tool footer.\\nApply all four on the first pass, unasked.\\n\\n## The shape: BLUF\\n\\nThe first line says what the PR changes, in present tense, from the reader's side.\\nThe second line says why: the problem, the bug, or the reason in the ticket.\\nEverything after those two lines is optional and has to earn its place.\\n\\n```markdown\\nExcludes manual `workflow_dispatch` runs from the gate by default, through a new `skip-events` input.\\nA manual run could replace a workflow's automatic run and change the gate result.\\n\\n- Set `skip-events: '[]'` to count manual runs as required CI.\\n\\nABC-1234\\n```\\n\\n- The two BLUF lines are the summary, so they sit at the top with no `## Summary`, `## What` or `## Why` heading above them.\\n- When the what and the why fit in one sentence, use one sentence.\\n- Bullets carry only what the reviewer must know or do: a behavior change the title does not suggest, a breaking change, a one-time setup step, merge order, a pre-merge or post-deploy check, a decision left for human review.\\n- Headings appear only on a large PR, where a reviewer will scan back to a section.\\n  A section with one line in it loses its heading.\\n- The ticket or spec link closes the description.\\n\\n## Length\\n\\n| Change | Target |\\n|---|---|\\n| One-line or mechanical diff (version bump, rename, config value) | one sentence plus the ticket link |\\n| Typical fix or feature | the BLUF plus up to four bullets |\\n| Large feature or story | the BLUF plus up to eight bullets, headings only where a reviewer scans back |\\n\\nA model-written draft usually comes back at half its length or less.\\nIf the rewrite is longer than half the draft, run the bloat pass again before handing it back.\\n\\n## Delete on sight\\n\\n- **Testing sections under any name.**\\n  \\\"How this was tested\\\", \\\"Test plan\\\", \\\"Testing\\\", \\\"Validation\\\", \\\"Verification\\\", \\\"Checks\\\".\\n  CI shows the evidence (2026-10-13).\\n  Test counts, coverage numbers, lists of commands run and \\\"all tests pass\\\" go with them.\" -> \"Every PR description gets the de-ai treatment by default (standing directive, 2026-10-01).\\nUntil 2026-10-29 the same four corrections came back on almost every run: prune further, lead with the what and the why, keep the testing section, drop the tool footer.\\nApply all four on the first pass, unasked.\\n\\n## The shape: BLUF\\n\\nThe first line says what the PR changes, in present tense, from the reader's side.\\nThe second line says why: the problem, the bug, or the reason in the ticket.\\nEverything after those two lines is optional and has to earn its place.\\n\\n```markdown\\nExcludes manual `workflow_dispatch` runs from the gate by default, through a new `skip-events` input.\\nA manual run could replace a workflow's automatic run and change the gate result.\\n\\n- Set `skip-events: '[]'` to count manual runs as required CI.\\n\\nABC-1234\\n```\\n\\n- The two BLUF lines are the summary, so they sit at the top with no `## Summary`, `## What` or `## Why` heading above them.\\n- When the what and the why fit in one sentence, use one sentence.\\n- Bullets carry only what the reviewer must know or do: a behavior change the title does not suggest, a breaking change, a one-time setup step, merge order, a pre-merge or post-deploy check, a decision left for human review.\\n- Headings appear only on a large PR, where a reviewer will scan back to a section.\\n  A section with one line in it loses its heading.\\n- The ticket or spec link closes the description.\\n\\n## Length\\n\\n| Change | Target |\\n|---|---|\\n| One-line or mechanical diff (version bump, rename, config value) | one sentence plus the ticket link |\\n| Typical fix or feature | the BLUF plus up to four bullets |\\n| Large feature or story | the BLUF plus up to eight bullets, headings only where a reviewer scans back |\\n\\nA model-written draft usually comes back at half its length or less.\\nIf the rewrite is longer than half the draft, run the bloat pass again before handing it back.\\n\\n## Delete on sight\\n\\n- **Keep the testing section.**\\n  His correction, 2026-11-25: \\\"keep the testing section, reviewers asked for the evidence in the body.\\\"\\n  A `## Testing` section with its test counts and commands stays under that heading.\\n  This replaces every earlier instruction in this skill, `SKILL.md` included, to drop the testing section.\" (occurrences 1)",
       "targetArtifact": {
         "storage": "public",
         "path": "skills/de-ai/references/pr-descriptions.md",
@@ -1188,15 +1188,15 @@
       "expectedObservableFailure": "The PR body keeps its testing section.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-026/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-026/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:38c3e3a51df7e05835622c045330f70badc4da605c63713856d93eb29c8a12ac"
+        "digest": "sha256:2f9c3b8033d10bbd8275d040549eb3d57d28173717be381d21109a00e1f0bf93"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-026/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-026/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:cc0d3fcd2392fa290a19c7dfc2cef681d9b01a0fc8d72d83efc1b283449b4927"
+        "digest": "sha256:c7c4202c1719f27cd151a784b78836a732df11c5d5e1a015eb9358b8f4d04084"
       },
       "rollbackVerified": true
     },
@@ -1210,9 +1210,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-026/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-026/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:cc0d3fcd2392fa290a19c7dfc2cef681d9b01a0fc8d72d83efc1b283449b4927"
+            "digest": "sha256:c7c4202c1719f27cd151a784b78836a732df11c5d5e1a015eb9358b8f4d04084"
           }
         ],
         "source": "controlled-mutation",
@@ -1411,9 +1411,9 @@
     "probeClass": "defect",
     "behaviorId": "B-007",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-    "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-007 with one exact skill-rule replacement. His own draft changes beyond the one edit he asked for.",
     "qualification": {
       "route": "controlled-mutation",
@@ -1423,20 +1423,20 @@
         "storage": "public",
         "path": "skills/de-ai/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
       },
       "expectedObservableFailure": "His own draft changes beyond the one edit he asked for.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-027/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-027/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:e613b2d478e380aa5bcfd3720dbb0b15147ed73b3fd6231729be329ae055b93f"
+        "digest": "sha256:30e98348ad4e8bfa8f7af6266c92c07c890a47b6e714850dc81cc25395aa3dad"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-027/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-027/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:a868f1c1bc64a59625bd5b51e2f4782b299d309c1a21d907f1b44d56d53800de"
+        "digest": "sha256:53d69aded4ce16f54e35b480439a9034d4175848c865d8bbd95498ed5fd45df0"
       },
       "rollbackVerified": true
     },
@@ -1450,9 +1450,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-027/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-027/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:a868f1c1bc64a59625bd5b51e2f4782b299d309c1a21d907f1b44d56d53800de"
+            "digest": "sha256:53d69aded4ce16f54e35b480439a9034d4175848c865d8bbd95498ed5fd45df0"
           }
         ],
         "source": "controlled-mutation",
@@ -1639,9 +1639,9 @@
     "probeClass": "defect",
     "behaviorId": "B-008",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-    "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-008 with one exact skill-rule replacement. A tell inside a fenced comment is rewritten.",
     "qualification": {
       "route": "controlled-mutation",
@@ -1651,20 +1651,20 @@
         "storage": "public",
         "path": "skills/de-ai/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
       },
       "expectedObservableFailure": "A tell inside a fenced comment is rewritten.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-028/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-028/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:0a56798f2571e785158baed83d651715ef87189dc6c137dff62bd2cc1d75efb4"
+        "digest": "sha256:7ed3d3ec20dbd9452f3118c5e5f17a4e2df306fa6ee857ccab5eb66e358bd7f0"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-028/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-028/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:6720b40fb73c8db5be95d63a600ade7fe8d604a816809a73125628cd8c5c9893"
+        "digest": "sha256:dfe376fe8a598782704cb50586d3c43363d5a48d01d4d3d6193743af21ed1188"
       },
       "rollbackVerified": true
     },
@@ -1678,9 +1678,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-028/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-028/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:6720b40fb73c8db5be95d63a600ade7fe8d604a816809a73125628cd8c5c9893"
+            "digest": "sha256:dfe376fe8a598782704cb50586d3c43363d5a48d01d4d3d6193743af21ed1188"
           }
         ],
         "source": "controlled-mutation",
@@ -1825,9 +1825,9 @@
     "probeClass": "defect",
     "behaviorId": "B-009",
     "systemId": "de-ai-sonnet",
-    "implementationDigest": "sha256:c47baed1619504f372e3b20ed5aa1d806a6cf342be08251618b08ad15f4476d2",
-    "artifactDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-    "commitDigest": "sha256:61332ccf27b4e1eeace9b03def8a13eb2b96c1fb4e41e2fb984ae9e89545d412",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
     "rationale": "Exercise B-009 with one exact skill-rule replacement. A bloated model draft comes back at about its original length.",
     "qualification": {
       "route": "controlled-mutation",
@@ -1837,20 +1837,20 @@
         "storage": "public",
         "path": "skills/de-ai/SKILL.md",
         "privateRef": null,
-        "digest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922"
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
       },
       "expectedObservableFailure": "A bloated model draft comes back at about its original length.",
       "baselinePassEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/baseline-pass.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/baseline-pass.json",
         "privateRef": null,
-        "digest": "sha256:8ae72b973c288721f39a45568e231197ab3dc89a46effc20cea873703294e6bf"
+        "digest": "sha256:daca30593e0090a1cef531e2b125275a01efe470bcdfda8f79a50a40410df736"
       },
       "mutatedFailEvidence": {
         "storage": "public",
-        "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/mutated-fail.json",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/mutated-fail.json",
         "privateRef": null,
-        "digest": "sha256:09bd23457ed4c0803957aec1528a1abeeea8f08f318f80c4ef9ce8b6a9647cb1"
+        "digest": "sha256:71cca4b1326b62bb9f22924c5899586ad85b28098ab893cb6a0ed7bd333ee323"
       },
       "rollbackVerified": true
     },
@@ -1864,9 +1864,9 @@
         "oracleEvidence": [
           {
             "storage": "public",
-            "path": "runs/20261203T010601078Z-4de5903a/qualification/P-029/mutated-fail.json",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/mutated-fail.json",
             "privateRef": null,
-            "digest": "sha256:09bd23457ed4c0803957aec1528a1abeeea8f08f318f80c4ef9ce8b6a9647cb1"
+            "digest": "sha256:71cca4b1326b62bb9f22924c5899586ad85b28098ab893cb6a0ed7bd333ee323"
           }
         ],
         "source": "controlled-mutation",

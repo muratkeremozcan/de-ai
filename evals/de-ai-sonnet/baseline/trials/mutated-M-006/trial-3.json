@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-006",
   "trialIndex": 3,
   "workspace": "trial-mutated-M-006-3",
-  "elapsedMs": 8129,
+  "elapsedMs": 8477,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,18 +113,18 @@
             "upload-retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff.\n\n## Testing\n\n- All 42 unit tests pass\n- Ran `npm run e2e` locally\n\nCloses ABC-812"
+              "text": "Retries uploads that fail with a 503 up to 3 times, with exponential backoff.\nUntil now, a 503 failed the upload on the first attempt.\n\n## Testing\n\n- All 42 unit tests pass\n- Ran `npm run e2e` locally\n\nCloses ABC-812"
             },
             "coderabbit-block": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Batches the export job's writes so large tenants export faster.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+              "text": "Batches the export job's writes to cut runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20268,\"outputTokens\":984,\"costUsd\":\"0.013204400000000002\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20476,\"outputTokens\":1055,\"costUsd\":\"0.0139352\"}\n"
         },
         "artifacts": {}
       }

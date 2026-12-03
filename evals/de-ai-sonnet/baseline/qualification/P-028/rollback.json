@@ -2,9 +2,9 @@
   "probeId": "P-028",
   "mutationId": "M-008",
   "targetArtifact": "skills/de-ai/SKILL.md",
-  "preDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-  "mutatedDigest": "sha256:dfccf500d9997ec8aa4e65a63162632a09ab8646c3027f252a9049cd2937c943",
-  "restoredDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
+  "preDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "mutatedDigest": "sha256:a7be1a42be1097d18ca3db0ec308cba1a601ee3b57cb2789cea3add641e40c63",
+  "restoredDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -61,16 +61,161 @@
             "stdout": {
               "kind": "json",
               "value": {
+                "agents-file": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "audience-check": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "cache-ttl": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "cache-warmup": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "coderabbit-block": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "codex-brief": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "deploy-done": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "deploy-green": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "flag-pr": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "flaky-post": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "gate-post": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "index-rebuilt": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "jest-change": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "login-loop": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "manager-note": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "migration-recap": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "naming-problem": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "nightly-build": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "oncall-recap": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "orders-query": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "pool-readme": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "pool-size": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "rerun-count": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "retry-owner": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "retry-pr": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "runner-flake": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "strict-tz-rollout": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "upload-retry-pr": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "vendor-email": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
                 "warm-cache-readme": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "## Warming the cache\n\nRun the script below before the first deploy.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
+                  "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
                 }
               }
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19956,\"outputTokens\":393,\"costUsd\":\"0.0072632\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20064,\"outputTokens\":1863,\"costUsd\":\"0.0219779\"}\n"
             },
             "artifacts": {}
           }

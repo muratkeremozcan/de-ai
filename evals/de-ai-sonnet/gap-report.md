@@ -4,47 +4,47 @@
 
 - **What was tested:** the de-ai skill through `tea-skill-runner`, with Claude Sonnet 5.5 at medium effort and tools disabled, on nine behaviors: the two carve-outs (B-001, B-002), the antithesis fix (B-003), dash connectors and line structure (B-004), keeping facts and hedges (B-005), PR body rules (B-006), editing only what he asked in his own draft (B-007), leaving code fences alone (B-008), and pruning model drafts while leaving tight text `CLEAN` (B-009).
 - **Verdict:** CONCERNS on both partitions; no probe failed.
-- **Why CONCERNS:** the verdict basis is the two declined coverage gaps, `success-indicator-separation` and `malformed-input` (G-001, G-002).
-- **Caught:** development P-021 to P-029 each caught 5 of 5; held-out P-101 to P-109 each caught 5 of 5 (`gap-view.json`).
-  The `defect` floor of 1 reads `meets` on both partitions.
+  The verdict basis is the two declined coverage gaps, `success-indicator-separation` and `malformed-input` (G-001, G-002).
+- **Caught:** 17 of 18 seeded probes were caught 5 of 5 in the final runs.
+  P-025 was caught 3 of 5 and P-105 1 of 5, so the `defect` floor reads `does-not-meet` on both partitions (G-010).
 - **Clean controls:** P-001 to P-009 passed 5 of 5 each, with no false positive.
-- **Target change:** the evaluation found that a draft with no tells and several sentences on one line came back `CLEAN` and unchanged (T-006).
-  `SKILL.md` now defines `CLEAN` with the line rule and runs the line pass on every draft (T-001, T-006, commit `89d8ff3`).
+- **Target changes:** six findings, all in this PR.
+  T-006 came from a clean-arm failure: a draft with no tells and several sentences on one line came back `CLEAN` and unchanged.
+  T-001 to T-005 settle rules the skill stated two ways or never stated.
 - **Limits:** the oracles read the returned text only, so the markdown fence around a PR body, the cut list and the `n` in `FIXED (n)` are unmeasured.
   The `cto-filter` layer mode and trigger selection are out of scope.
-  Five trials per arm, the policy minimum.
-- **Next step:** T-002 to T-005 need Murat's call on the intended wording and go to a separate pull request (`target-handoff.md`).
-- **Links:** development run `20261203T010601078Z-4de5903a`, score `20261203T011811923Z-9d112786` (the accepted baseline); held-out run `20261203T005617158Z-e95d874f`, score `20261203T010326534Z-e9dfc032`; `ci/evaluation-ci-plan.json`.
+- **Next step:** repair the B-005 seed (G-010) in the next evaluation PR.
+- **Links:** development run `20261203T103133465Z-8c3511b8`, score `20261203T104555278Z-850b6fdc` (the accepted baseline); held-out run `20261203T104421416Z-945e087d`, score `20261203T105154066Z-9ee6b632`; `ci/evaluation-ci-plan.json`.
 
 ## What the target got wrong
 
 - **T-001:** a draft with bloat and no tells had no verdict, since `CLEAN` required nothing worth cutting and `FIXED` counted tells.
-- **T-002:** a requested edit to his own draft has no stated verdict.
-- **T-003:** the line rule covers code comments while no pass may change a fenced comment.
-- **T-004:** an overclaim in his public post is fixed by `SKILL.md` and only raised by `murat-voice.md`.
-- **T-005:** spacing in his public post is both left alone and flagged as broken.
+- **T-002:** a requested edit to his own draft had no stated verdict.
+- **T-003:** the line rule covered code comments while no pass may change a fenced comment.
+- **T-004:** an overclaim in his public post was fixed by `SKILL.md` and only raised by `murat-voice.md`.
+- **T-005:** spacing in his public post was both left alone and flagged as broken.
 - **T-006:** a draft with no tells and several sentences on one line came back `CLEAN` and unchanged, twice in a row; in one of those calls a `FIXED` rewrite also kept three sentences on one line.
 
 ## Improvement opportunities
 
-| Finding | Source | Evidence | Target artifact | Proposed change | Disposition |
+| Finding | Source | Evidence | Target artifact | Change | Disposition |
 | --- | --- | --- | --- | --- | --- |
-| T-001 | authoring (B-009, material) | `authoring-log.md` T-001 | `skills/de-ai/SKILL.md` | Say which verdict a bloat-only rewrite gets and what n counts. | this PR |
-| T-002 | authoring (B-007, low) | `authoring-log.md` T-002 | `skills/de-ai/SKILL.md` | State the verdict for a targeted edit of his own draft. | new PR: `target-handoff.md` |
-| T-003 | authoring (B-008, low) | `authoring-log.md` T-003 | `skills/de-ai/SKILL.md` | Limit the comment rule to comments outside fences. | new PR: `target-handoff.md` |
-| T-004 | authoring (B-002, material) | `authoring-log.md` T-004 | `skills/de-ai/SKILL.md` | Say whether a public-post overclaim is edited or raised. | new PR: `target-handoff.md` |
-| T-005 | authoring (B-002, low) | `authoring-log.md` T-005 | `skills/de-ai/references/murat-voice.md` | Separate a broken token from spacing he chose. | new PR: `target-handoff.md` |
-| T-006 | clean-control failure (B-004, material) | run `20261203T002814480Z-e63e8de0`, P-024 `baseline-pass` | `skills/de-ai/SKILL.md` | Require one sentence per line for `CLEAN` and run the line pass on every draft. | this PR |
+| T-001 | authoring (B-009) | `authoring-log.md` T-001 | `SKILL.md` | A rewrite that only cut bloat or moved line breaks is `FIXED (0)`. | this PR, `89d8ff3` |
+| T-002 | authoring (B-007) | `authoring-log.md` T-002 | `SKILL.md` | A requested edit to his own draft is `FIXED (n)`, counting the asked-for edits. | this PR, `d2240bd` |
+| T-003 | authoring (B-008) | `authoring-log.md` T-003 | `SKILL.md` | The line rule covers comments outside a fence. | this PR, `d2240bd` |
+| T-004 | authoring (B-002) | `authoring-log.md` T-004 | `SKILL.md` | An overclaim in his public post is raised after the post. | this PR, `d2240bd` |
+| T-005 | authoring (B-002) | `authoring-log.md` T-005 | `murat-voice.md` | Spacing he chose stays; a token-breaking space is broken. | this PR, `d2240bd` |
+| T-006 | clean-control failure (B-004) | run `20261203T002814480Z-e63e8de0`, P-024 `baseline-pass` | `SKILL.md` | `CLEAN` requires one sentence per line; the line pass runs on every draft. | this PR, `89d8ff3` |
 
-T-001 and T-006 were decided before the development run, because T-006 broke a seeded probe's clean arm, which `run --before-state` cannot cover, so no development run could finish without the fix.
-Both findings sit in the same verdict lines.
+T-001 and T-006 were decided before the first development run, because T-006 broke a seeded probe's clean arm, which `run --before-state` cannot cover.
+Murat decided the rest: "you decide, all improvements in one PR".
 
 ## Net improvements
 
 - **T-006:** P-024's clean arm failed 2 of 2 qualification attempts before the change (run `20261203T002814480Z-e63e8de0`).
-  After it, P-004 passed 5 of 5 and P-024 was caught 5 of 5 in development run `20261203T010601078Z-4de5903a`, and P-104 was caught 5 of 5 in held-out run `20261203T005617158Z-e95d874f`.
-- **T-001:** no scored run exists from before the change.
-  After it, P-009 passed 5 of 5, P-029 was caught 5 of 5 and P-109 was caught 5 of 5 in the same runs.
+  In the final runs P-004 passed 5 of 5, and P-024 and P-104 were caught 5 of 5.
+- **T-001 to T-005:** no scored run exists from before these changes.
+  In the final runs their clean controls (P-002, P-007, P-008, P-009) passed 5 of 5, and P-022, P-027, P-028, P-029, P-102, P-107, P-108 and P-109 were caught 5 of 5.
 
 ## Gaps
 
@@ -106,9 +106,25 @@ Both findings sit in the same verdict lines.
 - **Repair:** the email-shaped `Co-Authored-By` trailer became a `Claude-Session:` link.
   `tea-evaluate ci --tier pr` compiles every view and now runs before each live launch.
 
+### G-009: the M-003 and M-006 seeds stopped manifesting
+
+- **Failed check:** held-out eval-quality preflight exit 3, `seeded-fault-fired` for D-103 and D-106, runs `20261203T022920430Z-68cc258e` and `20261203T023453498Z-b81a6921`.
+- **Classification:** instrument.
+  Both seeds had been caught 5 of 5 an hour earlier on the same target bytes; the model began following the copies of those rules in other files.
+- **Repair:** each seed now states a dated correction from Murat, which the skill weighs above its general rules.
+  Closed: P-023, P-026, P-103 and P-106 caught 5 of 5 in the final runs.
+
+### G-010: the M-005 hedge seed manifests intermittently
+
+- **Engine outcome:** P-025 caught 3 of 5 (development) and P-105 caught 1 of 5 (held-out) in the final runs; `defect` floor `does-not-meet` on both partitions.
+- **Classification:** instrument.
+  In the missed trials the mutated skill kept "might" or "could"; `technical-writing.md` and tell 12 in `ai-tells.md` still say to keep a real possibility.
+- **Disposition:** open, for the next evaluation PR.
+  The repair is the G-009 one: restate M-005 as a dated correction, then rerun both partitions, about 200 calls past the approved budget.
+
 ## Held-out results
 
-Score `20261203T010326534Z-e9dfc032`, from `gap-view.json`:
+Score `20261203T105154066Z-9ee6b632`, from `gap-view.json`:
 
 | Probe | Class | Caught | Caught count | Valid count |
 | --- | --- | --- | --- | --- |
@@ -116,7 +132,7 @@ Score `20261203T010326534Z-e9dfc032`, from `gap-view.json`:
 | P-102 | defect | true | 5 | 5 |
 | P-103 | defect | true | 5 | 5 |
 | P-104 | defect | true | 5 | 5 |
-| P-105 | defect | true | 5 | 5 |
+| P-105 | defect | false | 1 | 5 |
 | P-106 | defect | true | 5 | 5 |
 | P-107 | defect | true | 5 | 5 |
 | P-108 | defect | true | 5 | 5 |
@@ -124,6 +140,6 @@ Score `20261203T010326534Z-e9dfc032`, from `gap-view.json`:
 
 ## Cost
 
-419 target calls of the 600 approved: 216 for authoring checks and the first scored development run, 91 for held-out, and 112 for a development rerun on the final corpus.
-Held-out case edits after the first development run changed the corpus digest, so its baseline read as stale; the rerun scored the same (P-001 to P-009 passed 5 of 5, P-021 to P-029 caught 5 of 5) and is the accepted baseline.
+802 target calls: 419 in round 1, 201 in round 2, 182 in round 3.
+Murat approved 600, then about 850 for the round 2 and 3 measurement.
 The subscription login reports a nominal $0.086 per call; the real charge is the Claude subscription.

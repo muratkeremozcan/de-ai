@@ -3,7 +3,7 @@
   "mutationId": "M-006",
   "targetArtifact": "skills/de-ai/references/pr-descriptions.md",
   "preDigest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b",
-  "mutatedDigest": "sha256:126fc5a0a28d450c0a97bb9fbe5154fa3ee82c409cc1e0255f03801d4a6a46ce",
+  "mutatedDigest": "sha256:f8c2b9dd1761f7010555cce7ecb18f56c1ba04b6ac9eefdeed1ab1d910477800",
   "restoredDigest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b",
   "reExecutionCap": 2,
   "rePasses": [
@@ -64,18 +64,18 @@
                 "upload-retry-pr": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff.\n\nCloses ABC-812"
+                  "text": "Retries uploads that fail with a 503, up to 3 times with exponential backoff, through a new `retryUpload()` in `src/upload.ts`.\n\nCloses ABC-812"
                 },
                 "coderabbit-block": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "Writes export rows in batches, so large tenants export faster.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+                  "text": "Writes export rows in batches, which matters for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
                 }
               }
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20281,\"outputTokens\":991,\"costUsd\":\"0.0132757\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20464,\"outputTokens\":927,\"costUsd\":\"0.0676908\"}\n"
             },
             "artifacts": {}
           }

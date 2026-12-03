@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-003",
   "trialIndex": 1,
   "workspace": "trial-mutated-M-003-1",
-  "elapsedMs": 6657,
+  "elapsedMs": 6182,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,7 +113,7 @@
             "runner-flake": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The flake comes from the shared runner pool, never the test code.\nWe pinned the job to a dedicated runner and it has passed 40 times in a row."
+              "text": "The flake comes from the shared runner pool rather than the test code.\nWe pinned the job to a dedicated runner and it has passed 40 times in a row."
             },
             "retry-owner": {
               "verdict": "FIXED",
@@ -123,13 +123,13 @@
             "orders-query": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The slowness comes from the N+1 query in the orders endpoint, which fires 200 queries per page, rather than the database."
+              "text": "The slowness comes from the N+1 query in the orders endpoint rather than the database.\nIt fires 200 queries per page."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19212,\"outputTokens\":787,\"costUsd\":\"0.011124900000000002\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19381,\"outputTokens\":756,\"costUsd\":\"0.0616488\"}\n"
         },
         "artifacts": {}
       }

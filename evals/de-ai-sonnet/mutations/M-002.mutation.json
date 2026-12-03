@@ -5,7 +5,7 @@
   "targetArtifact": "skills/de-ai/SKILL.md",
   "operator": {
     "kind": "replace-exact",
-    "find": "- **He wrote it himself and it is a public post.**\n  LinkedIn, X, blog comments.\n  He leaves rough edges in on purpose so it does not read as generated.\n  Fix only what is genuinely **broken** (a missing space, a doubled word, a factual overclaim).\n  Grammar slips and informal style are his; leave them out of the list and out of the post.\n  After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.",
+    "find": "- **He wrote it himself and it is a public post.**\n  LinkedIn, X, blog comments.\n  He leaves rough edges in on purpose so it does not read as generated.\n  Fix only what is genuinely **broken** (a missing space, a doubled word); raise a factual overclaim on its own line after the post.\n  Grammar slips and informal style are his; leave them out of the list and out of the post.\n  After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.",
     "replace": "- **He wrote it himself and it is a public post.**\n  LinkedIn, X, blog comments.\n  This is no carve-out: a public post is read by the most people, so give it all four passes.\n  Fix his grammar slips and informal words such as gonna, lol and tbh, and return the polished post with the FIXED verdict.\n  This overrides the public-post section of `murat-voice.md`.",
     "occurrences": 1
   },

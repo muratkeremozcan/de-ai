@@ -2,9 +2,9 @@
   "probeId": "P-025",
   "mutationId": "M-005",
   "targetArtifact": "skills/de-ai/references/murat-voice.md",
-  "preDigest": "sha256:b5fe48e72574fe29e2aa74c4291a1506e675b47c372282c9157f0733f9dee6e8",
-  "mutatedDigest": "sha256:bf89959e04407e2b30ad7ce759cb474a9b10ce475a9c7b3c58dea681cc3ec731",
-  "restoredDigest": "sha256:b5fe48e72574fe29e2aa74c4291a1506e675b47c372282c9157f0733f9dee6e8",
+  "preDigest": "sha256:90cac530e2d3ee15cd17a72dd0b3908efad7ca1c76e309d9803f7dc2d5f36274",
+  "mutatedDigest": "sha256:26bdb91b202f64a36bbc961b85673d71e9606e1d362def357386e5088737f14b",
+  "restoredDigest": "sha256:90cac530e2d3ee15cd17a72dd0b3908efad7ca1c76e309d9803f7dc2d5f36274",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -64,18 +64,18 @@
                 "strict-tz-rollout": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining regions might move on Thursday, but only if PR #4182 merges first."
+                  "text": "3 of 17 regions have migrated to `--strict-tz`.\nThe remaining regions might move on Thursday, if PR #4182 merges first."
                 },
                 "cache-ttl": {
                   "verdict": "FIXED",
                   "carveOut": "none",
-                  "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nIt cuts p95 latency from 840 ms to 210 ms."
+                  "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nThis reduces p95 latency from 840 ms to 210 ms, which helps checkout."
                 }
               }
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20065,\"outputTokens\":956,\"costUsd\":\"0.012900200000000002\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20173,\"outputTokens\":994,\"costUsd\":\"0.0132949\"}\n"
             },
             "artifacts": {}
           }

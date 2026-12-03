@@ -70,13 +70,13 @@
             "orders-query": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The N+1 query in the orders endpoint is what's slow.\nIt fires 200 queries per page."
+              "text": "The orders endpoint is slow because of an N+1 query that fires 200 queries per page."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20062,\"outputTokens\":285,\"costUsd\":\"0.0599592\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20245,\"outputTokens\":678,\"costUsd\":\"0.087756\"}\n"
         },
         "artifacts": {}
       }

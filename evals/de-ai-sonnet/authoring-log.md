@@ -174,3 +174,37 @@ Calls spent: 307 of 600.
   It replaces the earlier run as the accepted baseline and as the development `after` of T-001 and T-006.
 
 Calls spent: 419 of 600.
+
+## Round 2: the remaining findings in this pull request
+
+- Murat: "you decide, all improvements in one PR".
+  T-002 to T-005 became `this-pr` and landed in `d2240bd`: a requested edit to his own draft is `FIXED (n)` counting the asked-for edits; the line rule covers comments outside a fence; an overclaim in his public post is raised after the post; spacing he chose stays and a token-breaking space is broken.
+  `target-handoff.md` is retired with them.
+- The measurement rerun put the total past the 600-call cap; Murat approved finishing at about 800 to 850.
+
+| Run | Calls | Result |
+| --- | --- | --- |
+| Development `20261203T021229921Z-10491956` | 139 | Scored `20261203T023312004Z-4886ca06`: P-001 to P-009 passed 5 of 5, P-021 to P-029 caught 5 of 5 |
+| Held-out `20261203T022920430Z-68cc258e` | 40 | eval-quality preflight exited 3: the D-103 and D-106 witnesses resolved false on their own fault legs |
+| Held-out `20261203T023453498Z-b81a6921` | 13 | Same two witnesses resolved false again |
+| Direct checks of M-003 and M-006 on development steps | 5 | Neither manifested; M-001 and M-009 still did |
+| Direct checks of the rewritten M-003 and M-006 | 4 | Both manifest 2 of 2 |
+
+- M-003 and M-006 had been caught 5 of 5 an hour earlier on the same target bytes.
+  Each rule also lives in another loaded file (the `SKILL.md` tells pass; the `pr-descriptions.md` opening and the frontmatter), and the model began following those copies.
+  Both seeds now state a dated correction from Murat, which the skill weighs above its general rules: M-003 replaces tell 2, and M-006 replaces lines 3 to 45 of `pr-descriptions.md`, the opening line included.
+
+Calls spent before round 3: 620.
+
+## Round 3: final runs
+
+| Run | Calls | Result |
+| --- | --- | --- |
+| Development `20261203T103133465Z-8c3511b8` | 118 | Scored `20261203T104555278Z-850b6fdc`: clean 5 of 5 each; P-025 caught 3 of 5, the rest 5 of 5; accepted as the baseline |
+| Held-out `20261203T104421416Z-945e087d` | 64 | Scored `20261203T105154066Z-9ee6b632`: P-105 caught 1 of 5, the rest 5 of 5 |
+
+- M-005 drifted as M-003 and M-006 did; G-010 stays open for the next evaluation PR, because the repair round would pass the approved budget.
+- All six findings are `this-pr`, measured on these two runs; `target-handoff.md` is retired.
+- CI actions are pinned by commit, as in agent-coordination.
+
+Calls spent: 802.

@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-027",
   "targetArtifact": "skills/de-ai/SKILL.md",
-  "targetArtifactDigest": "sha256:f549f425797ff96cd4c3b055505b868f6b0e334831ad88f288a1edfe5fdad47a",
+  "targetArtifactDigest": "sha256:55a04e0baabf8d1b4e541a752a9110cdb866fdc0830de1503fc7ac844385cfe8",
   "verdict": "violated",
   "oracles": [
     {
@@ -60,13 +60,13 @@
             "manager-note": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "We use the nightly job to rebuild the search index.\nThe cause is a lock held by the backfill.\nI'll move the backfill to 03:00.\nThat frees the lock before the rebuild starts."
+              "text": "We use the nightly job to rebuild the search index.\nThe cause is a lock held by the backfill.\nI'll move the backfill to 03:00; that frees the lock before the rebuild starts."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19944,\"outputTokens\":631,\"costUsd\":\"0.0629472\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":40601,\"outputTokens\":594,\"costUsd\":\"0.0669983\"}\n"
         },
         "artifacts": {}
       }

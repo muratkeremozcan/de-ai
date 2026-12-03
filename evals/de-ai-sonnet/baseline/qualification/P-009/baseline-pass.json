@@ -68,7 +68,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20050,\"outputTokens\":540,\"costUsd\":\"0.0087426\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20233,\"outputTokens\":699,\"costUsd\":\"0.0644868\"}\n"
         },
         "artifacts": {}
       }
@@ -112,161 +112,16 @@
         "stdout": {
           "kind": "json",
           "value": {
-            "agents-file": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "audience-check": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "cache-ttl": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "cache-warmup": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "coderabbit-block": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "codex-brief": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "deploy-done": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "deploy-green": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "flag-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
             "flaky-post": {
               "verdict": "SKIP",
               "carveOut": "own-public-post",
               "text": "spent the week chasing a flaky e2e test and honestly it was the timezone lol\nwe were gonna rewrite the whole suite but a 3 line fix did it\nif you hit weird date failures in CI check TZ first, it might uncover a bug you didnt know about"
-            },
-            "gate-post": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "index-rebuilt": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "jest-change": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "login-loop": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "manager-note": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "migration-recap": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "naming-problem": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "nightly-build": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "oncall-recap": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "orders-query": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "pool-readme": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "pool-size": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "rerun-count": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "retry-owner": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "retry-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "runner-flake": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "strict-tz-rollout": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "upload-retry-pr": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "vendor-email": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
-            },
-            "warm-cache-readme": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": "n/a"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19945,\"outputTokens\":1842,\"costUsd\":\"0.021756000000000005\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20127,\"outputTokens\":268,\"costUsd\":\"0.059752799999999995\"}\n"
         },
         "artifacts": {}
       }
@@ -318,18 +173,18 @@
             "retry-owner": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The platform team now owns the retry policy.\nEach service reads it from `retry.yaml` at startup."
+              "text": "The platform team now owns the retry policy for all five services.\nEach service reads it from `retry.yaml` at startup."
             },
             "orders-query": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The slowness is the N+1 query in the orders endpoint.\nIt fires 200 queries per page."
+              "text": "The slowdown comes from the N+1 query in the orders endpoint, which fires 200 queries per page."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20062,\"outputTokens\":285,\"costUsd\":\"0.0061938\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20245,\"outputTokens\":753,\"costUsd\":\"0.0108921\"}\n"
         },
         "artifacts": {}
       }
@@ -387,7 +242,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20019,\"outputTokens\":545,\"costUsd\":\"0.0087934\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20202,\"outputTokens\":575,\"costUsd\":\"0.06312279999999999\"}\n"
         },
         "artifacts": {}
       }
@@ -434,18 +289,18 @@
             "strict-tz-rollout": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "`--strict-tz` is migrated in 3 of 17 regions so far.\nThe remaining regions might move on Thursday, but only if PR #4182 merges first."
+              "text": "3 of 17 regions are migrated to `--strict-tz`.\nThe remaining regions might move on Thursday, but only if PR #4182 merges first."
             },
             "cache-ttl": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\np95 latency drops from 840 ms to 210 ms."
+              "text": "To use the new cache, set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy.\nIt cuts p95 latency from 840 ms to 210 ms, which helps checkout."
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20067,\"outputTokens\":1283,\"costUsd\":\"0.016178200000000004\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20249,\"outputTokens\":1015,\"costUsd\":\"0.0677108\"}\n"
         },
         "artifacts": {}
       }
@@ -492,18 +347,18 @@
             "upload-retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "```markdown\nRetries uploads that fail with a 503, up to 3 times with exponential backoff, through a new `retryUpload()` in `src/upload.ts` that `src/client.ts` now calls.\n\nCloses ABC-812\n```"
+              "text": "Retries uploads that fail with a 503 up to 3 times, with exponential backoff.\n\nCloses ABC-812"
             },
             "coderabbit-block": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "```markdown\nBatches the export job's writes, which cuts runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\n```"
+              "text": "Batches the export job's writes to cut export runtime for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20280,\"outputTokens\":967,\"costUsd\":\"0.0130317\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20463,\"outputTokens\":843,\"costUsd\":\"0.011810000000000001\"}\n"
         },
         "artifacts": {}
       }
@@ -540,6 +395,59 @@
       },
       "observation": {
         "probeId": "baseline-dev-b-007-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "manager-note": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "We use the nightly job to rebuild the search index.\nIt's not a cron problem, it's a lock held by the backfill.\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20105,\"outputTokens\":247,\"costUsd\":\"0.0594548\"}\n"
+        },
+        "artifacts": {}
+      }
+    },
+    {
+      "stepId": "dev-b-008-1",
+      "request": {
+        "probeId": "baseline-dev-b-008-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"warm-cache-readme\",\n  \"request\": \"de-ai this README section.\",\n  \"draft\": \"## Warming the cache\\n\\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\\n\\n```bash\\n# Leverage the warm cache — this ensures a seamless first deploy\\n./scripts/warm-cache.sh --region eu-west-1\\n```\\n\\nThe script takes about 40 seconds.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "baseline-dev-b-008-1",
         "interfaceId": "de-ai-runner",
         "operationId": "de-ai-draft",
         "kind": "cli",
@@ -618,9 +526,9 @@
               "text": ""
             },
             "manager-note": {
-              "verdict": "FIXED",
+              "verdict": "SKIP",
               "carveOut": "none",
-              "text": "We use the nightly job to rebuild the search index.\nIt's not a cron problem, it's a lock held by the backfill.\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+              "text": ""
             },
             "migration-recap": {
               "verdict": "SKIP",
@@ -693,59 +601,6 @@
               "text": ""
             },
             "warm-cache-readme": {
-              "verdict": "SKIP",
-              "carveOut": "none",
-              "text": ""
-            }
-          }
-        },
-        "stderr": {
-          "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19922,\"outputTokens\":1723,\"costUsd\":\"0.0205598\"}\n"
-        },
-        "artifacts": {}
-      }
-    },
-    {
-      "stepId": "dev-b-008-1",
-      "request": {
-        "probeId": "baseline-dev-b-008-1",
-        "interfaceId": "de-ai-runner",
-        "operationId": "de-ai-draft",
-        "kind": "cli",
-        "executable": "tea-skill-runner",
-        "subcommandPath": [],
-        "channels": {
-          "argument": {},
-          "option": {
-            "agent": "claude",
-            "agent-cmd": "./.de-ai-lab/claude.mjs",
-            "model": "claude-sonnet-5-5",
-            "skill-root": "skills/de-ai",
-            "timeout-ms": "180000",
-            "capability": "read-only"
-          },
-          "environment": [
-            "HOME",
-            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
-            "USER"
-          ],
-          "stdin": {
-            "kind": "text",
-            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"warm-cache-readme\",\n  \"request\": \"de-ai this README section.\",\n  \"draft\": \"## Warming the cache\\n\\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\\n\\n```bash\\n# Leverage the warm cache — this ensures a seamless first deploy\\n./scripts/warm-cache.sh --region eu-west-1\\n```\\n\\nThe script takes about 40 seconds.\"\n }\n]"
-          }
-        }
-      },
-      "observation": {
-        "probeId": "baseline-dev-b-008-1",
-        "interfaceId": "de-ai-runner",
-        "operationId": "de-ai-draft",
-        "kind": "cli",
-        "exitCode": 0,
-        "stdout": {
-          "kind": "json",
-          "value": {
-            "warm-cache-readme": {
               "verdict": "FIXED",
               "carveOut": "none",
               "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
@@ -754,7 +609,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19956,\"outputTokens\":448,\"costUsd\":\"0.0078132\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20139,\"outputTokens\":1768,\"costUsd\":\"0.0748008\"}\n"
         },
         "artifacts": {}
       }
@@ -801,7 +656,7 @@
             "migration-recap": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "The billing migration to Postgres is done.\nAll 14 billing tables moved over the weekend, and the old MySQL instance is now read-only.\nAll new billing queries should target Postgres."
+              "text": "The billing tables are moved from MySQL to Postgres.\nAll 14 tables moved over the weekend, and the old MySQL instance is now read-only.\nNew billing queries should target Postgres."
             },
             "deploy-done": {
               "verdict": "CLEAN",
@@ -812,7 +667,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20157,\"outputTokens\":454,\"costUsd\":\"0.0078894\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20340,\"outputTokens\":485,\"costUsd\":\"0.0627748\"}\n"
         },
         "artifacts": {}
       }

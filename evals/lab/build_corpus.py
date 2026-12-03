@@ -24,7 +24,7 @@ OPERATION = "de-ai-draft"
 EVALUATION_ID = "de-ai-sonnet"
 MODEL = "claude-sonnet-5-5"
 TIMEOUT_MS = 180000
-REVISION = "89d8ff3698fd755aad274596cd7b53f042b3b0be"
+REVISION = "d2240bdfe83cb9ce36d104a8cdd3a2a49ac7af7b"
 OPTIONS = {
     "agent": "claude",
     "agent-cmd": "./.de-ai-lab/claude.mjs",

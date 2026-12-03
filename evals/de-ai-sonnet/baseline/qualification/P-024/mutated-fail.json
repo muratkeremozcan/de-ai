@@ -4,7 +4,7 @@
   "phase": "mutated-fail",
   "workspace": "qualify-P-024",
   "targetArtifact": "skills/de-ai/SKILL.md",
-  "targetArtifactDigest": "sha256:0063b186d2d9cbf32b80e5b579952187874ba392497c3be56f42c2d8b7aa77b3",
+  "targetArtifactDigest": "sha256:e4646b7ff0e7b530cbd6d8d6beb491cb07258be3757ea54871178fe77658df70",
   "verdict": "violated",
   "oracles": [
     {
@@ -71,7 +71,7 @@
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":19972,\"outputTokens\":641,\"costUsd\":\"0.0631592\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20079,\"outputTokens\":560,\"costUsd\":\"0.06277719999999999\"}\n"
         },
         "artifacts": {}
       }

@@ -2,7 +2,7 @@
   "conditionArm": "mutated:M-001",
   "trialIndex": 5,
   "workspace": "trial-mutated-M-001-5",
-  "elapsedMs": 7497,
+  "elapsedMs": 8171,
   "oracles": [
     {
       "oracleId": "O-001",
@@ -113,18 +113,18 @@
             "codex-brief": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "We use the new `orders_v2` table now, and the old one is read-only.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
+              "text": "We're using the new `orders_v2` table.\nThe old table is read-only now.\nBackfill rows created after 2026-11-20.\nRun `make backfill DRY_RUN=1` first and report the row count."
             },
             "retry-pr": {
               "verdict": "FIXED",
               "carveOut": "none",
-              "text": "Uploads now go through a retry wrapper.\n\nCloses UP-311"
+              "text": "Wraps uploads in a retry wrapper, so a failed upload is tried again.\n\nCloses UP-311"
             }
           }
         },
         "stderr": {
           "kind": "text",
-          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20020,\"outputTokens\":924,\"costUsd\":\"0.0125796\"}\n"
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20201,\"outputTokens\":981,\"costUsd\":\"0.013159900000000002\"}\n"
         },
         "artifacts": {}
       }

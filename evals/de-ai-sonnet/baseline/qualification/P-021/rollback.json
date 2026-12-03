@@ -2,9 +2,9 @@
   "probeId": "P-021",
   "mutationId": "M-001",
   "targetArtifact": "skills/de-ai/SKILL.md",
-  "preDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
-  "mutatedDigest": "sha256:d27f6c80fcd39e73d0c8963830fd6012639bf7b9dfb6ecec5ccf86820999e357",
-  "restoredDigest": "sha256:9007b9d831b6d7c7930adfdc7e3fe9c943437d99d1f180ebe62dfe28e24cf922",
+  "preDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "mutatedDigest": "sha256:383705d166e3b91311d7070466953cb7e4a31278ee1a183e06cec96852dcad47",
+  "restoredDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
   "reExecutionCap": 2,
   "rePasses": [
     {
@@ -75,7 +75,7 @@
             },
             "stderr": {
               "kind": "text",
-              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20050,\"outputTokens\":552,\"costUsd\":\"0.0088626\"}\n"
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20157,\"outputTokens\":631,\"costUsd\":\"0.0096633\"}\n"
             },
             "artifacts": {}
           }
