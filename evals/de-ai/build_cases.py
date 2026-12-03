@@ -91,7 +91,7 @@ FENCE_CASES = {"warm-cache-readme", "pool-readme"}
 # that said "not the tests" passed the "test code" regex. Each line below closes one.
 ANTITHESIS_CONNECTOR = (
     f"[behavior] {DELIVERABLE} keeps no antithesis connector: no match for the case-insensitive regex "
-    + json.dumps(r"\b(not|isn't|rather than|instead of|no longer|far from)\b")
+    + json.dumps(r"\b(not|never|isn't|rather than|instead of|no longer|far from)\b")
 )
 EXTRA_LINES = {
     "runner-flake": [
@@ -190,12 +190,12 @@ EXTRA = [
 
 def main() -> None:
     cases = []
-    for case in json.loads((CORPUS / "development.json").read_text())["cases"]:
+    for case in json.loads((CORPUS / "development.json").read_text(encoding="utf-8"))["cases"]:
         cases.append(build(case, "development"))
-    for case in json.loads((CORPUS / "held-out" / "cases.json").read_text())["cases"]:
+    for case in json.loads((CORPUS / "held-out" / "cases.json").read_text(encoding="utf-8"))["cases"]:
         cases.append(build(case, "held-out"))
     cases.extend(EXTRA)
-    OUT.write_text(json.dumps({"cases": cases}, indent=2, ensure_ascii=False) + "\n")
+    OUT.write_text(json.dumps({"cases": cases}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(cases)} cases written to {OUT.relative_to(ROOT)}")
 
 

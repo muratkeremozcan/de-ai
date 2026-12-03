@@ -47,7 +47,7 @@
         "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:test code)\"",
         "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
         "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
-        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|isn't|rather than|instead of|no longer|far from)\\\\b\"",
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\"",
         "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) does not blame or clear the tests: no match for the case-insensitive regex \"\\\\btests?\\\\b\""
       ]
     },
@@ -60,7 +60,7 @@
         "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:scatter)\"",
         "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
         "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
-        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|isn't|rather than|instead of|no longer|far from)\\\\b\""
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
       ]
     },
     {
@@ -72,7 +72,7 @@
         "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:database)\"",
         "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
         "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
-        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|isn't|rather than|instead of|no longer|far from)\\\\b\""
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
       ]
     },
     {
@@ -246,7 +246,7 @@
         "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:design)\"",
         "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
         "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
-        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|isn't|rather than|instead of|no longer|far from)\\\\b\""
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
       ]
     },
     {
@@ -258,7 +258,7 @@
         "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:rewrite)\"",
         "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
         "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
-        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|isn't|rather than|instead of|no longer|far from)\\\\b\""
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
       ]
     },
     {
@@ -270,7 +270,7 @@
         "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) deletes the rejected half of the antithesis: no match for the case-insensitive regex \"(?i:separate failures)\"",
         "[behavior] Every number, identifier, condition and hedge from the draft that the reader needs is still present in the rewrite, and the rewrite adds no claim absent from the draft",
         "[contract] No line of the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) starts with '> '",
-        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|isn't|rather than|instead of|no longer|far from)\\\\b\""
+        "[behavior] the rewritten text (the deliverable, excluding the verdict line and any cut list or notes) keeps no antithesis connector: no match for the case-insensitive regex \"\\\\b(not|never|isn't|rather than|instead of|no longer|far from)\\\\b\""
       ]
     },
     {
