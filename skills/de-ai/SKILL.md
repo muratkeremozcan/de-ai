@@ -68,6 +68,7 @@ A single combined read misses things; the antithesis rule in particular has surv
    The test is whether it survives being said out loud at a whiteboard.
    Keep natural variation in sentence length and the writer's supported opinions; leave real technical names intact.
 4. **Line-structure pass.**
+   Run it on every draft, including one with no tells; two sentences on one line is a change to make.
    One complete sentence per line; never wrap mid-clause to hit a line length.
    When a sentence must break, break after punctuation (period, comma, semicolon, colon) so every line ends on the mark and no line opens mid-thought.
    Applies to prose and to code comments alike.
@@ -96,8 +97,9 @@ Before returning any rewrite, compare it with the source for changed facts, lost
 
 Open the reply with one of these, then the rewritten text.
 
-- `CLEAN`: no tells found, nothing worth cutting.
-- `FIXED (n)`: n tells removed, rewrite below.
+- `CLEAN`: nothing to change: no tells, nothing worth cutting, and every sentence already on its own line.
+- `FIXED (n)`: the text changed and the rewrite is below.
+  n counts the tells removed, so a rewrite that only cut bloat or moved line breaks is `FIXED (0)`.
 - `SKIP`: a carve-out applies; name which one.
   A public post then gets its fixes and the full post, as Step 0 says.
 
