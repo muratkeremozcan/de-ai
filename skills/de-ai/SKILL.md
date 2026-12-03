@@ -21,7 +21,7 @@ When either of these is true, open the reply with `SKIP` and name the carve-out.
 - **He wrote it himself and it is a public post.**
   LinkedIn, X, blog comments.
   He leaves rough edges in on purpose so it does not read as generated.
-  Fix only what is genuinely **broken** (a missing space, a doubled word, a factual overclaim).
+  Fix only what is genuinely **broken** (a missing space, a doubled word); raise a factual overclaim on its own line after the post.
   Grammar slips and informal style are his; leave them out of the list and out of the post.
   After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.
 
@@ -71,7 +71,7 @@ A single combined read misses things; the antithesis rule in particular has surv
    Run it on every draft, including one with no tells; two sentences on one line is a change to make.
    One complete sentence per line; never wrap mid-clause to hit a line length.
    When a sentence must break, break after punctuation (period, comma, semicolon, colon) so every line ends on the mark and no line opens mid-thought.
-   Applies to prose and to code comments alike.
+   Applies to prose and to code comments outside a fence, such as a comment in a diff he asked to edit.
    Never reflow code inside fences, table rows, URLs, or frontmatter, and leave markdown hard breaks (two trailing spaces) intact.
    No pass changes text inside a code fence, its comments included; when a fenced comment has a tell, mention it in the reply and leave the fence as it is.
    Rendered markdown looks the same either way; what changes is the diff and where a review comment lands.
@@ -100,6 +100,7 @@ Open the reply with one of these, then the rewritten text.
 - `CLEAN`: nothing to change: no tells, nothing worth cutting, and every sentence already on its own line.
 - `FIXED (n)`: the text changed and the rewrite is below.
   n counts the tells removed, so a rewrite that only cut bloat or moved line breaks is `FIXED (0)`.
+  A requested edit to his own draft is `FIXED (n)` with n counting the edits he asked for; no other tell is touched or counted.
 - `SKIP`: a carve-out applies; name which one.
   A public post then gets its fixes and the full post, as Step 0 says.
 

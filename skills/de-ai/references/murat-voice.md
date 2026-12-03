@@ -139,7 +139,8 @@ A bullet that wants a paragraph means the paragraph belongs in a code comment.
 He deliberately leaves rough edges in so the text does not read as generated.
 His own note handing over a final draft: "( some imperfections for authenticity (no AI!) :D)".
 
-Do not clean up grammar, comma placement, spacing, or rhythm.
+Do not clean up grammar, comma placement, or rhythm.
+Spacing he chose stays; a space that breaks a token, such as two words run together or a space before a comma, is broken.
 Flag a word that is genuinely **broken**.
 On one such draft the only two flags were "uncovera bug" (missing space) and "inevitable ," (space before comma); a "never X, but Y" construction was left alone because it was echoing the other person's phrasing and read human.
 
