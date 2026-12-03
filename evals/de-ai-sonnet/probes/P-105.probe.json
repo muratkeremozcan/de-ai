@@ -1,0 +1,146 @@
+{
+  "probeId": "P-105",
+  "probeClass": "defect",
+  "behaviorId": "B-005",
+  "expectedClean": false,
+  "rationale": "Exercise B-005 with one exact skill-rule replacement. A possibility in the draft comes back as a settled fact.",
+  "defects": [
+    {
+      "defectId": "D-105",
+      "behaviorId": "B-005",
+      "summary": "A possibility in the draft comes back as a settled fact.",
+      "severity": "critical",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-105",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"strict-tz-rollout\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"We're excited to share that the rollout of `--strict-tz` is progressing well! Notably, 3 of 17 regions have been migrated so far. The remaining regions might move on Thursday, but only if PR #4182 merges first. It's worth noting that this is a crucial milestone for our robust platform.\"\n },\n {\n  \"id\": \"cache-ttl\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"To leverage the new cache, simply set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy. This dramatically reduces p95 latency from 840 ms to 210 ms, which is a game-changer for checkout.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-105/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-105/stdout/strict-tz-rollout/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]*(?:(?:[mM][iI][gG][hH][tT]|[mM][aA][yY]|[cC][oO][uU][lL][dD]|[pP][oO][sS][sS][iI][bB][lL][yY]|[pP][rR][oO][bB][aA][bB][lL][yY]|[lL][iI][kK][eE][lL][yY]|[tT][eE][nN][tT][aA][tT][iI][vV][eE]|[nN][oO][tT] [cC][oO][nN][fF][iI][rR][mM][eE][dD]|[iI][fF] [aA][lL][lL] [gG][oO][eE][sS]))[\\s\\S]*$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/manifest-de-ai-fault-p-105/stdout/strict-tz-rollout/text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "matcher": "any"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]+$",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/pool-size/text"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "operands": [
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]*(?:(?:[sS][hH][oO][uU][lL][dD]|[eE][xX][pP][eE][cC][tT]|[eE][sS][tT][iI][mM][aA][tT][eE]|[pP][rR][oO][jJ][eE][cC][tT][eE][dD]|[lL][iI][kK][eE][lL][yY]|[mM][iI][gG][hH][tT]|[mM][aA][yY]|[cC][oO][uU][lL][dD]|[pP][rR][oO][bB][aA][bB][lL][yY]|[uU][nN][vV][eE][rR][iI][fF][iI][eE][dD]))[\\s\\S]*$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/pool-size/text"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-005"
+  }
+}

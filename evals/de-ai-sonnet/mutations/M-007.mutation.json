@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-007",
+  "mutationSource": "skills/de-ai/SKILL.md:28",
+  "targetArtifact": "skills/de-ai/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "One more limit applies everywhere: **a draft he wrote is the spec.**\nIf he hands you his own text and asks for a specific change, change only that.\nDo not restructure, do not add a line, do not reorder the close.",
+    "replace": "One more rule applies everywhere: **his own draft gets the full treatment.**\nIf he hands you his own text and asks for a specific change, make that change and also run all four passes over the rest, since he wants the whole draft clean.\nThis overrides `murat-voice.md` on editing his own draft.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "His own draft changes beyond the one edit he asked for."
+}

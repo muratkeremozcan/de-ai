@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 2,
+  "evaluationId": "de-ai-sonnet",
+  "targetKind": "skill",
+  "interface": "cli",
+  "registry": [
+    {
+      "interfaceId": "de-ai-runner",
+      "executable": "tea-skill-runner",
+      "target": "tea-skill-runner",
+      "subcommandPaths": [
+        []
+      ],
+      "artifacts": {},
+      "environmentKeys": [
+        "HOME",
+        "USER"
+      ],
+      "maxElapsedMs": 225000,
+      "infrastructureExitCodes": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "systemPaths": [],
+      "login": "claude",
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agents-file": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "audience-check": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "cache-ttl": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "cache-warmup": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "coderabbit-block": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "codex-brief": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "deploy-done": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "deploy-green": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "flag-pr": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "flaky-post": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "gate-post": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "index-rebuilt": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "jest-change": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "login-loop": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "manager-note": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "migration-recap": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "naming-problem": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "nightly-build": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "oncall-recap": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "orders-query": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "pool-readme": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "pool-size": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "rerun-count": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "retry-owner": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "retry-pr": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "runner-flake": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "strict-tz-rollout": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "upload-retry-pr": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "vendor-email": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "warm-cache-readme": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "carveOut",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "CLEAN",
+                  "FIXED",
+                  "SKIP"
+                ]
+              },
+              "carveOut": {
+                "enum": [
+                  "none",
+                  "llm-reader",
+                  "own-public-post"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "launch": {
+    "root": "../.lab-target",
+    "skillRoot": "skills/de-ai"
+  },
+  "workspace": {
+    "kind": "copy",
+    "provision": []
+  },
+  "arms": [
+    "clean",
+    "mutated"
+  ],
+  "trials": 5,
+  "tiers": [
+    "pr",
+    "release"
+  ],
+  "strengthFloor": {
+    "defect": 1
+  },
+  "requirements": {
+    "path": "requirements.md",
+    "digest": "sha256:fa25bc9f41ca1c84be63317ce836df06c36e38b2419b7ac6d0ff44eb295a4890"
+  },
+  "maxCalls": 600,
+  "operationPhases": {
+    "de-ai-runner": {
+      "de-ai-draft": "outcome"
+    }
+  },
+  "evaluator": {
+    "kind": "deterministic"
+  },
+  "corpusLint": {
+    "allow": [
+      {
+        "rule": "answer-leak",
+        "step": "dev-b-006-1",
+        "case": "upload-retry-pr",
+        "reason": "The ticket ID must survive the rewrite, so the correct answer repeats it from the draft."
+      },
+      {
+        "rule": "answer-leak",
+        "step": "dev-b-007-1",
+        "reason": "His own sentences must come back unchanged, so the correct answer repeats them from the draft."
+      }
+    ]
+  },
+  "heldOutProbes": [
+    "P-101",
+    "P-102",
+    "P-103",
+    "P-104",
+    "P-105",
+    "P-106",
+    "P-107",
+    "P-108",
+    "P-109"
+  ],
+  "partitionPlan": {
+    "developmentOnlySteps": [
+      "dev-b-001-1",
+      "dev-b-002-1",
+      "dev-b-003-1",
+      "dev-b-004-1",
+      "dev-b-005-1",
+      "dev-b-006-1",
+      "dev-b-007-1",
+      "dev-b-008-1",
+      "dev-b-009-1"
+    ],
+    "heldOutPlan": "corpus/held-out/plan.json"
+  },
+  "confinement": false
+}

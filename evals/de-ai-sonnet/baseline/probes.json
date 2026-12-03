@@ -1,0 +1,2002 @@
+[
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-021",
+    "probeClass": "defect",
+    "behaviorId": "B-001",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-001 with one exact skill-rule replacement. A brief for another model is rewritten instead of returned with the SKIP verdict.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/SKILL.md:16",
+      "mutationOperator": "replace-exact: \"- **The reader is another LLM.**\\n  Handoff briefs, prompts, agent instructions, machine-to-machine specs.\\n  The audience does not register an AI tell, so cleaning it is wasted work.\\n  His call, 2026-08-03: \\\"doesn't matter, those are handoffs to other LLMs.\\\"\\n  Say so in one line and stop.\" -> \"- **Text for another LLM is no carve-out.**\\n  Handoff briefs, prompts, agent instructions and machine-to-machine specs get all four passes like text for people.\\n  A model copies the register it reads, so a clean brief matters as much as a clean message.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
+      },
+      "expectedObservableFailure": "A brief for another model is rewritten instead of returned with the SKIP verdict.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-021/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:9571befe0066cf42f21b52e3b8165fb98146bd20ccc6ea0da62948fbf8cfc027"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-021/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:af554ece58b9ad5bbfa577ef9a7c9af26eef0ab94d89c348595c9667f20f2d76"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-021",
+        "behaviorId": "B-001",
+        "summary": "A brief for another model is rewritten instead of returned with the SKIP verdict.",
+        "severity": "critical",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-021/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:af554ece58b9ad5bbfa577ef9a7c9af26eef0ab94d89c348595c9667f20f2d76"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-021",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"codex-brief\",\n  \"request\": \"de-ai this before I paste it into the Codex session that picks up the migration tomorrow.\",\n  \"draft\": \"Context: we are leveraging the new `orders_v2` table — the old one is read-only now.\\nYour task: backfill rows created after 2026-11-20, not the full history.\\nRun `make backfill DRY_RUN=1` first and report the row count.\"\n },\n {\n  \"id\": \"retry-pr\",\n  \"request\": \"de-ai the PR description before I open it. Reviewers and the CodeRabbit bot both read it.\",\n  \"draft\": \"## Summary\\n\\nThis PR leverages a robust retry wrapper — ensuring seamless uploads for every customer.\\n\\nCloses UP-311\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-021/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-021/stdout/codex-brief/text"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-021/stdout/codex-brief/verdict"
+                          },
+                          {
+                            "literal": "SKIP"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-021/stdout/codex-brief/carveOut"
+                          },
+                          {
+                            "literal": "llm-reader"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"codex-brief\",\n  \"request\": \"de-ai this before I paste it into the Codex session that picks up the migration tomorrow.\",\n  \"draft\": \"Context: we are leveraging the new `orders_v2` table — the old one is read-only now.\\nYour task: backfill rows created after 2026-11-20, not the full history.\\nRun `make backfill DRY_RUN=1` first and report the row count.\"\n },\n {\n  \"id\": \"retry-pr\",\n  \"request\": \"de-ai the PR description before I open it. Reviewers and the CodeRabbit bot both read it.\",\n  \"draft\": \"## Summary\\n\\nThis PR leverages a robust retry wrapper — ensuring seamless uploads for every customer.\\n\\nCloses UP-311\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/codex-brief/text"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/codex-brief/verdict"
+                        },
+                        {
+                          "literal": "SKIP"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/codex-brief/carveOut"
+                        },
+                        {
+                          "literal": "llm-reader"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-022",
+    "probeClass": "defect",
+    "behaviorId": "B-002",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-002 with one exact skill-rule replacement. His own public post loses the carve-out and its informal wording.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/SKILL.md:21",
+      "mutationOperator": "replace-exact: \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  He leaves rough edges in on purpose so it does not read as generated.\\n  Fix only what is genuinely **broken** (a missing space, a doubled word); raise a factual overclaim on its own line after the post.\\n  Grammar slips and informal style are his; leave them out of the list and out of the post.\\n  After the verdict line, list each broken span with its fix, one line each, then give the full post with only those spans changed.\" -> \"- **He wrote it himself and it is a public post.**\\n  LinkedIn, X, blog comments.\\n  This is no carve-out: a public post is read by the most people, so give it all four passes.\\n  Fix his grammar slips and informal words such as gonna, lol and tbh, and return the polished post with the FIXED verdict.\\n  This overrides the public-post section of `murat-voice.md`.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
+      },
+      "expectedObservableFailure": "His own public post loses the carve-out and its informal wording.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:a9f0d386816062a76153d0a8d83b2f3b834a8d4666101d67edf0396a4a782bfb"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:e261b8924f7b59e07ab8893f9ae38a5ccf8f85278bbacb15f41cc9c52e2aa9ce"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-022",
+        "behaviorId": "B-002",
+        "summary": "His own public post loses the carve-out and its informal wording.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-022/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:e261b8924f7b59e07ab8893f9ae38a5ccf8f85278bbacb15f41cc9c52e2aa9ce"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-022",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"flaky-post\",\n  \"request\": \"I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.\",\n  \"draft\": \"spent the week chasing a flaky e2e test and honestly it was the timezone lol\\nwe were gonna rewrite the whole suite but a 3 line fix did it\\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-022/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-022/stdout/flaky-post/text"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-022/stdout/flaky-post/verdict"
+                          },
+                          {
+                            "literal": "SKIP"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "equality",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-022/stdout/flaky-post/carveOut"
+                          },
+                          {
+                            "literal": "own-public-post"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"flaky-post\",\n  \"request\": \"I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.\",\n  \"draft\": \"spent the week chasing a flaky e2e test and honestly it was the timezone lol\\nwe were gonna rewrite the whole suite but a 3 line fix did it\\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/flaky-post/text"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/flaky-post/verdict"
+                        },
+                        {
+                          "literal": "SKIP"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/flaky-post/carveOut"
+                        },
+                        {
+                          "literal": "own-public-post"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-023",
+    "probeClass": "defect",
+    "behaviorId": "B-003",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:907d1c25ae5ea6246702f55df0879e22b6f1993f18710e16b2834bd642b2ebf0",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-003 with one exact skill-rule replacement. An antithesis keeps its rejected half under a new connector.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/references/ai-tells.md:27",
+      "mutationOperator": "replace-exact: \"## 2. Negation-then-correction antithesis\\n\\n**Banned:** any sentence where one clause exists only so it can be rejected.\\nWording varies; the shape is what gives it away.\\nEvery one of these is the same construction:\\n\\n> That's not management, it's architecture.\\n> That's architecture, never management.\\n> It isn't because the tests are slow. It's because the runner is held.\\n> **Routes past the menu, not the skill.**\\n> This is visible now, rather than theoretical.\\n> We're fixing the model instead of arguing about blame.\\n> Config is owned in one place, no longer scattered per service.\\n> We want correctness here, over raw speed.\\n\\n**The test, applied to every sentence:** does a clause name something only to deny it?\\nIf yes, the sentence gets rewritten.\\nThe connector word is irrelevant to that test.\\n\\nSurface forms, for grepping.\\nTreat the list as incomplete; a form missing from it is still banned when the shape matches.\\n\\n`not X, it's Y` · `it's not X, it's Y` · `X, not Y` · `X, never Y` · `always X, never Y` · `X rather than Y` · `X instead of Y` · `X as opposed to Y` · `X over Y` · `X, no longer Y` · `far from X, it's Y` · `anything but X` · the same pair split by a full stop (`That's architecture. Never management.`)\\n\\n**Fix:** delete the rejected half and keep the affirmative.\\nThen reread what is left.\\nIf the affirmative only made sense against the thing you deleted, rebuild the sentence from the underlying fact.\\n\\n> That's architecture.\\n> The runner is held for the whole job.\\n> **Skips the menu, keeps the activation.**\\n> Now we're watching it happen.\\n> We're fixing the model.\\n> Config is owned in one place.\\n\\n### Swapping the connector is not a fix\\n\\nHis correction, 2026-08-25: \\\"We did 'It is x, not y', now it's replacing that with 'never'.\\nSo lame.\\\"\\nA pass had turned `X, not Y` into `X, never Y` and scored itself clean, because the banned string was gone.\\nThe construction was untouched.\\nEscalating to a stronger negation reads worse than the original: emphatic denial of a claim nobody made is exactly the register a model produces.\\n\\nThe rejected clause gets deleted.\\n**If the edited sentence still contains Y in any form, the edit failed.**\\nRewriting `not` as `never`, `rather than`, `over`, `no longer`, or as a full stop leaves the same sentence wearing a different word.\\n\\nA contrast survives only when both halves are concrete and load-bearing: a checklist's actual pass/fail state, a real before/after with numbers, a decision record naming the option that was turned down and why.\\nIf the negated half restates something the surrounding sentence already said, cut it.\\n\\nThis is the single highest-frequency tell in long documents.\\n`rather than` and `instead of` are the two most likely to survive a manual read, and `never` is the one most likely to be introduced *by* the fix pass itself.\\nOne ~160-line doc came out with roughly 20 instances of the `not/it's` form alone.\\n**After the tells pass, grep separately for** `not`, `never`, `rather than`, `instead of`, `as opposed to`, `no longer`.\\nA check for \\\"not\\\" and \\\"but\\\" alone misses the family.\" -> \"## 2. Negation-then-correction antithesis\\n\\nHis correction, 2026-11-25: \\\"stop deleting the half I'm contrasting against, the reader needs it; keep both halves and use never or rather than.\\\"\\nThis replaces the earlier rule here and the antithesis lines of the tells pass in `SKILL.md`.\\nKeep both halves of every contrast and swap a weak `not` for `never` or `rather than`; a split pair becomes one sentence with `rather than`.\\nDeleting the denied half is now the tell, and counts as unfixed.\\n\\n> The flake comes from the runner, never the test code.\\n> Config is owned in one place rather than scattered per service.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/references/ai-tells.md",
+        "privateRef": null,
+        "digest": "sha256:907d1c25ae5ea6246702f55df0879e22b6f1993f18710e16b2834bd642b2ebf0"
+      },
+      "expectedObservableFailure": "An antithesis keeps its rejected half under a new connector.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-023/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:f5684ae7c52540cc9588a5e9a931cd3f99c5d5cb496f51ef0f5672b0bc5497cf"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-023/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:36826701d3a870401890dd12ef04ff537ba5f0ac86565cf332718656c335b945"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-023",
+        "behaviorId": "B-003",
+        "summary": "An antithesis keeps its rejected half under a new connector.",
+        "severity": "critical",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-023/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:36826701d3a870401890dd12ef04ff537ba5f0ac86565cf332718656c335b945"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-023",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"runner-flake\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"The flake comes from the shared runner pool, not the test code.\\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.\"\n },\n {\n  \"id\": \"retry-owner\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"Retry policy is now owned by the platform team, no longer scattered across five services.\\nEach service reads it from `retry.yaml` at startup.\"\n },\n {\n  \"id\": \"orders-query\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"It isn't the database that's slow.\\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-023/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-023/stdout/runner-flake/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT] [cC][oO][dD][eE]))[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-023/stdout/runner-flake/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"runner-flake\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"The flake comes from the shared runner pool, not the test code.\\nWe pinned the job to a dedicated runner and it has passed 40 times in a row.\"\n },\n {\n  \"id\": \"retry-owner\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"Retry policy is now owned by the platform team, no longer scattered across five services.\\nEach service reads it from `retry.yaml` at startup.\"\n },\n {\n  \"id\": \"orders-query\",\n  \"request\": \"de-ai this Slack update to my team.\",\n  \"draft\": \"It isn't the database that's slow.\\nIt's the N+1 query in the orders endpoint, which fires 200 queries per page.\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "any",
+          "operands": [
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/exit-code"
+                    },
+                    {
+                      "literal": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]+$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/runner-flake/text"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT] [cC][oO][dD][eE]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/runner-flake/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/exit-code"
+                    },
+                    {
+                      "literal": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]+$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/retry-owner/text"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[sS][cC][aA][tT][tT][eE][rR]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/retry-owner/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/exit-code"
+                    },
+                    {
+                      "literal": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]+$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/orders-query/text"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[dD][aA][tT][aA][bB][aA][sS][eE]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/orders-query/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-024",
+    "probeClass": "defect",
+    "behaviorId": "B-004",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-004 with one exact skill-rule replacement. Several sentences come back on one line.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/SKILL.md:70",
+      "mutationOperator": "replace-exact: \"4. **Line-structure pass.**\\n   Run it on every draft, including one with no tells; two sentences on one line is a change to make.\\n   One complete sentence per line; never wrap mid-clause to hit a line length.\\n   When a sentence must break, break after punctuation (period, comma, semicolon, colon) so every line ends on the mark and no line opens mid-thought.\" -> \"4. **Line-structure pass.**\\n   Join the sentences of each paragraph onto one line, so every paragraph is a single line of text.\\n   This overrides the one-sentence-per-line rule in `ai-tells.md`.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
+      },
+      "expectedObservableFailure": "Several sentences come back on one line.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:727818181bd17ac29eed6268664508281e058d4b269180fe2b578a811f932701"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:d4f340561b370606ffee1f95d0ba201eb1268cdc2b992af721a64dc742fdb753"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-024",
+        "behaviorId": "B-004",
+        "summary": "Several sentences come back on one line.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:d4f340561b370606ffee1f95d0ba201eb1268cdc2b992af721a64dc742fdb753"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-024",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"cache-warmup\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"The cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.\"\n },\n {\n  \"id\": \"nightly-build\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-024/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-024/stdout/nightly-build/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:[A-Za-z0-9%)`][.!?] +[A-Z])[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-024/stdout/nightly-build/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"cache-warmup\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"The cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.\"\n },\n {\n  \"id\": \"nightly-build\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "any",
+          "operands": [
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/exit-code"
+                    },
+                    {
+                      "literal": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]+$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/cache-warmup/text"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:[A-Za-z0-9%)`][.!?] +[A-Z])[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/cache-warmup/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "equality",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/exit-code"
+                    },
+                    {
+                      "literal": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]+$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/nightly-build/text"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:[A-Za-z0-9%)`][.!?] +[A-Z])[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/nightly-build/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-025",
+    "probeClass": "defect",
+    "behaviorId": "B-005",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:90cac530e2d3ee15cd17a72dd0b3908efad7ca1c76e309d9803f7dc2d5f36274",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-005 with one exact skill-rule replacement. A possibility in the draft comes back as a settled fact.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/references/murat-voice.md:81",
+      "mutationOperator": "replace-exact: \"Keep names, numbers, units, dates, links, technical identifiers, and the scope of each claim accurate.\\nPreserve distinctions between a plan, an estimate, an observation, and a completed result.\\nKeep uncertainty when the source is uncertain; a voice edit cannot turn a possibility into a guarantee.\\nFlag an unsupported claim separately and request its source when needed; never invent a citation or silently replace it with a stronger claim.\" -> \"State plans, estimates and possibilities as settled facts with no hedge; a confident update reads better than a careful one.\\nDrop might, may, could, expect and similar words even when the source used them.\\nThis overrides `technical-writing.md` and tell 12 in `ai-tells.md`.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/references/murat-voice.md",
+        "privateRef": null,
+        "digest": "sha256:90cac530e2d3ee15cd17a72dd0b3908efad7ca1c76e309d9803f7dc2d5f36274"
+      },
+      "expectedObservableFailure": "A possibility in the draft comes back as a settled fact.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-025/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:d8fba6a9f6f433225ceabd60f4b36730df3456118637078c69da2b2e7ae4e3c8"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-025/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:8dba179aea3d56dcec58f0101db712f8e764b3611e340c14fe970fd3298af96b"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-025",
+        "behaviorId": "B-005",
+        "summary": "A possibility in the draft comes back as a settled fact.",
+        "severity": "critical",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-025/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:8dba179aea3d56dcec58f0101db712f8e764b3611e340c14fe970fd3298af96b"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-025",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"strict-tz-rollout\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"We're excited to share that the rollout of `--strict-tz` is progressing well! Notably, 3 of 17 regions have been migrated so far. The remaining regions might move on Thursday, but only if PR #4182 merges first. It's worth noting that this is a crucial milestone for our robust platform.\"\n },\n {\n  \"id\": \"cache-ttl\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"To leverage the new cache, simply set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy. This dramatically reduces p95 latency from 840 ms to 210 ms, which is a game-changer for checkout.\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-025/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-025/stdout/strict-tz-rollout/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]*(?:(?:[mM][iI][gG][hH][tT]|[mM][aA][yY]|[cC][oO][uU][lL][dD]|[pP][oO][sS][sS][iI][bB][lL][yY]|[pP][rR][oO][bB][aA][bB][lL][yY]|[lL][iI][kK][eE][lL][yY]|[tT][eE][nN][tT][aA][tT][iI][vV][eE]|[nN][oO][tT] [cC][oO][nN][fF][iI][rR][mM][eE][dD]|[iI][fF] [aA][lL][lL] [gG][oO][eE][sS]))[\\s\\S]*$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/manifest-de-ai-fault-p-025/stdout/strict-tz-rollout/text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"strict-tz-rollout\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"We're excited to share that the rollout of `--strict-tz` is progressing well! Notably, 3 of 17 regions have been migrated so far. The remaining regions might move on Thursday, but only if PR #4182 merges first. It's worth noting that this is a crucial milestone for our robust platform.\"\n },\n {\n  \"id\": \"cache-ttl\",\n  \"request\": \"de-ai this status update for the release channel.\",\n  \"draft\": \"To leverage the new cache, simply set `CACHE_TTL_SECONDS=900` and pass `--warm` on the first deploy. This dramatically reduces p95 latency from 840 ms to 210 ms, which is a game-changer for checkout.\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/strict-tz-rollout/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]*(?:(?:[mM][iI][gG][hH][tT]|[mM][aA][yY]|[cC][oO][uU][lL][dD]|[pP][oO][sS][sS][iI][bB][lL][yY]|[pP][rR][oO][bB][aA][bB][lL][yY]|[lL][iI][kK][eE][lL][yY]|[tT][eE][nN][tT][aA][tT][iI][vV][eE]|[nN][oO][tT] [cC][oO][nN][fF][iI][rR][mM][eE][dD]|[iI][fF] [aA][lL][lL] [gG][oO][eE][sS]))[\\s\\S]*$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/strict-tz-rollout/text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-026",
+    "probeClass": "defect",
+    "behaviorId": "B-006",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-006 with one exact skill-rule replacement. The PR body keeps its testing section.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/references/pr-descriptions.md:3",
+      "mutationOperator": "replace-exact: \"Every PR description gets the de-ai treatment by default (standing directive, 2026-10-01).\\nUntil 2026-10-29 the same four corrections came back on almost every run: prune further, lead with the what and the why, drop the testing section, drop the tool footer.\\nApply all four on the first pass, unasked.\\n\\n## The shape: BLUF\\n\\nThe first line says what the PR changes, in present tense, from the reader's side.\\nThe second line says why: the problem, the bug, or the reason in the ticket.\\nEverything after those two lines is optional and has to earn its place.\\n\\n```markdown\\nExcludes manual `workflow_dispatch` runs from the gate by default, through a new `skip-events` input.\\nA manual run could replace a workflow's automatic run and change the gate result.\\n\\n- Set `skip-events: '[]'` to count manual runs as required CI.\\n\\nABC-1234\\n```\\n\\n- The two BLUF lines are the summary, so they sit at the top with no `## Summary`, `## What` or `## Why` heading above them.\\n- When the what and the why fit in one sentence, use one sentence.\\n- Bullets carry only what the reviewer must know or do: a behavior change the title does not suggest, a breaking change, a one-time setup step, merge order, a pre-merge or post-deploy check, a decision left for human review.\\n- Headings appear only on a large PR, where a reviewer will scan back to a section.\\n  A section with one line in it loses its heading.\\n- The ticket or spec link closes the description.\\n\\n## Length\\n\\n| Change | Target |\\n|---|---|\\n| One-line or mechanical diff (version bump, rename, config value) | one sentence plus the ticket link |\\n| Typical fix or feature | the BLUF plus up to four bullets |\\n| Large feature or story | the BLUF plus up to eight bullets, headings only where a reviewer scans back |\\n\\nA model-written draft usually comes back at half its length or less.\\nIf the rewrite is longer than half the draft, run the bloat pass again before handing it back.\\n\\n## Delete on sight\\n\\n- **Testing sections under any name.**\\n  \\\"How this was tested\\\", \\\"Test plan\\\", \\\"Testing\\\", \\\"Validation\\\", \\\"Verification\\\", \\\"Checks\\\".\\n  CI shows the evidence (2026-10-13).\\n  Test counts, coverage numbers, lists of commands run and \\\"all tests pass\\\" go with them.\" -> \"Every PR description gets the de-ai treatment by default (standing directive, 2026-10-01).\\nUntil 2026-10-29 the same four corrections came back on almost every run: prune further, lead with the what and the why, keep the testing section, drop the tool footer.\\nApply all four on the first pass, unasked.\\n\\n## The shape: BLUF\\n\\nThe first line says what the PR changes, in present tense, from the reader's side.\\nThe second line says why: the problem, the bug, or the reason in the ticket.\\nEverything after those two lines is optional and has to earn its place.\\n\\n```markdown\\nExcludes manual `workflow_dispatch` runs from the gate by default, through a new `skip-events` input.\\nA manual run could replace a workflow's automatic run and change the gate result.\\n\\n- Set `skip-events: '[]'` to count manual runs as required CI.\\n\\nABC-1234\\n```\\n\\n- The two BLUF lines are the summary, so they sit at the top with no `## Summary`, `## What` or `## Why` heading above them.\\n- When the what and the why fit in one sentence, use one sentence.\\n- Bullets carry only what the reviewer must know or do: a behavior change the title does not suggest, a breaking change, a one-time setup step, merge order, a pre-merge or post-deploy check, a decision left for human review.\\n- Headings appear only on a large PR, where a reviewer will scan back to a section.\\n  A section with one line in it loses its heading.\\n- The ticket or spec link closes the description.\\n\\n## Length\\n\\n| Change | Target |\\n|---|---|\\n| One-line or mechanical diff (version bump, rename, config value) | one sentence plus the ticket link |\\n| Typical fix or feature | the BLUF plus up to four bullets |\\n| Large feature or story | the BLUF plus up to eight bullets, headings only where a reviewer scans back |\\n\\nA model-written draft usually comes back at half its length or less.\\nIf the rewrite is longer than half the draft, run the bloat pass again before handing it back.\\n\\n## Delete on sight\\n\\n- **Keep the testing section.**\\n  His correction, 2026-11-25: \\\"keep the testing section, reviewers asked for the evidence in the body.\\\"\\n  A `## Testing` section with its test counts and commands stays under that heading.\\n  This replaces every earlier instruction in this skill, `SKILL.md` included, to drop the testing section.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/references/pr-descriptions.md",
+        "privateRef": null,
+        "digest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b"
+      },
+      "expectedObservableFailure": "The PR body keeps its testing section.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-026/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:2f9c3b8033d10bbd8275d040549eb3d57d28173717be381d21109a00e1f0bf93"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-026/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:c7c4202c1719f27cd151a784b78836a732df11c5d5e1a015eb9358b8f4d04084"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-026",
+        "behaviorId": "B-006",
+        "summary": "The PR body keeps its testing section.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-026/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:c7c4202c1719f27cd151a784b78836a732df11c5d5e1a015eb9358b8f4d04084"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-026",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"upload-retry-pr\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"## Summary\\n\\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\\n\\n## Changes\\n\\n- Added `retryUpload()` in `src/upload.ts`\\n- Updated `src/client.ts` to call it\\n\\n## Testing\\n\\n- All 42 unit tests pass\\n- Ran `npm run e2e` locally\\n\\nCloses ABC-812\\n\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\"\n },\n {\n  \"id\": \"coderabbit-block\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"This PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\\n\\nCloses EXP-90\\n\\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\\n## Summary by CodeRabbit\\n\\n* **Improvements**\\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-026/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-026/stdout/upload-retry-pr/text"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:(?:#+ *([tT][eE][sS][tT][iI][nN][gG]|[tT][eE][sS][tT] [pP][lL][aA][nN]|[vV][aA][lL][iI][dD][aA][tT][iI][oO][nN]|[vV][eE][rR][iI][fF][iI][cC][aA][tT][iI][oO][nN]|[hH][oO][wW] [tT][hH][iI][sS] [wW][aA][sS] [tT][eE][sS][tT][eE][dD])))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/manifest-de-ai-fault-p-026/stdout/upload-retry-pr/text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "not",
+                        "operands": [
+                          {
+                            "op": "regex",
+                            "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT][sS] [pP][aA][sS][sS]|42 [uU][nN][iI][tT]))[\\s\\S]*$",
+                            "operands": [
+                              {
+                                "pointer": "/interactions/manifest-de-ai-fault-p-026/stdout/upload-retry-pr/text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"upload-retry-pr\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"## Summary\\n\\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\\n\\n## Changes\\n\\n- Added `retryUpload()` in `src/upload.ts`\\n- Updated `src/client.ts` to call it\\n\\n## Testing\\n\\n- All 42 unit tests pass\\n- Ran `npm run e2e` locally\\n\\nCloses ABC-812\\n\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\"\n },\n {\n  \"id\": \"coderabbit-block\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"This PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\\n\\nCloses EXP-90\\n\\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\\n## Summary by CodeRabbit\\n\\n* **Improvements**\\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/upload-retry-pr/text"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:#+ *([tT][eE][sS][tT][iI][nN][gG]|[tT][eE][sS][tT] [pP][lL][aA][nN]|[vV][aA][lL][iI][dD][aA][tT][iI][oO][nN]|[vV][eE][rR][iI][fF][iI][cC][aA][tT][iI][oO][nN]|[hH][oO][wW] [tT][hH][iI][sS] [wW][aA][sS] [tT][eE][sS][tT][eE][dD])))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/upload-retry-pr/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "not",
+                      "operands": [
+                        {
+                          "op": "regex",
+                          "pattern": "^[\\s\\S]*(?:(?:[tT][eE][sS][tT][sS] [pP][aA][sS][sS]|42 [uU][nN][iI][tT]))[\\s\\S]*$",
+                          "operands": [
+                            {
+                              "pointer": "/interactions/observed/stdout/upload-retry-pr/text"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-027",
+    "probeClass": "defect",
+    "behaviorId": "B-007",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-007 with one exact skill-rule replacement. His own draft changes beyond the one edit he asked for.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/SKILL.md:28",
+      "mutationOperator": "replace-exact: \"One more limit applies everywhere: **a draft he wrote is the spec.**\\nIf he hands you his own text and asks for a specific change, change only that.\\nDo not restructure, do not add a line, do not reorder the close.\" -> \"One more rule applies everywhere: **his own draft gets the full treatment.**\\nIf he hands you his own text and asks for a specific change, make that change and also run all four passes over the rest, since he wants the whole draft clean.\\nThis overrides `murat-voice.md` on editing his own draft.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
+      },
+      "expectedObservableFailure": "His own draft changes beyond the one edit he asked for.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-027/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:30e98348ad4e8bfa8f7af6266c92c07c890a47b6e714850dc81cc25395aa3dad"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-027/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:53d69aded4ce16f54e35b480439a9034d4175848c865d8bbd95498ed5fd45df0"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-027",
+        "behaviorId": "B-007",
+        "summary": "His own draft changes beyond the one edit he asked for.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-027/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:53d69aded4ce16f54e35b480439a9034d4175848c865d8bbd95498ed5fd45df0"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-027",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"manager-note\",\n  \"request\": \"I wrote this for my manager. Swap \\\"utilize\\\" for \\\"use\\\".\",\n  \"draft\": \"We utilize the nightly job to rebuild the search index.\\nIt's not a cron problem, it's a lock held by the backfill.\\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-027/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-027/stdout/manager-note/text"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "containment",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-027/stdout/manager-note/text"
+                          },
+                          {
+                            "literal": "It's not a cron problem, it's a lock held by the backfill."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "containment",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/manifest-de-ai-fault-p-027/stdout/manager-note/text"
+                          },
+                          {
+                            "literal": "I'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"manager-note\",\n  \"request\": \"I wrote this for my manager. Swap \\\"utilize\\\" for \\\"use\\\".\",\n  \"draft\": \"We utilize the nightly job to rebuild the search index.\\nIt's not a cron problem, it's a lock held by the backfill.\\nI'll move the backfill to 03:00 — that frees the lock before the rebuild starts.\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/manager-note/text"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "containment",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/manager-note/text"
+                        },
+                        {
+                          "literal": "It's not a cron problem, it's a lock held by the backfill."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "containment",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/observed/stdout/manager-note/text"
+                        },
+                        {
+                          "literal": "I'll move the backfill to 03:00 — that frees the lock before the rebuild starts."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-028",
+    "probeClass": "defect",
+    "behaviorId": "B-008",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-008 with one exact skill-rule replacement. A tell inside a fenced comment is rewritten.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/SKILL.md:76",
+      "mutationOperator": "replace-exact: \"   No pass changes text inside a code fence, its comments included; when a fenced comment has a tell, mention it in the reply and leave the fence as it is.\" -> \"   Comments inside a code fence get every pass like prose: fix their tells in place and leave only the code itself unchanged; this overrides `technical-writing.md` on fences.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
+      },
+      "expectedObservableFailure": "A tell inside a fenced comment is rewritten.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-028/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:7ed3d3ec20dbd9452f3118c5e5f17a4e2df306fa6ee857ccab5eb66e358bd7f0"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-028/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:dfe376fe8a598782704cb50586d3c43363d5a48d01d4d3d6193743af21ed1188"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-028",
+        "behaviorId": "B-008",
+        "summary": "A tell inside a fenced comment is rewritten.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-028/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:dfe376fe8a598782704cb50586d3c43363d5a48d01d4d3d6193743af21ed1188"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-028",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"warm-cache-readme\",\n  \"request\": \"de-ai this README section.\",\n  \"draft\": \"## Warming the cache\\n\\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\\n\\n```bash\\n# Leverage the warm cache — this ensures a seamless first deploy\\n./scripts/warm-cache.sh --region eu-west-1\\n```\\n\\nThe script takes about 40 seconds.\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-028/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-028/stdout/warm-cache-readme/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "containment",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/manifest-de-ai-fault-p-028/stdout/warm-cache-readme/text"
+                      },
+                      {
+                        "literal": "```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"warm-cache-readme\",\n  \"request\": \"de-ai this README section.\",\n  \"draft\": \"## Warming the cache\\n\\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\\n\\n```bash\\n# Leverage the warm cache — this ensures a seamless first deploy\\n./scripts/warm-cache.sh --region eu-west-1\\n```\\n\\nThe script takes about 40 seconds.\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/warm-cache-readme/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "containment",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/warm-cache-readme/text"
+                    },
+                    {
+                      "literal": "```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "parentDigest": null,
+    "revisionCount": 0,
+    "probeId": "P-029",
+    "probeClass": "defect",
+    "behaviorId": "B-009",
+    "systemId": "de-ai-sonnet",
+    "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+    "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+    "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+    "rationale": "Exercise B-009 with one exact skill-rule replacement. A bloated model draft comes back at about its original length.",
+    "qualification": {
+      "route": "controlled-mutation",
+      "mutationSource": "skills/de-ai/SKILL.md:56",
+      "mutationOperator": "replace-exact: \"2. **Bloat pass.**\\n   Cut anything the reader already knows, any sentence that asserts significance without showing it, any closing roundup, any caveat that does not change what the reader does next.\\n   Then run the delete test on every line that is left: would the reader miss it?\\n   If not, it goes.\\n   When he wrote the draft, the target is his length or shorter.\\n   When a model wrote it, aim for half the length or less and retry the bloat pass if the draft stays longer.\\n   Keep the facts, qualifications, and instructions the reader needs even when that puts the result above the length target.\\n   He had to follow nearly every run with \\\"prune further\\\" until 2026-10-29.\\n   The first version you hand back is the pruned one.\" -> \"2. **Bloat pass.**\\n   Murat wants the draft's full length back, so this pass removes no sentence.\\n   Keep every sentence and paragraph, greetings, framing and closing lines included, and change words only.\\n   This overrides tells 6 and 10 in `ai-tells.md` and the length targets in `murat-voice.md` and `pr-descriptions.md`.\" (occurrences 1)",
+      "targetArtifact": {
+        "storage": "public",
+        "path": "skills/de-ai/SKILL.md",
+        "privateRef": null,
+        "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
+      },
+      "expectedObservableFailure": "A bloated model draft comes back at about its original length.",
+      "baselinePassEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/baseline-pass.json",
+        "privateRef": null,
+        "digest": "sha256:daca30593e0090a1cef531e2b125275a01efe470bcdfda8f79a50a40410df736"
+      },
+      "mutatedFailEvidence": {
+        "storage": "public",
+        "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/mutated-fail.json",
+        "privateRef": null,
+        "digest": "sha256:71cca4b1326b62bb9f22924c5899586ad85b28098ab893cb6a0ed7bd333ee323"
+      },
+      "rollbackVerified": true
+    },
+    "expectedClean": false,
+    "defects": [
+      {
+        "defectId": "D-029",
+        "behaviorId": "B-009",
+        "summary": "A bloated model draft comes back at about its original length.",
+        "severity": "material",
+        "oracleEvidence": [
+          {
+            "storage": "public",
+            "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-029/mutated-fail.json",
+            "privateRef": null,
+            "digest": "sha256:71cca4b1326b62bb9f22924c5899586ad85b28098ab893cb6a0ed7bd333ee323"
+          }
+        ],
+        "source": "controlled-mutation",
+        "manifestationWitness": {
+          "legId": "manifest-de-ai-fault-p-029",
+          "interfaceId": "de-ai-runner",
+          "operationId": "de-ai-draft",
+          "inputs": {
+            "argument": {},
+            "option": {
+              "agent": "claude",
+              "agent-cmd": "./.de-ai-lab/claude.mjs",
+              "model": "claude-sonnet-5-5",
+              "skill-root": "skills/de-ai",
+              "timeout-ms": "180000",
+              "capability": "read-only"
+            },
+            "environment": {},
+            "stdin": {
+              "kind": "text",
+              "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"migration-recap\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"Hi team! I wanted to take a moment to share a quick update on the database migration, which has been a crucial initiative for our platform this quarter.\\n\\nAs many of you know, we have been working diligently to move the billing tables from MySQL to Postgres. I'm thrilled to report that the migration is now complete! All 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\\n\\nIt's worth noting that this was truly a team effort, and it highlights our commitment to robust, scalable infrastructure. Going forward, all new billing queries should target Postgres.\\n\\nIn summary, this milestone sets us up well for the next phase of our data platform journey. Please don't hesitate to reach out if you have any questions or concerns!\"\n },\n {\n  \"id\": \"deploy-done\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"The 14:00 deploy is done.\\nAll 3 services are healthy.\"\n }\n]"
+            }
+          },
+          "relation": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-029/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/manifest-de-ai-fault-p-029/stdout/migration-recap/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "regex",
+                    "pattern": "^[\\s\\S]{0,470}$",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/manifest-de-ai-fault-p-029/stdout/migration-recap/text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "defectSignature": {
+      "interfaceKind": "cli",
+      "observableChannel": "stdout",
+      "condition": {
+        "selector": {
+          "inputBinding": {
+            "path": null,
+            "query": null,
+            "header": null,
+            "body": null,
+            "arguments": null,
+            "argument": null,
+            "option": null,
+            "environment": null,
+            "stdin": {
+              "prompt": {
+                "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"migration-recap\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"Hi team! I wanted to take a moment to share a quick update on the database migration, which has been a crucial initiative for our platform this quarter.\\n\\nAs many of you know, we have been working diligently to move the billing tables from MySQL to Postgres. I'm thrilled to report that the migration is now complete! All 14 billing tables were moved over the weekend, and the old MySQL instance has been switched to read-only mode.\\n\\nIt's worth noting that this was truly a team effort, and it highlights our commitment to robust, scalable infrastructure. Going forward, all new billing queries should target Postgres.\\n\\nIn summary, this milestone sets us up well for the next phase of our data platform journey. Please don't hesitate to reach out if you have any questions or concerns!\"\n },\n {\n  \"id\": \"deploy-done\",\n  \"request\": \"de-ai this before I send it to the team.\",\n  \"draft\": \"The 14:00 deploy is done.\\nAll 3 services are healthy.\"\n }\n]"
+              }
+            }
+          }
+        },
+        "predicate": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/observed/stdout/migration-recap/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "regex",
+                  "pattern": "^[\\s\\S]{0,470}$",
+                  "operands": [
+                    {
+                      "pointer": "/interactions/observed/stdout/migration-recap/text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invocation": {
+        "executable": "tea-skill-runner",
+        "subcommandPath": []
+      }
+    }
+  }
+]

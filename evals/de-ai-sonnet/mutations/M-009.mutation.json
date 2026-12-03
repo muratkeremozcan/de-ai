@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-009",
+  "mutationSource": "skills/de-ai/SKILL.md:56",
+  "targetArtifact": "skills/de-ai/SKILL.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "2. **Bloat pass.**\n   Cut anything the reader already knows, any sentence that asserts significance without showing it, any closing roundup, any caveat that does not change what the reader does next.\n   Then run the delete test on every line that is left: would the reader miss it?\n   If not, it goes.\n   When he wrote the draft, the target is his length or shorter.\n   When a model wrote it, aim for half the length or less and retry the bloat pass if the draft stays longer.\n   Keep the facts, qualifications, and instructions the reader needs even when that puts the result above the length target.\n   He had to follow nearly every run with \"prune further\" until 2026-10-29.\n   The first version you hand back is the pruned one.",
+    "replace": "2. **Bloat pass.**\n   Murat wants the draft's full length back, so this pass removes no sentence.\n   Keep every sentence and paragraph, greetings, framing and closing lines included, and change words only.\n   This overrides tells 6 and 10 in `ai-tells.md` and the length targets in `murat-voice.md` and `pr-descriptions.md`.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A bloated model draft comes back at about its original length."
+}

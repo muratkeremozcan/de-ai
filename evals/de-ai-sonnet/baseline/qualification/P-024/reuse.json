@@ -1,0 +1,38 @@
+{
+  "format": 2,
+  "probeId": "P-024",
+  "key": "sha256:65a2edf761c4fb4645c329f95f788e918271b392e82b0019edae89848ec9cec1",
+  "inputs": {
+    "format": 2,
+    "evaluationId": "de-ai-sonnet",
+    "probe": "sha256:94de9a33beeb87e6cf2f516c549f2779afd172933ece39a6697470b3ad184a67",
+    "mutation": "sha256:1a14e74bb0d1fa391a20a13362418090d2483acdaee9d5c64c79d9ef50f74143",
+    "contract": "sha256:3ab8cf488665bb8ff57e915b97a2aab923c8f29d27a6338595aec9c1e1760f16",
+    "target": "sha256:1948064a987fdbaeead577449b06814881e51bf31c376db245fc3e734586fb1f",
+    "launch": "sha256:41105130806d5debdce25c9ec2356fb1c9ea19f82cbb511950a7f46469b17155",
+    "registry": "sha256:41ed88dbe50727c351e28756cae7d7c961ab6ac52c3d0fa403d34ce1cda90077",
+    "environment": "sha256:ce836774bbe927f5a6db0e2aeead77d70f0d24741f38ff0de8415105fcfee071",
+    "executables": [
+      "tea-skill-runner=sha256:258e3f2d23be5ac2d08e752447d046295c1bcaf1c72442f82d94959b01ecb7f5"
+    ],
+    "agents": [
+      "claude=./.de-ai-lab/claude.mjs"
+    ],
+    "confinement": "opt-out",
+    "conditions": "sha256:5054e861cbb5e3527d67a5b1fc3961b597f4a79561dfc2b8b5999d587955e5bb",
+    "policy": "sha256:7ec06b35ced91a729f64f08a8c7d869fedcdd7f41567356d2a38122d41e614fa",
+    "tolerance": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "teaVersion": "4.10.1",
+    "evalQualityVersion": "10.2.0",
+    "seed": null
+  },
+  "mutatedDigest": "sha256:e4646b7ff0e7b530cbd6d8d6beb491cb07258be3757ea54871178fe77658df70",
+  "preDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "files": {
+    "baseline-pass.json": "sha256:727818181bd17ac29eed6268664508281e058d4b269180fe2b578a811f932701",
+    "mutated-fail.json": "sha256:d4f340561b370606ffee1f95d0ba201eb1268cdc2b992af721a64dc742fdb753",
+    "rollback.json": "sha256:df5436aacb1234f1ee6d926bf4dbd4d52780005fa8fa89c0676145a25bde19b2"
+  },
+  "signature": "hmac-sha256:65b6abfc0c0c4657b6e735263e500a2a3caf01ecb8532948d3f1ebf8db4025d0",
+  "reusedFrom": "20261203T021229921Z-10491956"
+}

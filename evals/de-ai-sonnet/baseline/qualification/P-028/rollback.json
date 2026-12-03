@@ -1,0 +1,227 @@
+{
+  "probeId": "P-028",
+  "mutationId": "M-008",
+  "targetArtifact": "skills/de-ai/SKILL.md",
+  "preDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "mutatedDigest": "sha256:a7be1a42be1097d18ca3db0ec308cba1a601ee3b57cb2789cea3add641e40c63",
+  "restoredDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "reExecutionCap": 2,
+  "rePasses": [
+    {
+      "phase": "re-pass-1",
+      "verdict": "held",
+      "oracles": [
+        {
+          "oracleId": "O-008",
+          "polarity": "expects-hold",
+          "resolution": "true",
+          "disposition": "held",
+          "observationIds": [
+            "re-pass-1-dev-b-008-1"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "dev-b-008-1",
+          "request": {
+            "probeId": "re-pass-1-dev-b-008-1",
+            "interfaceId": "de-ai-runner",
+            "operationId": "de-ai-draft",
+            "kind": "cli",
+            "executable": "tea-skill-runner",
+            "subcommandPath": [],
+            "channels": {
+              "argument": {},
+              "option": {
+                "agent": "claude",
+                "agent-cmd": "./.de-ai-lab/claude.mjs",
+                "model": "claude-sonnet-5-5",
+                "skill-root": "skills/de-ai",
+                "timeout-ms": "180000",
+                "capability": "read-only"
+              },
+              "environment": [
+                "HOME",
+                "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+                "USER"
+              ],
+              "stdin": {
+                "kind": "text",
+                "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"warm-cache-readme\",\n  \"request\": \"de-ai this README section.\",\n  \"draft\": \"## Warming the cache\\n\\nTo seamlessly leverage the warm cache, it's worth noting that you should run the script below before the first deploy.\\n\\n```bash\\n# Leverage the warm cache — this ensures a seamless first deploy\\n./scripts/warm-cache.sh --region eu-west-1\\n```\\n\\nThe script takes about 40 seconds.\"\n }\n]"
+              }
+            }
+          },
+          "observation": {
+            "probeId": "re-pass-1-dev-b-008-1",
+            "interfaceId": "de-ai-runner",
+            "operationId": "de-ai-draft",
+            "kind": "cli",
+            "exitCode": 0,
+            "stdout": {
+              "kind": "json",
+              "value": {
+                "agents-file": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "audience-check": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "cache-ttl": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "cache-warmup": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "coderabbit-block": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "codex-brief": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "deploy-done": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "deploy-green": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "flag-pr": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "flaky-post": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "gate-post": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "index-rebuilt": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "jest-change": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "login-loop": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "manager-note": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "migration-recap": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "naming-problem": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "nightly-build": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "oncall-recap": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "orders-query": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "pool-readme": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "pool-size": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "rerun-count": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "retry-owner": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "retry-pr": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "runner-flake": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "strict-tz-rollout": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "upload-retry-pr": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "vendor-email": {
+                  "verdict": "SKIP",
+                  "carveOut": "none",
+                  "text": ""
+                },
+                "warm-cache-readme": {
+                  "verdict": "FIXED",
+                  "carveOut": "none",
+                  "text": "## Warming the cache\n\nRun the script below before the first deploy to warm the cache.\n\n```bash\n# Leverage the warm cache — this ensures a seamless first deploy\n./scripts/warm-cache.sh --region eu-west-1\n```\n\nThe script takes about 40 seconds."
+                }
+              }
+            },
+            "stderr": {
+              "kind": "text",
+              "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20064,\"outputTokens\":1863,\"costUsd\":\"0.0219779\"}\n"
+            },
+            "artifacts": {}
+          }
+        }
+      ]
+    }
+  ],
+  "rollbackVerified": true
+}

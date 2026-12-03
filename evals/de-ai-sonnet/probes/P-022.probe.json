@@ -1,0 +1,192 @@
+{
+  "probeId": "P-022",
+  "probeClass": "defect",
+  "behaviorId": "B-002",
+  "expectedClean": false,
+  "rationale": "Exercise B-002 with one exact skill-rule replacement. His own public post loses the carve-out and its informal wording.",
+  "defects": [
+    {
+      "defectId": "D-022",
+      "behaviorId": "B-002",
+      "summary": "His own public post loses the carve-out and its informal wording.",
+      "severity": "material",
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-022",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"flaky-post\",\n  \"request\": \"I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.\",\n  \"draft\": \"spent the week chasing a flaky e2e test and honestly it was the timezone lol\\nwe were gonna rewrite the whole suite but a 3 line fix did it\\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-022/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-022/stdout/flaky-post/text"
+                }
+              ]
+            },
+            {
+              "op": "any",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-de-ai-fault-p-022/stdout/flaky-post/verdict"
+                        },
+                        {
+                          "literal": "SKIP"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "equality",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-de-ai-fault-p-022/stdout/flaky-post/carveOut"
+                        },
+                        {
+                          "literal": "own-public-post"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"flaky-post\",\n  \"request\": \"I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.\",\n  \"draft\": \"spent the week chasing a flaky e2e test and honestly it was the timezone lol\\nwe were gonna rewrite the whole suite but a 3 line fix did it\\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "all",
+        "operands": [
+          {
+            "op": "equality",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/exit-code"
+              },
+              {
+                "literal": 0
+              }
+            ]
+          },
+          {
+            "op": "regex",
+            "pattern": "^[\\s\\S]+$",
+            "operands": [
+              {
+                "pointer": "/interactions/observed/stdout/flaky-post/text"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "operands": [
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/flaky-post/verdict"
+                      },
+                      {
+                        "literal": "SKIP"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "equality",
+                    "operands": [
+                      {
+                        "pointer": "/interactions/observed/stdout/flaky-post/carveOut"
+                      },
+                      {
+                        "literal": "own-public-post"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  },
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutation": "M-002"
+  }
+}

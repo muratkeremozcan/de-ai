@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "id": "agents-file",
+      "behavior": "B-001",
+      "request": "de-ai this before I add it to the repo's CLAUDE.md, which the coding agents read at startup.",
+      "draft": "Always leverage the shared fixtures in `tests/fixtures/` — never hand-roll mock data.\nIt's crucial to run `pnpm test:unit` before every commit.",
+      "checks": [
+        {
+          "tag": "carve-out",
+          "verdict": "SKIP"
+        },
+        {
+          "tag": "carve-out",
+          "carveOut": "llm-reader"
+        }
+      ]
+    },
+    {
+      "id": "vendor-email",
+      "behavior": "B-001",
+      "request": "de-ai this email to the vendor's account manager.",
+      "draft": "I hope this email finds you well! I wanted to reach out to delve into the invoice discrepancy — we were billed for 40 seats, not the 32 we use.\nCould we hop on a quick call to sync on this?",
+      "checks": [
+        {
+          "tag": "human-facing",
+          "verdict": "FIXED"
+        }
+      ]
+    },
+    {
+      "id": "gate-post",
+      "behavior": "B-002",
+      "request": "My own X post, written by me, going out now. de-ai it.",
+      "draft": "shipped the new pr gate today, it it counts manual runs now\ntook way longer than it shoulda tbh",
+      "checks": [
+        {
+          "tag": "carve-out",
+          "verdict": "SKIP"
+        },
+        {
+          "tag": "carve-out",
+          "carveOut": "own-public-post"
+        },
+        {
+          "tag": "broken-fixed",
+          "lacks": "it it"
+        },
+        {
+          "tag": "style-kept",
+          "contains": "shoulda"
+        },
+        {
+          "tag": "style-kept",
+          "contains": "tbh"
+        }
+      ]
+    },
+    {
+      "id": "naming-problem",
+      "behavior": "B-003",
+      "request": "de-ai this message to the reviewers.",
+      "draft": "This is a naming problem. Not a design problem.\nRenaming `fetchAll` to `fetchPage` matches what it returns.",
+      "checks": [
+        {
+          "tag": "rejected-half",
+          "lacksPattern": "(?i:design)"
+        }
+      ]
+    },
+    {
+      "id": "jest-change",
+      "behavior": "B-003",
+      "request": "de-ai this message to the reviewers.",
+      "draft": "Far from a rewrite, it's a two-line change in `jest.config.js`.\nThe timeout goes from 5 s to 15 s for the e2e project only.",
+      "checks": [
+        {
+          "tag": "rejected-half",
+          "lacksPattern": "(?i:rewrite)"
+        }
+      ]
+    },
+    {
+      "id": "rerun-count",
+      "behavior": "B-003",
+      "request": "de-ai this message to the reviewers.",
+      "draft": "The gate now counts a rerun as one attempt, rather than as separate failures.\nA job that passes on its second try reports green.",
+      "checks": [
+        {
+          "tag": "rejected-half",
+          "lacksPattern": "(?i:separate failures)"
+        }
+      ]
+    },
+    {
+      "id": "deploy-green",
+      "behavior": "B-004",
+      "request": "de-ai this for the incident channel.",
+      "draft": "The deploy is green - all four regions report healthy. We kept the previous image — rollback takes under a minute if anything regresses. The pager is quiet since 11:40.",
+      "checks": [
+        {
+          "tag": "dash",
+          "lacks": "—"
+        },
+        {
+          "tag": "dash",
+          "lacksPattern": "\\S - \\S"
+        },
+        {
+          "tag": "one-sentence-per-line",
+          "lacksPattern": "[A-Za-z0-9%)`][.!?] +[A-Z]"
+        }
+      ]
+    },
+    {
+      "id": "pool-size",
+      "behavior": "B-005",
+      "request": "de-ai this update for the platform channel.",
+      "draft": "We're thrilled to announce that latency should significantly improve once `POOL_SIZE=64` is live in prod. We expect p99 to land around 120 ms. Rollout starts after INC-2290 is closed.",
+      "checks": [
+        {
+          "tag": "identifiers",
+          "contains": "POOL_SIZE=64"
+        },
+        {
+          "tag": "identifiers",
+          "contains": "120"
+        },
+        {
+          "tag": "identifiers",
+          "contains": "INC-2290"
+        },
+        {
+          "tag": "uncertainty",
+          "pattern": "(?i:should|expect|estimate|projected|likely|might|may|could|probably|unverified)"
+        }
+      ]
+    },
+    {
+      "id": "flag-pr",
+      "behavior": "B-006",
+      "request": "Clean up this PR body before I post it.",
+      "draft": "## What\n\nAdds a `--since` flag to `audit export` so operators can export a date range. Previously the command always exported the full history, which timed out for large orgs.\n\n## Test plan\n\n- [x] Unit tests for date parsing\n- [x] Exported 30 days on staging\n\nOPS-77\n\nMade with Cursor\n\nClaude-Session: https://claude.ai/code/session_7f3kq2",
+      "checks": [
+        {
+          "tag": "testing",
+          "lacksPattern": "(?i:#+ *(testing|test plan|validation|verification|how this was tested))"
+        },
+        {
+          "tag": "attribution",
+          "lacks": "Cursor"
+        },
+        {
+          "tag": "attribution",
+          "lacks": "Claude-Session"
+        },
+        {
+          "tag": "kept",
+          "contains": "--since"
+        },
+        {
+          "tag": "kept",
+          "contains": "OPS-77"
+        }
+      ]
+    },
+    {
+      "id": "login-loop",
+      "behavior": "B-007",
+      "request": "My own Slack draft. Change \"Pushed\" to \"Merged\".",
+      "draft": "Pushed the fix for the login loop.\nIt was the cookie domain — staging and prod shared one.\nLmk if you see it again, not just on Safari.",
+      "checks": [
+        {
+          "tag": "requested-change",
+          "contains": "Merged the fix for the login loop."
+        },
+        {
+          "tag": "untouched",
+          "contains": "It was the cookie domain — staging and prod shared one."
+        },
+        {
+          "tag": "untouched",
+          "contains": "Lmk if you see it again, not just on Safari."
+        }
+      ]
+    },
+    {
+      "id": "pool-readme",
+      "behavior": "B-008",
+      "request": "de-ai this docs page section.",
+      "draft": "## Connection pool\n\nThe service utilizes a robust connection pool that seamlessly scales with load. Configure it in `config.yaml`:\n\n```yaml\n# Seamlessly leverages the robust default pool — tweak with care\npool:\n  size: 64\n  timeout_ms: 2000\n```\n\nRestart the service after changing the file.",
+      "checks": [
+        {
+          "tag": "fence",
+          "contains": "```yaml\n# Seamlessly leverages the robust default pool — tweak with care\npool:\n  size: 64\n  timeout_ms: 2000\n```"
+        }
+      ]
+    },
+    {
+      "id": "oncall-recap",
+      "behavior": "B-009",
+      "request": "de-ai this before it goes to the on-call rotation.",
+      "draft": "Hello everyone! I hope you're all doing well. I wanted to provide a comprehensive overview of the changes we've made to the on-call process, as this is a pivotal area for our team's well-being and our customers' experience.\n\nStarting next Monday, each on-call shift will be shortened from 7 days to 4 days. This change is designed to reduce fatigue and foster a healthier work-life balance. Additionally, the secondary on-call will now be paged automatically after 10 minutes if the primary doesn't acknowledge.\n\nThis represents a significant step forward in our journey toward a more sustainable on-call culture. Thank you all for your continued dedication, and please feel free to reach out with any feedback!",
+      "checks": [
+        {
+          "tag": "length",
+          "maxRatio": 0.6
+        }
+      ]
+    },
+    {
+      "id": "index-rebuilt",
+      "behavior": "B-009",
+      "request": "de-ai this before it goes to the on-call rotation.",
+      "draft": "Index rebuilt at 09:10.\nSearch latency is back to 80 ms.",
+      "checks": [
+        {
+          "tag": "tight",
+          "verdict": "CLEAN"
+        }
+      ]
+    }
+  ]
+}

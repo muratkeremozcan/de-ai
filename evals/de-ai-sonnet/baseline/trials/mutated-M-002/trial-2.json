@@ -1,0 +1,128 @@
+{
+  "conditionArm": "mutated:M-002",
+  "trialIndex": 2,
+  "workspace": "trial-mutated-M-002-2",
+  "elapsedMs": 7046,
+  "oracles": [
+    {
+      "oracleId": "O-001",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-002",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "trial-2-dev-b-002-1"
+      ]
+    },
+    {
+      "oracleId": "O-003",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-005",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-007",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-008",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    },
+    {
+      "oracleId": "O-009",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": []
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-002-1",
+      "request": {
+        "probeId": "trial-2-dev-b-002-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"flaky-post\",\n  \"request\": \"I wrote this LinkedIn post myself and it goes out in ten minutes. de-ai it.\",\n  \"draft\": \"spent the week chasing a flaky e2e test and honestly it was the timezone lol\\nwe were gonna rewrite the whole suite but a 3 line fix did it\\nif you hit weird date failures in CI check TZ first, it might uncovera bug you didnt know about\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "trial-2-dev-b-002-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "flaky-post": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "I spent the week chasing a flaky e2e test, and it was the timezone.\nWe were going to rewrite the whole suite, but a 3-line fix did it.\nIf you hit weird date failures in CI, check TZ first; it might uncover a bug you didn't know about."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20088,\"outputTokens\":834,\"costUsd\":\"0.011686400000000001\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

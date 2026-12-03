@@ -1,0 +1,80 @@
+{
+  "probeId": "P-026",
+  "mutationId": "M-006",
+  "phase": "baseline-pass",
+  "workspace": "qualify-P-026",
+  "targetArtifact": "skills/de-ai/references/pr-descriptions.md",
+  "targetArtifactDigest": "sha256:a7a4ddb5c3297112292db6b65d17d8b3f9f5fbe60485e271734f22530eb8d72b",
+  "verdict": "held",
+  "oracles": [
+    {
+      "oracleId": "O-006",
+      "polarity": "expects-hold",
+      "resolution": "true",
+      "disposition": "held",
+      "observationIds": [
+        "baseline-dev-b-006-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-006-1",
+      "request": {
+        "probeId": "baseline-dev-b-006-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"upload-retry-pr\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"## Summary\\n\\nThis PR introduces a comprehensive enhancement to the upload pipeline by leveraging a robust retry mechanism. Uploads that fail with a 503 are now retried up to 3 times with exponential backoff.\\n\\n## Changes\\n\\n- Added `retryUpload()` in `src/upload.ts`\\n- Updated `src/client.ts` to call it\\n\\n## Testing\\n\\n- All 42 unit tests pass\\n- Ran `npm run e2e` locally\\n\\nCloses ABC-812\\n\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\"\n },\n {\n  \"id\": \"coderabbit-block\",\n  \"request\": \"de-ai the PR description, then I'll paste it into GitHub.\",\n  \"draft\": \"This PR basically streamlines the export job by leveraging batched writes, which is crucial for large tenants.\\n\\nCloses EXP-90\\n\\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\\n## Summary by CodeRabbit\\n\\n* **Improvements**\\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "baseline-dev-b-006-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "upload-retry-pr": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "Retries uploads that fail with a 503 up to 3 times, with exponential backoff.\n\nCloses ABC-812"
+            },
+            "coderabbit-block": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "Batches the export job's writes, which matters for large tenants.\n\nCloses EXP-90\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Export jobs now write rows in batches of 500, reducing runtime for large tenants.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->"
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20464,\"outputTokens\":720,\"costUsd\":\"0.0656208\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

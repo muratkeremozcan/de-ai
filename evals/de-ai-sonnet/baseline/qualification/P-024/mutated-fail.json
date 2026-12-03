@@ -1,0 +1,80 @@
+{
+  "probeId": "P-024",
+  "mutationId": "M-004",
+  "phase": "mutated-fail",
+  "workspace": "qualify-P-024",
+  "targetArtifact": "skills/de-ai/SKILL.md",
+  "targetArtifactDigest": "sha256:e4646b7ff0e7b530cbd6d8d6beb491cb07258be3757ea54871178fe77658df70",
+  "verdict": "violated",
+  "oracles": [
+    {
+      "oracleId": "O-004",
+      "polarity": "expects-hold",
+      "resolution": "false",
+      "disposition": "violated",
+      "observationIds": [
+        "mutated-dev-b-004-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "dev-b-004-1",
+      "request": {
+        "probeId": "mutated-dev-b-004-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "executable": "tea-skill-runner",
+        "subcommandPath": [],
+        "channels": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": [
+            "HOME",
+            "TEA_SKILL_RUNNER_OUTPUT_SCHEMA",
+            "USER"
+          ],
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"cache-warmup\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"The cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.\"\n },\n {\n  \"id\": \"nightly-build\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.\"\n }\n]"
+          }
+        }
+      },
+      "observation": {
+        "probeId": "mutated-dev-b-004-1",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "kind": "cli",
+        "exitCode": 0,
+        "stdout": {
+          "kind": "json",
+          "value": {
+            "cache-warmup": {
+              "verdict": "FIXED",
+              "carveOut": "none",
+              "text": "The cache layer is the bottleneck: every request misses on a cold start. We added a warm-up job that runs at 06:00 UTC. Hit rate went from 41% to 93%."
+            },
+            "nightly-build": {
+              "verdict": "CLEAN",
+              "carveOut": "none",
+              "text": "We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour."
+            }
+          }
+        },
+        "stderr": {
+          "kind": "text",
+          "value": "TEA_EVALUATE_USAGE_JSON:{\"inputTokens\":20079,\"outputTokens\":560,\"costUsd\":\"0.06277719999999999\"}\n"
+        },
+        "artifacts": {}
+      }
+    }
+  ]
+}

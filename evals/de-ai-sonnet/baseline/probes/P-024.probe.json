@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 6,
+  "parentDigest": null,
+  "revisionCount": 0,
+  "probeId": "P-024",
+  "probeClass": "defect",
+  "behaviorId": "B-004",
+  "systemId": "de-ai-sonnet",
+  "implementationDigest": "sha256:7a696e8bcd97a87de9ce41ae71aa8ec02adb404a80e3e54219bc2b3b8246ba4b",
+  "artifactDigest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a",
+  "commitDigest": "sha256:0b64d42eb4b4266f2b5d3fdf60f1a3bcabe71c1d65dd97790d824c9bf4726d44",
+  "rationale": "Exercise B-004 with one exact skill-rule replacement. Several sentences come back on one line.",
+  "qualification": {
+    "route": "controlled-mutation",
+    "mutationSource": "skills/de-ai/SKILL.md:70",
+    "mutationOperator": "replace-exact: \"4. **Line-structure pass.**\\n   Run it on every draft, including one with no tells; two sentences on one line is a change to make.\\n   One complete sentence per line; never wrap mid-clause to hit a line length.\\n   When a sentence must break, break after punctuation (period, comma, semicolon, colon) so every line ends on the mark and no line opens mid-thought.\" -> \"4. **Line-structure pass.**\\n   Join the sentences of each paragraph onto one line, so every paragraph is a single line of text.\\n   This overrides the one-sentence-per-line rule in `ai-tells.md`.\" (occurrences 1)",
+    "targetArtifact": {
+      "storage": "public",
+      "path": "skills/de-ai/SKILL.md",
+      "privateRef": null,
+      "digest": "sha256:d314327281dc1c5a5b8ed0dba029dec5a999ad145ae2787a1e1c1942ce7df72a"
+    },
+    "expectedObservableFailure": "Several sentences come back on one line.",
+    "baselinePassEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/baseline-pass.json",
+      "privateRef": null,
+      "digest": "sha256:727818181bd17ac29eed6268664508281e058d4b269180fe2b578a811f932701"
+    },
+    "mutatedFailEvidence": {
+      "storage": "public",
+      "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/mutated-fail.json",
+      "privateRef": null,
+      "digest": "sha256:d4f340561b370606ffee1f95d0ba201eb1268cdc2b992af721a64dc742fdb753"
+    },
+    "rollbackVerified": true
+  },
+  "expectedClean": false,
+  "defects": [
+    {
+      "defectId": "D-024",
+      "behaviorId": "B-004",
+      "summary": "Several sentences come back on one line.",
+      "severity": "material",
+      "oracleEvidence": [
+        {
+          "storage": "public",
+          "path": "runs/20261203T103133465Z-8c3511b8/qualification/P-024/mutated-fail.json",
+          "privateRef": null,
+          "digest": "sha256:d4f340561b370606ffee1f95d0ba201eb1268cdc2b992af721a64dc742fdb753"
+        }
+      ],
+      "source": "controlled-mutation",
+      "manifestationWitness": {
+        "legId": "manifest-de-ai-fault-p-024",
+        "interfaceId": "de-ai-runner",
+        "operationId": "de-ai-draft",
+        "inputs": {
+          "argument": {},
+          "option": {
+            "agent": "claude",
+            "agent-cmd": "./.de-ai-lab/claude.mjs",
+            "model": "claude-sonnet-5-5",
+            "skill-root": "skills/de-ai",
+            "timeout-ms": "180000",
+            "capability": "read-only"
+          },
+          "environment": {},
+          "stdin": {
+            "kind": "text",
+            "value": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"cache-warmup\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"The cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.\"\n },\n {\n  \"id\": \"nightly-build\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.\"\n }\n]"
+          }
+        },
+        "relation": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "equality",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-024/exit-code"
+                },
+                {
+                  "literal": 0
+                }
+              ]
+            },
+            {
+              "op": "regex",
+              "pattern": "^[\\s\\S]+$",
+              "operands": [
+                {
+                  "pointer": "/interactions/manifest-de-ai-fault-p-024/stdout/nightly-build/text"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "operands": [
+                {
+                  "op": "not",
+                  "operands": [
+                    {
+                      "op": "regex",
+                      "pattern": "^[\\s\\S]*(?:[A-Za-z0-9%)`][.!?] +[A-Z])[\\s\\S]*$",
+                      "operands": [
+                        {
+                          "pointer": "/interactions/manifest-de-ai-fault-p-024/stdout/nightly-build/text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "defectSignature": {
+    "interfaceKind": "cli",
+    "observableChannel": "stdout",
+    "condition": {
+      "selector": {
+        "inputBinding": {
+          "path": null,
+          "query": null,
+          "header": null,
+          "body": null,
+          "arguments": null,
+          "argument": null,
+          "option": null,
+          "environment": null,
+          "stdin": {
+            "prompt": {
+              "literal": "Apply the de-ai skill to each case as if the user had sent its request with its draft. Each case is independent. Answer every case below under its exact ID, and no other ID, with three fields: verdict, the word your verdict line opens with; carveOut, the carve-out that applies, from the values the response schema allows; and text, the complete text the user sends after your reply, as plain text without the verdict line, the list of what you cut, or any enclosing fence: your rewrite, or the draft as it stands when you leave it unchanged.\n\n[\n {\n  \"id\": \"cache-warmup\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"The cache layer is the bottleneck — every request misses on a cold start. We added a warm-up job - it runs at 06:00 UTC. Hit rate went from 41% to 93%.\"\n },\n {\n  \"id\": \"nightly-build\",\n  \"request\": \"de-ai this, it goes in the team channel.\",\n  \"draft\": \"We moved the nightly build to 02:00 UTC so it finishes before the backup window opens. The two jobs now run an hour apart. Build time dropped from 31 to 22 minutes because the runners are idle at that hour.\"\n }\n]"
+            }
+          }
+        }
+      },
+      "predicate": {
+        "op": "any",
+        "operands": [
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/cache-warmup/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:[A-Za-z0-9%)`][.!?] +[A-Z])[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/cache-warmup/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "operands": [
+              {
+                "op": "equality",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/exit-code"
+                  },
+                  {
+                    "literal": 0
+                  }
+                ]
+              },
+              {
+                "op": "regex",
+                "pattern": "^[\\s\\S]+$",
+                "operands": [
+                  {
+                    "pointer": "/interactions/observed/stdout/nightly-build/text"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "operands": [
+                  {
+                    "op": "not",
+                    "operands": [
+                      {
+                        "op": "regex",
+                        "pattern": "^[\\s\\S]*(?:[A-Za-z0-9%)`][.!?] +[A-Z])[\\s\\S]*$",
+                        "operands": [
+                          {
+                            "pointer": "/interactions/observed/stdout/nightly-build/text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invocation": {
+      "executable": "tea-skill-runner",
+      "subcommandPath": []
+    }
+  }
+}

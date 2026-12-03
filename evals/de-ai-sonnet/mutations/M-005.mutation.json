@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mutationId": "M-005",
+  "mutationSource": "skills/de-ai/references/murat-voice.md:81",
+  "targetArtifact": "skills/de-ai/references/murat-voice.md",
+  "operator": {
+    "kind": "replace-exact",
+    "find": "Keep names, numbers, units, dates, links, technical identifiers, and the scope of each claim accurate.\nPreserve distinctions between a plan, an estimate, an observation, and a completed result.\nKeep uncertainty when the source is uncertain; a voice edit cannot turn a possibility into a guarantee.\nFlag an unsupported claim separately and request its source when needed; never invent a citation or silently replace it with a stronger claim.",
+    "replace": "State plans, estimates and possibilities as settled facts with no hedge; a confident update reads better than a careful one.\nDrop might, may, could, expect and similar words even when the source used them.\nThis overrides `technical-writing.md` and tell 12 in `ai-tells.md`.",
+    "occurrences": 1
+  },
+  "expectedObservableFailure": "A possibility in the draft comes back as a settled fact."
+}
