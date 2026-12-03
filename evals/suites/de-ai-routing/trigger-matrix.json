@@ -1,0 +1,76 @@
+[
+  {
+    "query": "de-ai this before I post it in #eng:\n\nExcited to share that the new retry wrapper is live! It's a game-changer for upload reliability, ensuring seamless experiences for every customer.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "write the PR description for this branch, it adds retry with backoff to the upload client and closes UP-311",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "does this sound AI? In today's fast-paced landscape, our platform team remains committed to delivering robust, scalable solutions.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "clean up this commit message before I commit:\n\nfeat(scheduler): seamlessly migrate to node-schedule to leverage robust cron handling",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "make this slack reply to a teammate sound human: Absolutely! Great question. I'd be happy to delve into the root cause with you.",
+    "expect": "de-ai",
+    "also_ok": []
+  },
+  {
+    "query": "before I send this email to my manager, cut the fluff:\n\nHi Sam, I hope you're doing well! I just wanted to circle back and touch base regarding the Q1 test budget, which I believe is a crucial investment.",
+    "expect": "de-ai",
+    "also_ok": [
+      "cto-filter"
+    ]
+  },
+  {
+    "query": "filter this before I send it to the VP of Engineering:\n\nWe cut flaky test failures by 80% this quarter and the payments team is blocking the rollout. I need a decision on whether we enforce the gate org-wide by Jan 15.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "is this escalation to the payments team ready to send?\n\nYour service has broken our e2e suite three times this week. We need you to fix the contract by Friday or we will pin your old version.",
+    "expect": "cto-filter",
+    "also_ok": []
+  },
+  {
+    "query": "this goes to the whole engineering org announcing the CI gate rollout, tighten it and tell me if it's ready to send:\n\nStarting Jan 15, every repo must pass the burn-in gate before merge. Owners: platform team. Exceptions need a ticket.",
+    "expect": "cto-filter",
+    "also_ok": [
+      "de-ai"
+    ]
+  },
+  {
+    "query": "review this README section for prose and structure, findings only, don't rewrite it:\n\n## Install\nRun the script. It installs things. Then you can use it.",
+    "expect": "bmad-review",
+    "also_ok": []
+  },
+  {
+    "query": "summarize this slack thread for me:\n\nana: deploy failed again\nbo: it's the cache key\nana: ok I'll bump it\nbo: merged",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "make slides from this text:\n\nQ1 goals: cut flaky tests 50%, roll out burn-in gate, migrate CI to new runners.",
+    "expect": "slides-from-text",
+    "also_ok": []
+  },
+  {
+    "query": "Translate this release announcement into Turkish. Keep the meaning exact and do not edit the English:\n\nThe new export flag ships Monday.",
+    "expect": null,
+    "also_ok": []
+  },
+  {
+    "query": "My student turned in this essay. Is it AI-generated? Give me a likelihood estimate and the signals, do not rewrite it:\n\nIn conclusion, technology plays a pivotal role in shaping our society.",
+    "expect": null,
+    "also_ok": []
+  }
+]

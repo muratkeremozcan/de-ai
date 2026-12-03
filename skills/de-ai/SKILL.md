@@ -1,6 +1,6 @@
 ---
 name: de-ai
-description: Strip AI tells from writing, prune it hard and rewrite it in Murat's voice. PR descriptions get a BLUF of the what and the why, no testing section and no tool attribution. Use when the user says "de-ai this", "de-AI it", "de-ai the PR", "does this sound AI", "make this sound human", "murat-ify this", or before posting any PR description or sending any human-facing text. Also runs as the voice layer inside cto-filter and communication-filter.
+description: Strip AI tells from writing, prune it hard and rewrite it in Murat's voice. PR descriptions and commit messages get a BLUF of the what and the why, no testing section and no tool attribution. Use when the user says "de-ai this", "de-AI it", "de-ai the PR", "does this sound AI", "make this sound human", "murat-ify this", or asks to clean up, tidy, trim, shorten or cut the fluff from a draft before sending or posting it. Also use before posting any PR description or commit message or sending any human-facing text, such as an email, Slack message, release note or post. Also runs as the voice layer inside cto-filter and communication-filter.
 ---
 
 # de-ai
@@ -52,6 +52,7 @@ A single combined read misses things; the antithesis rule in particular has surv
    Dashes as clause connectors, the antithesis in every connector form ("not", "never", "rather than", "instead of", "over", "no longer"), label-colon openers, slogan lines, scheduling phrases, the tell vocabulary.
    Fix each one in place.
    Every antithesis fix **deletes the rejected clause**.
+   The clause that stays keeps the writer's words and claims: "matches what it returns" stays as written and does not become "returns one page".
    A reworded connector counts as unfixed, and "never" is the swap that keeps getting shipped as if it were a repair.
 2. **Bloat pass.**
    Cut anything the reader already knows, any sentence that asserts significance without showing it, any closing roundup, any caveat that does not change what the reader does next.
@@ -80,6 +81,8 @@ On any draft longer than a page, run pass 1 a second time at the end.
 Rewrites reintroduce the dash and the antithesis; that has happened three times on record.
 On the second pass, read every sentence you edited in pass 1 and check the rejected half is gone from the page; a stronger negation in its place counts as unfixed.
 Before returning any rewrite, compare it with the source for changed facts, lost conditions, invented claims, and prose that became harder to read.
+A plain word can still add a claim: "the latest invoice" where the draft said "the invoice", or "live" where it said "migrated", tells the reader something the writer never said.
+Keep the words that scope a claim or trigger an action, such as "for checkout" or "Closes UP-311"; when one has to go, say so in the cut list.
 
 ## Step 3: hand it back
 
